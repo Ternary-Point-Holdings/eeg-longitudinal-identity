@@ -1,7 +1,7 @@
 \documentclass[10pt,letterpaper]{article}
 \usepackage{arxiv_modern}
 \hypersetup{
-  pdftitle={Within-Recording Identity Is Not Longitudinal Identity: A Multi-Year, Pre-Specified Audit of EEG Foundation Models},
+  pdftitle={Session Identity Is Not Longitudinal Identity: Auditing and Calibrating EEG Foundation Models Across Years},
   pdfauthor={Nishant Bhargava}
 }
 
@@ -16,8 +16,8 @@
 
 \vspace{8pt}
 \noindent{\sffamily\bfseries\fontsize{18.5}{22.5}\selectfont\color{Ink}%
-Within-Recording Identity Is Not Longitudinal Identity:\\
-A Multi-Year, Pre-Specified Audit of EEG Foundation Models\par}
+Session Identity Is Not Longitudinal Identity:\\
+Auditing and Calibrating EEG Foundation Models Across Years\par}
 
 \vspace{9pt}
 \noindent{\sffamily\normalsize\color{Ink}%
@@ -33,7 +33,7 @@ A Multi-Year, Pre-Specified Audit of EEG Foundation Models\par}
 \noindent
 \metapill{\faDatabase}{OpenNeuro \texttt{ds005385} $\cdot$ \texttt{ds004148} $\cdot$ \texttt{ds007176}}\hspace{4pt}%
 \metapill{\faShield*}{Pre-Specified (Local SHA-256)}\hspace{4pt}%
-\metapill{\faGithub}{\href{https://github.com/Ternary-Point-Holdings/eeg-identity-paper}{Code \& Per-Person Outputs}}
+\metapill{\faGithub}{\href{https://github.com/Ternary-Point-Holdings/eeg-longitudinal-identity}{Code \& Per-Person Outputs}}
 
 \begin{abstractcard}
 {\sffamily\bfseries\small\color{Navy}Abstract}\\[3pt]
@@ -449,7 +449,7 @@ From a privacy standpoint, raw cross-visit linkage is substantially weaker than 
 \section*{Data, Code, Ethics, and Disclosure Statements}
 
 \leadin{Data and Code Availability.}
-All recordings are publicly accessible via OpenNeuro: Dortmund Vital Study (\href{https://doi.org/10.18112/openneuro.ds005385.v1.0.3}{\texttt{ds005385}}, v1.0.3, CC0), Southwest University (\href{https://doi.org/10.1038/s41597-022-01607-9}{\texttt{ds004148}}), and Henao Isaza et al.\ (\href{https://doi.org/10.18112/openneuro.ds007176.v1.0.2}{\texttt{ds007176}}, v1.0.2). Frozen pretrained checkpoints were obtained from public releases (Meta UBM v0.1, LaBraM, CBraMod, REVE). Full analysis code, per-participant result files, figure scripts, and the locally timestamped pre-analysis protocol are publicly available at \url{https://github.com/Ternary-Point-Holdings/eeg-identity-paper}.
+All recordings are publicly accessible via OpenNeuro: Dortmund Vital Study (\href{https://doi.org/10.18112/openneuro.ds005385.v1.0.3}{\texttt{ds005385}}, v1.0.3, CC0), Southwest University (\href{https://doi.org/10.1038/s41597-022-01607-9}{\texttt{ds004148}}), and Henao Isaza et al.\ (\href{https://doi.org/10.18112/openneuro.ds007176.v1.0.2}{\texttt{ds007176}}, v1.0.2). Frozen pretrained checkpoints were obtained from public releases (Meta UBM v0.1, LaBraM, CBraMod, REVE). Full analysis code, per-participant result files, figure scripts, and the locally timestamped pre-analysis protocol are publicly available at \url{https://github.com/Ternary-Point-Holdings/eeg-longitudinal-identity}.
 
 \leadin{Ethics \& Competing Interests.}
 This study performed secondary analyses exclusively on de-identified public EEG datasets acquired under institutional ethics approvals reported in the original descriptors \citep{getzmann2024dortmund,wang2022swu,henaoisaza2026ds007176}. This work was conducted independently under Ternary Point Holding; the author declares no competing financial interests.

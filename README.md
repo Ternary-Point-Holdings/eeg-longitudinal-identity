@@ -1,4 +1,4 @@
-# Within-Recording Identity Is Not Longitudinal Identity: A Multi-Year, Pre-Specified Audit of EEG Foundation Models
+# Session Identity Is Not Longitudinal Identity: Auditing and Calibrating EEG Foundation Models Across Years
 
 **Author:** Nishant Bhargava (Ternary Point Holding — Independent Research; Undergraduate Student, Purdue University)  
 **Correspondence:** `nbhargava@ternarypoint.com` · `bharga57@purdue.edu`
