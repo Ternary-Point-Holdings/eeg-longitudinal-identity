@@ -9,7 +9,7 @@
 
 This repository contains the manuscript source, compiled PDF, vector figures, figure-generation scripts, analysis pipeline, per-participant result outputs, and locally frozen pre-analysis protocol (`brain_pilot/PRE_REGISTRATION.md`, SHA-256 `0ae64a7b3271ac2e029fad6fd890a492fe6cbcf8e2486d185af8ba272d164678`) for our multi-year longitudinal audit of frozen EEG foundation models.
 
-We evaluate four public frozen EEG foundation models—**Meta Universal Brain Model (UBM v0.1)** (`facebook/universal-brain-{tiny,small,base}`, released Dec 9, 2026), **LaBraM-Base**, **CBraMod**, and **REVE-Base**—alongside identical-architecture random-weight twins and training-free microvolt classical baselines (**Band Power**, **Broadband Connectivity**, and **Complex Phase Coherency**) across three public OpenNeuro longitudinal cohorts totaling **313 healthy adults (307 multi-visit)**:
+We evaluate four public frozen EEG foundation models—**Meta Universal Brain Model (UBM v0.1)** (`facebook/universal-brain-{tiny,small,base}`, released Dec 9, 2026), **LaBraM-Base**, **CBraMod**, and **REVE-Base**—alongside identical-architecture random-weight twins and training-free microvolt classical baselines (**Band Power**, **Multi-Band Connectivity**, and **Complex Phase Coherency**) across three public OpenNeuro longitudinal cohorts totaling **313 healthy adults (307 multi-visit)**:
 
 | Cohort | OpenNeuro ID | Site / Ref / Mains | Multi-Visit *N* | Retest Cadence |
 |---|---|---|---:|---|
