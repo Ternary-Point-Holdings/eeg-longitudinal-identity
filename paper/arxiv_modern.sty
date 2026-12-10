@@ -1,0 +1,152 @@
+% ==============================================================================
+% arxiv_modern.sty — Clean Meta FAIR / Google DeepMind inspired arXiv preprint style
+% 100% portable pdflatex + TeX Live / arXiv compatible.
+% Exact 6.60 in textwidth matching 1:1 physical print width of Figures 1-7.
+% ==============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{arxiv_modern}[2026/12/10 Modern arXiv Preprint Style]
+
+% --- Page geometry (8.5 x 11 in -> 6.60 in textwidth = Butterick golden measure) ---
+\RequirePackage[letterpaper,left=0.95in,right=0.95in,top=0.88in,bottom=0.88in,headheight=20pt]{geometry}
+
+% --- Modern typography: Palatino serif + matched math + Lato sans headings ---
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[sc]{mathpazo}
+\RequirePackage[defaultsans,scale=0.92]{lato}
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+\setstretch{1.11}
+\RequirePackage[skip=5.5pt,indent=0pt]{parskip}
+
+% --- Core math, tables, graphics, icons, floats ---
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{colortbl}
+\RequirePackage{xcolor}
+\RequirePackage{fontawesome5}
+\RequirePackage[skins,breakable]{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{caption}
+\RequirePackage{enumitem}
+\RequirePackage[section]{placeins}
+\RequirePackage[authoryear,round,sort&compress]{natbib}
+\RequirePackage{xurl}
+\RequirePackage[colorlinks=true,linkcolor=Cobalt,citecolor=Cobalt,urlcolor=TealAccent]{hyperref}
+
+% --- Restrained editorial color palette (synchronized 1:1 with Figures 1-7) ---
+\definecolor{Ink}{HTML}{111827}
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Cobalt}{HTML}{1D4E89}
+\definecolor{TealAccent}{HTML}{00798C}
+\definecolor{CoralAccent}{HTML}{D1495B}
+\definecolor{Slate}{HTML}{475569}
+\definecolor{Muted}{HTML}{64748B}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+\definecolor{CardBg}{HTML}{F7F9FB}
+\definecolor{TealTint}{HTML}{F2F9FA}
+\definecolor{RowTint}{HTML}{F4F7FA}
+
+\color{Ink}
+
+% --- Float placement discipline (keep figures locked beside their narrative) ---
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.72}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{3}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+
+% --- Crisp sans-serif section headings with subtle hairline rules ---
+\titleformat{\section}
+  {\sffamily\bfseries\large\color{Navy}}
+  {\thesection}{0.65em}{}
+  [\vspace{2.5pt}{\color{RuleGray}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{7pt plus 2pt}
+
+\titleformat{\subsection}
+  {\sffamily\bfseries\normalsize\color{Cobalt}}
+  {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 1pt}{4pt plus 1pt}
+
+\titleformat{\subsubsection}
+  {\sffamily\bfseries\small\color{Navy}}
+  {\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 1pt}{2pt}
+
+% --- Editorial caption styling (Lato sans-serif, clean bold label) ---
+\captionsetup{
+  font={sf,small},
+  labelfont={bf,color=Navy},
+  textfont={color=Slate},
+  labelsep=quad,
+  skip=7pt,
+  justification=justified,
+  singlelinecheck=false
+}
+
+% --- Running header & footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{RuleGray}\leaders\hrule height \headrulewidth\hfill}}
+\lhead{\sffamily\footnotesize\color{Muted}Within-Recording Identity Is Not Longitudinal Identity}
+\rhead{\sffamily\footnotesize\color{Muted}Pre-Specified Longitudinal EEG Foundation-Model Audit}
+\cfoot{\sffamily\footnotesize\color{Muted}\thepage}
+
+% --- Clean compact list spacing ---
+\setlist[itemize]{leftmargin=1.25em,itemsep=2.5pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.4em,itemsep=2.5pt,topsep=3pt}
+
+% --- Editorial 1-sentence Key Finding strip (left accent bar, no heavy box) ---
+\newtcolorbox{finding}[1][]{
+  enhanced,
+  breakable,
+  colback=TealTint,
+  colframe=TealTint,
+  borderline west={2.4pt}{0pt}{TealAccent},
+  arc=1.5pt,
+  left=9pt, right=9pt, top=5.5pt, bottom=5.5pt,
+  before skip=4pt, after skip=8pt,
+  fontupper=\sffamily\small\color{Ink},
+  #1
+}
+
+% --- Refined Abstract Card ---
+\newtcolorbox{abstractcard}{
+  enhanced,
+  colback=CardBg,
+  colframe=RuleGray,
+  boxrule=0.55pt,
+  borderline west={2.8pt}{0pt}{Cobalt},
+  arc=3pt,
+  left=12pt, right=12pt, top=9pt, bottom=9pt,
+  before skip=8pt, after skip=10pt
+}
+
+% --- Lead-in bold sans paragraph helper ---
+\newcommand{\leadin}[1]{\noindent{\sffamily\bfseries\color{Navy}#1}\hspace{0.45em}}
+
+% --- Metadata badge helper ---
+\newcommand{\metapill}[2]{%
+  \tcbox[on line,boxsep=2pt,left=5pt,right=5pt,top=1.5pt,bottom=1.5pt,%
+    colback=CardBg,colframe=RuleGray,boxrule=0.45pt,arc=2.5pt]{%
+    \sffamily\scriptsize\color{Navy}\textbf{#1}\hspace{3pt}\color{Slate}#2}%
+}
+
+% --- Compact math helpers ---
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+
+% --- Clean table helper (sans-serif, generous row height) ---
+\newcommand{\tabfont}{\sffamily\footnotesize}
+\renewcommand{\arraystretch}{1.18}

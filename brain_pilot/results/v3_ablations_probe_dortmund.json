@@ -1,0 +1,272 @@
+[
+ {
+  "job": "dortmund|classical",
+  "status": "ok",
+  "results": {
+   "band_power_car": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9957932829856873,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.899338960647583,
+     "majority_vote_accuracy": 0.9615384936332703
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5187800526618958,
+     "majority_vote_accuracy": 0.6514423489570618
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9209735989570618,
+     "majority_vote_accuracy": 0.9759615659713745
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5465745329856873,
+     "majority_vote_accuracy": 0.6754807829856873
+    }
+   },
+   "coh_complex_car": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9951923489570618,
+     "majority_vote_accuracy": 0.9951923489570618
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9576322436332703,
+     "majority_vote_accuracy": 0.9855769872665405
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.46274039149284363,
+     "majority_vote_accuracy": 0.5961538553237915
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.975360631942749,
+     "majority_vote_accuracy": 0.9903846383094788
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.48407453298568726,
+     "majority_vote_accuracy": 0.6009615659713745
+    }
+   }
+  },
+  "n": 208,
+  "windows_per_half": 8,
+  "short_recordings": 1,
+  "seconds": 29
+ },
+ {
+  "job": "dortmund|ubm_base",
+  "status": "ok",
+  "results": {
+   "ubm_base_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.998798131942749,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.950120210647583,
+     "majority_vote_accuracy": 0.9663462042808533
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5027043223381042,
+     "majority_vote_accuracy": 0.5336538553237915
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9723557829856873,
+     "majority_vote_accuracy": 0.9807692766189575
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5231370329856873,
+     "majority_vote_accuracy": 0.5600962042808533
+    }
+   },
+   "ubm_base_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.993990421295166,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.7067307829856873,
+     "majority_vote_accuracy": 0.7932692766189575
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5216346383094788,
+     "majority_vote_accuracy": 0.6057692766189575
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.7833533883094788,
+     "majority_vote_accuracy": 0.8557692766189575
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5572416186332703,
+     "majority_vote_accuracy": 0.6394230723381042
+    }
+   }
+  },
+  "n": 208,
+  "windows_per_half": 8,
+  "short_recordings": 1,
+  "seconds": 145
+ },
+ {
+  "job": "dortmund|labram",
+  "status": "ok",
+  "results": {
+   "labram_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.996995210647583,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.856370210647583,
+     "majority_vote_accuracy": 0.942307710647583
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.42172476649284363,
+     "majority_vote_accuracy": 0.5769230723381042
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9164663553237915,
+     "majority_vote_accuracy": 0.9615384936332703
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.4761117994785309,
+     "majority_vote_accuracy": 0.6105769276618958
+    }
+   },
+   "labram_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.8088942766189575,
+     "majority_vote_accuracy": 0.9711538553237915
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.34405049681663513,
+     "majority_vote_accuracy": 0.5192307829856873
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.26337140798568726,
+     "majority_vote_accuracy": 0.4326923191547394
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.4017428159713745,
+     "majority_vote_accuracy": 0.5865384936332703
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.28500601649284363,
+     "majority_vote_accuracy": 0.41586539149284363
+    }
+   }
+  },
+  "n": 208,
+  "windows_per_half": 8,
+  "short_recordings": 1,
+  "seconds": 41
+ },
+ {
+  "job": "dortmund|cbramod",
+  "status": "ok",
+  "results": {
+   "cbramod_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9855769872665405,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.724459171295166,
+     "majority_vote_accuracy": 0.9134615659713745
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.33984375,
+     "majority_vote_accuracy": 0.540865421295166
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.837740421295166,
+     "majority_vote_accuracy": 0.9615384936332703
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.41962140798568726,
+     "majority_vote_accuracy": 0.5961538553237915
+    }
+   },
+   "cbramod_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.44110578298568726,
+     "majority_vote_accuracy": 0.7115384936332703
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.16225962340831757,
+     "majority_vote_accuracy": 0.317307710647583
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.13972356915473938,
+     "majority_vote_accuracy": 0.26442307233810425
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.1938101053237915,
+     "majority_vote_accuracy": 0.3413461744785309
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.16766826808452606,
+     "majority_vote_accuracy": 0.2788461744785309
+    }
+   }
+  },
+  "n": 208,
+  "windows_per_half": 8,
+  "short_recordings": 1,
+  "seconds": 335
+ },
+ {
+  "job": "dortmund|reve",
+  "status": "ok",
+  "results": {
+   "reve_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 1.0,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9678485989570618,
+     "majority_vote_accuracy": 0.9759615659713745
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.3369891941547394,
+     "majority_vote_accuracy": 0.3725961744785309
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9711538553237915,
+     "majority_vote_accuracy": 0.9807692766189575
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.32496997714042664,
+     "majority_vote_accuracy": 0.35336539149284363
+    }
+   },
+   "reve_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9945913553237915,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.754807710647583,
+     "majority_vote_accuracy": 0.8701923489570618
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.2764423191547394,
+     "majority_vote_accuracy": 0.36538463830947876
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.799579381942749,
+     "majority_vote_accuracy": 0.8990384936332703
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.30063101649284363,
+     "majority_vote_accuracy": 0.4038461744785309
+    }
+   }
+  },
+  "n": 208,
+  "windows_per_half": 8,
+  "short_recordings": 1,
+  "seconds": 334
+ }
+]

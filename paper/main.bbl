@@ -1,0 +1,208 @@
+\begin{thebibliography}{}
+
+\bibitem[Banville et~al., 2026a]{banville2026ubm}
+Banville, H., d'Ascoli, S., Dahan, S., Gadonneix, J., Aristimunha, B., et~al.
+  (2026a).
+\newblock Universal brain model: A unified architecture to scale with human
+  brain activity.
+\newblock Meta FAIR Technical Report and Release
+  (\url{https://github.com/facebookresearch/universal-brain}).
+\newblock Senior author: Jean-R{\'e}mi King; v0.1 checkpoints
+  (\texttt{facebook/universal-brain-\{tiny,small,base\}}) released December 9,
+  2026.
+
+\bibitem[Banville et~al., 2026b]{banville2026neuralbench}
+Banville, H., d'Ascoli, S., Dahan, S., Rapin, J., Careil, M., Benchetrit, Y.,
+  L{\'e}vy, J., Panchavati, S., Ratouchniak, A., Zhang, M., Cascardi, E.,
+  Begany, K., Brooks, T., and King, J.-R. (2026b).
+\newblock {NeuralBench}: A unifying framework to benchmark {NeuroAI} models.
+\newblock {\em arXiv preprint arXiv:2605.08495}.
+
+\bibitem[Chen et~al., 2010]{chen2010oas}
+Chen, Y., Wiesel, A., Eldar, Y.~C., and Hero, A.~O. (2010).
+\newblock Shrinkage algorithms for {MMSE} covariance estimation.
+\newblock {\em IEEE Transactions on Signal Processing}, 58(10):5016--5029.
+
+\bibitem[da~Silva~Castanheira et~al., 2021]{dasilvacastanheira2021meg}
+da~Silva~Castanheira, J., Orozco~Perez, H.~D., Misic, B., and Baillet, S.
+  (2021).
+\newblock Brief segments of neurophysiological activity enable individual
+  differentiation.
+\newblock {\em Nature Communications}, 12:5713.
+
+\bibitem[Deng et~al., 2026]{deng2026deft}
+Deng, Y., Jiang, M., Zhang, Z., Xiao, M., Wang, Y., Gong, P., Zhou, X., Ding,
+  Y., Jia, Z., Guan, C., and Liu, C. (2026).
+\newblock {DEFT}: Disentanglement-enhanced fine-tuning for {EEG} foundation
+  models.
+\newblock {\em arXiv preprint arXiv:2610.14497}.
+
+\bibitem[Doddington et~al., 1998]{doddington1998zoo}
+Doddington, G., Liggett, W., Martin, A., Przybocki, M., and Reynolds, D.~A.
+  (1998).
+\newblock Sheep, goats, lambs and wolves: A statistical analysis of speaker
+  performance in the {NIST} 1998 speaker recognition evaluation.
+\newblock In {\em Proceedings of the Fifth International Conference on Spoken
+  Language Processing (ICSLP)}, pages 1351--1354.
+
+\bibitem[El~Ouahidi et~al., 2025]{elouahidi2025reve}
+El~Ouahidi, Y., Lys, J., Th{\"o}lke, P., Farrugia, N., Pasdeloup, B., Gripon,
+  V., Jerbi, K., and Lioi, G. (2025).
+\newblock {REVE}: A foundation model for {EEG} -- adapting to any setup with
+  large-scale pretraining on 25,000 subjects.
+\newblock In {\em Advances in Neural Information Processing Systems (NeurIPS)}.
+
+\bibitem[Fallahi et~al., 2025]{fallahi2025peers}
+Fallahi, M., Arias-Cabarcos, P., and Strufe, T. (2025).
+\newblock Advancing brainwave-based biometrics: A large-scale, multi-session
+  evaluation.
+\newblock {\em arXiv preprint arXiv:2501.17866}.
+
+\bibitem[Fallahi et~al., 2026]{fallahi2026neuroshield}
+Fallahi, M., Arias-Cabarcos, P., and Strufe, T. (2026).
+\newblock {NeuroShield}: A device-agnostic foundation model for {EEG}
+  authentication.
+\newblock {\em arXiv preprint arXiv:2606.20673}.
+
+\bibitem[Gebregergis et~al., 2026]{gebregergis2026reliability}
+Gebregergis, B.~T., Yhdego, H.~G., and Teklu, T. (2026).
+\newblock Reliability and disease sensitivity are dissociable properties of
+  {EEG} foundation-model representations.
+\newblock {\em bioRxiv}.
+
+\bibitem[Getzmann et~al., 2024]{getzmann2024dortmund}
+Getzmann, S., Gajewski, P.~D., Schneider, D., and Wascher, E. (2024).
+\newblock Resting-state {EEG} data before and after cognitive activity across
+  the adult lifespan and a 5-year follow-up.
+\newblock {\em Scientific Data}, 11:988.
+\newblock OpenNeuro accession ds005385, v1.0.3.
+
+\bibitem[Goldstein et~al., 2026]{goldstein2026fingerprints}
+Goldstein, D., Deeb, A., Nassir, B., Sawaed, S., and Zaidenberg, N.~J. (2026).
+\newblock Longitudinal persistence of {EEG} brain fingerprints: Phase and
+  complex coherency geometry across sessions and functional states.
+\newblock {\em bioRxiv}.
+
+\bibitem[Hatch et~al., 2006]{hatch2006wccn}
+Hatch, A.~O., Kajarekar, S.~S., and Stolcke, A. (2006).
+\newblock Within-class covariance normalization for {SVM}-based speaker
+  recognition.
+\newblock In {\em Proceedings of Interspeech (ICSLP)}, pages 1471--1474.
+
+\bibitem[Henao~Isaza et~al., 2026]{henaoisaza2026ds007176}
+Henao~Isaza, V., Cadavid~Castro, V., Zapata~Saldarriaga, L.~M., Mantilla-Ramos,
+  Y.-J., Suarez~Revelo, J.~X., Tob{\'o}n~Quintero, C.~A., and Ochoa~G{\'o}mez,
+  J.~F. (2026).
+\newblock Longitudinal test-retest reliability of quantitative {EEG} in healthy
+  individuals using an automated preprocessing approach.
+\newblock {\em Biomedical Signal Processing and Control}, page 109484.
+\newblock OpenNeuro accession ds007176, v1.0.2.
+
+\bibitem[Holm, 1979]{holm1979simple}
+Holm, S. (1979).
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock {\em Scandinavian Journal of Statistics}, 6(2):65--70.
+
+\bibitem[Jiang et~al., 2024]{jiang2024labram}
+Jiang, W.-B., Zhao, L.-M., and Lu, B.-L. (2024).
+\newblock Large brain model for learning generic representations with
+  tremendous {EEG} data in {BCI}.
+\newblock In {\em Proceedings of the Twelfth International Conference on
+  Learning Representations (ICLR)}.
+
+\bibitem[Lin et~al., 2026]{lin2026identitytrap}
+Lin, J.-Y., Wu, Y.~C., and Jung, T.-P. (2026).
+\newblock The identity trap in {EEG} foundation models: A diagnostic audit.
+\newblock {\em arXiv preprint arXiv:2606.06647}.
+
+\bibitem[Maiorana and Campisi, 2018]{maiorana2018tifs}
+Maiorana, E. and Campisi, P. (2018).
+\newblock Longitudinal evaluation of {EEG}-based biometric recognition.
+\newblock {\em IEEE Transactions on Information Forensics and Security},
+  13(5):1123--1138.
+
+\bibitem[Marty et~al., 2026]{marty2026neurogpt}
+Marty, L., Pereira, M., Bellec, G., and Barbosa, J. (2026).
+\newblock Self-supervised {EEG} pretraining amplifies individual differences in
+  neural representations.
+\newblock In {\em ICLR 2026 Workshop on Representational Alignment (Re-Align)}.
+
+\bibitem[Maye-Lasserre et~al., 2026]{mayelasserre2026promises}
+Maye-Lasserre, T., Nguyen, V.-T., and Simidjievski, N. (2026).
+\newblock Promises \& perils of {EEG} foundation models: On the role of
+  pretraining.
+\newblock {\em arXiv preprint arXiv:2611.37346}.
+
+\bibitem[Mu et~al., 2018]{mu2018allbutthetop}
+Mu, J., Bhat, S., and Viswanath, P. (2018).
+\newblock All-but-the-top: Simple and effective postprocessing for word
+  representations.
+\newblock In {\em Proceedings of the Sixth International Conference on Learning
+  Representations (ICLR)}.
+
+\bibitem[Park et~al., 2026]{park2026frontiers}
+Park, Y.-J., Kwon, B.-J., Lee, H.-J., and Jeong, J.-H. (2026).
+\newblock State sensitivity and five-year longitudinal stability of
+  resting-state {EEG} biomarker candidates in healthy adults.
+\newblock {\em Frontiers in Aging Neuroscience}, 18:1885392.
+
+\bibitem[Phipson and Smyth, 2010]{phipson2010permutation}
+Phipson, B. and Smyth, G.~K. (2010).
+\newblock Permutation {P}-values should never be zero: Calculating exact
+  {P}-values when permutations are randomly drawn.
+\newblock {\em Statistical Applications in Genetics and Molecular Biology},
+  9(1):Article 39.
+
+\bibitem[Politanskaia et~al., 2026]{politanskaia2026cerebralcortex}
+Politanskaia, P., Bywater, J., Finley, A.~J., Keage, H. A.~D., Kelley, N.~J.,
+  McKeown, D.~J., Schinazi, V.~R., and Angus, D.~J. (2026).
+\newblock Long-term reliability and stability of parameterized resting state
+  {EEG}: Evidence from a five-year follow-up.
+\newblock {\em Cerebral Cortex}, 36(7):bhag113.
+
+\bibitem[Solomonoff et~al., 2005]{solomonoff2005nap}
+Solomonoff, A., Campbell, W.~M., and Boardman, I. (2005).
+\newblock Advances in channel compensation for {SVM} speaker recognition.
+\newblock In {\em Proceedings of the IEEE International Conference on
+  Acoustics, Speech, and Signal Processing (ICASSP)}, volume~1, pages 629--632.
+
+\bibitem[Tai, 2026]{tai2026stillleaking}
+Tai, J. (2026).
+\newblock Pretrained, frozen, still leaking: Auditing cross-encoder attribute
+  transfer in {EEG} foundation models.
+\newblock {\em arXiv preprint arXiv:2606.09189}.
+
+\bibitem[Tao and Chen, 2026]{tao2026adapters}
+Tao, X. and Chen, K. (2026).
+\newblock Do personal adapters carry over across sessions? {S}eparating
+  personal from population gains when calibrating {EEG} foundation models for
+  motor imagery.
+\newblock {\em arXiv preprint arXiv:2609.34801}.
+
+\bibitem[Wang et~al., 2025]{wang2025cbramod}
+Wang, J., Zhao, S., Luo, Z., Zhou, Y., Jiang, H., Li, S., Li, T., and Pan, G.
+  (2025).
+\newblock {CBraMod}: A criss-cross brain foundation model for {EEG} decoding.
+\newblock In {\em Proceedings of the Thirteenth International Conference on
+  Learning Representations (ICLR)}.
+
+\bibitem[Wang et~al., 2022]{wang2022swu}
+Wang, Y., Duan, W., Dong, D., Ding, L., and Lei, X. (2022).
+\newblock A test-retest resting, and cognitive state {EEG} dataset during
+  multiple subject-driven states.
+\newblock {\em Scientific Data}, 9:566.
+\newblock OpenNeuro accession ds004148.
+
+\bibitem[Zare, 2026]{zare2026negativecontrol}
+Zare, M. (2026).
+\newblock A negative-control protocol for clinical {EEG} foundation-model
+  benchmarks: Dataset identity and external-cohort stress testing.
+\newblock {\em arXiv preprint arXiv:2607.24519}.
+
+\bibitem[Zhang et~al., 2021]{zhang2021brainsci}
+Zhang, Y., Li, M., Shen, H., and Hu, D. (2021).
+\newblock On the specificity and permanence of electroencephalography
+  functional connectivity.
+\newblock {\em Brain Sciences}, 11(10):1266.
+
+\end{thebibliography}

@@ -1,0 +1,308 @@
+{
+ "dataset": "dvs",
+ "status": "ok",
+ "tests": {
+  "five_years_whole_session": {
+   "untrained_full_gallery": {
+    "embedding": {
+     "top1": 0.5072115659713745,
+     "adapter_minus_this": {
+      "diff_points": 8.413461685180664,
+      "ci95_points": [
+       2.644230842590332,
+       14.182692527770996
+      ],
+      "p_signflip": 0.003249837508124594
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 34,
+      "this_only_right": 18,
+      "p_exact": 0.03648340000835981
+     }
+    },
+    "band_power": {
+     "top1": 0.42067307233810425,
+     "adapter_minus_this": {
+      "diff_points": 17.067306518554688,
+      "ci95_points": [
+       11.05769157409668,
+       23.317306518554688
+      ],
+      "p_signflip": 4.999750012499375e-05
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 51,
+      "this_only_right": 12,
+      "p_exact": 7.459722282164659e-07
+     }
+    },
+    "connectivity": {
+     "top1": 0.6634615659713745,
+     "adapter_minus_this": {
+      "diff_points": -7.211538314819336,
+      "ci95_points": [
+       -13.221153259277344,
+       -0.9615384936332703
+      ],
+      "p_signflip": 0.02709864506774661
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 25,
+      "this_only_right": 42,
+      "p_exact": 0.04980011429472864
+     }
+    },
+    "adapter": {
+     "top1": 0.5913461446762085
+    },
+    "all_non_adapter": {
+     "top1": 0.6466346383094788,
+     "adapter_minus_this": {
+      "diff_points": -5.52884578704834,
+      "ci95_points": [
+       -10.81730842590332,
+       0.0
+      ],
+      "p_signflip": 0.05549722513874306
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 21,
+      "this_only_right": 30,
+      "p_exact": 0.2624375357110438
+     }
+    },
+    "adapter_plus_all": {
+     "top1": 0.6490384340286255,
+     "this_minus_all_non_adapter": {
+      "diff_points": 0.24038462340831757,
+      "ci95_points": [
+       -3.125,
+       3.605769157409668
+      ],
+      "p_signflip": 0.7755612219389031
+     }
+    }
+   },
+   "trained_metric_heldout_people": {
+    "embedding": {
+     "top1_trained": 0.8725961668488498,
+     "top1_untrained_same_folds": 0.6211538554097598,
+     "adapter_minus_this": {
+      "diff_points": 4.471153912779231,
+      "ci95_points": [
+       1.778846180353027,
+       7.307692416585408
+      ],
+      "p_signflip": 0.002049897505124744
+     }
+    },
+    "band_power": {
+     "top1_trained": 0.8524038588556533,
+     "top1_untrained_same_folds": 0.5399038541990404,
+     "adapter_minus_this": {
+      "diff_points": 6.490384712098883,
+      "ci95_points": [
+       2.6923077324262032,
+       10.288461691771563
+      ],
+      "p_signflip": 0.0006999650017499125
+     }
+    },
+    "connectivity": {
+     "top1_trained": 0.9437500140629709,
+     "top1_untrained_same_folds": 0.7658653960276681,
+     "adapter_minus_this": {
+      "diff_points": -2.6442308086328783,
+      "ci95_points": [
+       -5.336538541059081,
+       -0.04807692379332505
+      ],
+      "p_signflip": 0.051347432628368585
+     }
+    },
+    "adapter": {
+     "top1_trained": 0.9173077059766421,
+     "top1_untrained_same_folds": 0.7158653952826101
+    },
+    "all_non_adapter": {
+     "top1_trained": 0.9701923221492996,
+     "top1_untrained_same_folds": 0.7572115497448697,
+     "adapter_minus_this": {
+      "diff_points": -5.288461617265757,
+      "ci95_points": [
+       -7.403846264172059,
+       -3.4134615893260793
+      ],
+      "p_signflip": 4.999750012499375e-05
+     }
+    },
+    "adapter_plus_all": {
+     "top1_trained": 0.9634615528182342,
+     "top1_untrained_same_folds": 0.7605769344104024,
+     "this_minus_all_non_adapter": {
+      "diff_points": -0.6730769331065508,
+      "ci95_points": [
+       -1.5865384851797268,
+       0.1923076951733002
+      ],
+      "p_signflip": 0.17814109294535274
+     }
+    },
+    "best_non_adapter": "all_non_adapter"
+   },
+   "gallery_trained": 52,
+   "n": 208
+  },
+  "same_day_2h": {
+   "untrained_full_gallery": {
+    "embedding": {
+     "top1": 0.49038460850715637,
+     "adapter_minus_this": {
+      "diff_points": 17.788461685180664,
+      "ci95_points": [
+       13.100960731506348,
+       22.475961685180664
+      ],
+      "p_signflip": 4.999750012499375e-05
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 52,
+      "this_only_right": 16,
+      "p_exact": 1.4074155775977473e-05
+     }
+    },
+    "band_power": {
+     "top1": 0.4891826808452606,
+     "adapter_minus_this": {
+      "diff_points": 17.908653259277344,
+      "ci95_points": [
+       13.100960731506348,
+       22.716346740722656
+      ],
+      "p_signflip": 4.999750012499375e-05
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 52,
+      "this_only_right": 16,
+      "p_exact": 1.4074155775977473e-05
+     }
+    },
+    "connectivity": {
+     "top1": 0.901442289352417,
+     "adapter_minus_this": {
+      "diff_points": -23.317306518554688,
+      "ci95_points": [
+       -27.403846740722656,
+       -19.350961685180664
+      ],
+      "p_signflip": 4.999750012499375e-05
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 6,
+      "this_only_right": 62,
+      "p_exact": 8.181953378705309e-13
+     }
+    },
+    "adapter": {
+     "top1": 0.6682692170143127
+    },
+    "all_non_adapter": {
+     "top1": 0.754807710647583,
+     "adapter_minus_this": {
+      "diff_points": -8.653846740722656,
+      "ci95_points": [
+       -12.5,
+       -4.807692527770996
+      ],
+      "p_signflip": 4.999750012499375e-05
+     },
+     "mcnemar_one_direction": {
+      "adapter_only_right": 10,
+      "this_only_right": 38,
+      "p_exact": 6.169640777642373e-05
+     }
+    },
+    "adapter_plus_all": {
+     "top1": 0.7487980723381042,
+     "this_minus_all_non_adapter": {
+      "diff_points": -0.6009615659713745,
+      "ci95_points": [
+       -2.884615421295166,
+       1.6826924085617065
+      ],
+      "p_signflip": 0.5413729313534323
+     }
+    }
+   },
+   "trained_metric_heldout_people": {
+    "embedding": {
+     "top1_trained": 0.8235577080362978,
+     "top1_untrained_same_folds": 0.6182692432059691,
+     "adapter_minus_this": {
+      "diff_points": 11.923076989702306,
+      "ci95_points": [
+       9.326923084848273,
+       14.759615425853273
+      ],
+      "p_signflip": 4.999750012499375e-05
+     }
+    },
+    "band_power": {
+     "top1_trained": 0.9165865535167261,
+     "top1_untrained_same_folds": 0.6028846274309146,
+     "adapter_minus_this": {
+      "diff_points": 2.620192441659478,
+      "ci95_points": [
+       0.4807693968401649,
+       4.807692503046172
+      ],
+      "p_signflip": 0.014799260036998151
+     }
+    },
+    "connectivity": {
+     "top1_trained": 0.9930288612555999,
+     "top1_untrained_same_folds": 0.9317307845832636,
+     "adapter_minus_this": {
+      "diff_points": -5.024038332227905,
+      "ci95_points": [
+       -6.6105767640804585,
+       -3.557692186889024
+      ],
+      "p_signflip": 4.999750012499375e-05
+     }
+    },
+    "adapter": {
+     "top1_trained": 0.9427884779333209,
+     "top1_untrained_same_folds": 0.7800480927197406
+    },
+    "all_non_adapter": {
+     "top1_trained": 0.9706730923364655,
+     "top1_untrained_same_folds": 0.8269230919675186,
+     "adapter_minus_this": {
+      "diff_points": -2.7884614403144674,
+      "ci95_points": [
+       -4.350961427866983,
+       -1.2499999179719734
+      ],
+      "p_signflip": 0.00034998250087495624
+     }
+    },
+    "adapter_plus_all": {
+     "top1_trained": 0.9699519387661264,
+     "top1_untrained_same_folds": 0.8372596308875543,
+     "this_minus_all_non_adapter": {
+      "diff_points": -0.07211535703390837,
+      "ci95_points": [
+       -0.793269192531275,
+       0.6730769457331357
+      ],
+      "p_signflip": 0.8953052347382631
+     }
+    },
+    "best_non_adapter": "connectivity"
+   },
+   "gallery_trained": 52,
+   "n": 208
+  }
+ }
+}

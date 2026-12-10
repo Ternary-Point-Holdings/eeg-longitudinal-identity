@@ -1,0 +1,292 @@
+[
+ {
+  "job": "swu|classical",
+  "status": "ok",
+  "results": {
+   "band_power_car": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9895833730697632,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9010416865348816,
+     "majority_vote_accuracy": 0.9333333969116211
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5531250238418579,
+     "majority_vote_accuracy": 0.6666666865348816
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9406250715255737,
+     "majority_vote_accuracy": 0.9500000476837158
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5541666746139526,
+     "majority_vote_accuracy": 0.6666666865348816
+    }
+   },
+   "coh_complex_car": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9937500357627869,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9625000357627869,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5562500357627869,
+     "majority_vote_accuracy": 0.7666667103767395
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9770833849906921,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5291666984558105,
+     "majority_vote_accuracy": 0.6333333849906921
+    }
+   }
+  },
+  "n": 60,
+  "windows_per_half": 8,
+  "seconds": 8
+ },
+ {
+  "job": "swu|ubm_base",
+  "status": "ok",
+  "results": {
+   "ubm_base_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 1.0,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.98333340883255,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5614583492279053,
+     "majority_vote_accuracy": 0.6000000238418579
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.98333340883255,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5510417222976685,
+     "majority_vote_accuracy": 0.5833333730697632
+    }
+   },
+   "ubm_base_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9916667342185974,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9135417342185974,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.5708333849906921,
+     "majority_vote_accuracy": 0.6500000357627869
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9395833611488342,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.6333333849906921,
+     "majority_vote_accuracy": 0.7333333492279053
+    }
+   }
+  },
+  "n": 60,
+  "windows_per_half": 8,
+  "seconds": 42
+ },
+ {
+  "job": "swu|labram",
+  "status": "ok",
+  "results": {
+   "labram_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9979166984558105,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9312500357627869,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.4895833730697632,
+     "majority_vote_accuracy": 0.6833333969116211
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9750000238418579,
+     "majority_vote_accuracy": 1.0
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.5125000476837158,
+     "majority_vote_accuracy": 0.7000000476837158
+    }
+   },
+   "labram_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.8312500715255737,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.5958333611488342,
+     "majority_vote_accuracy": 0.8000000715255737
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.2979166805744171,
+     "majority_vote_accuracy": 0.4833333492279053
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.690625011920929,
+     "majority_vote_accuracy": 0.8833333849906921
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.34583336114883423,
+     "majority_vote_accuracy": 0.4833333492279053
+    }
+   }
+  },
+  "n": 60,
+  "windows_per_half": 8,
+  "seconds": 11
+ },
+ {
+  "job": "swu|cbramod",
+  "status": "ok",
+  "results": {
+   "cbramod_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9770833849906921,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.8572916984558105,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.3187500238418579,
+     "majority_vote_accuracy": 0.46666669845581055
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9385417103767395,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.38854169845581055,
+     "majority_vote_accuracy": 0.5666667222976685
+    }
+   },
+   "cbramod_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.5875000357627869,
+     "majority_vote_accuracy": 0.8333333730697632
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.41041669249534607,
+     "majority_vote_accuracy": 0.7166666984558105
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.20000001788139343,
+     "majority_vote_accuracy": 0.4166666865348816
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.49270835518836975,
+     "majority_vote_accuracy": 0.8166667222976685
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.23854167759418488,
+     "majority_vote_accuracy": 0.4833333492279053
+    }
+   }
+  },
+  "n": 60,
+  "windows_per_half": 8,
+  "seconds": 11
+ },
+ {
+  "job": "swu|reve",
+  "status": "ok",
+  "results": {
+   "reve_perchannel": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 1.0,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.9822916984558105,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.3552083373069763,
+     "majority_vote_accuracy": 0.38333335518836975
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.98333340883255,
+     "majority_vote_accuracy": 0.98333340883255
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.3739583492279053,
+     "majority_vote_accuracy": 0.38333335518836975
+    }
+   },
+   "reve_mean": {
+    "half_of_recording1->in_recording": {
+     "window_accuracy": 0.9812500476837158,
+     "majority_vote_accuracy": 1.0
+    },
+    "half_of_recording1->same_day": {
+     "window_accuracy": 0.8791667222976685,
+     "majority_vote_accuracy": 0.9500000476837158
+    },
+    "half_of_recording1->later_visit": {
+     "window_accuracy": 0.28541669249534607,
+     "majority_vote_accuracy": 0.3333333432674408
+    },
+    "all_of_recording1->same_day": {
+     "window_accuracy": 0.9302083849906921,
+     "majority_vote_accuracy": 0.9666666984558105
+    },
+    "all_of_recording1->later_visit": {
+     "window_accuracy": 0.3343750238418579,
+     "majority_vote_accuracy": 0.4166666865348816
+    }
+   }
+  },
+  "n": 60,
+  "windows_per_half": 8,
+  "seconds": 22
+ },
+ {
+  "job": "dortmund|classical",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/v3_prep_ablations.py\", line 216, in probe\n    assert h >= W\n           ^^^^^^\nAssertionError\n"
+ },
+ {
+  "job": "dortmund|ubm_base",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/v3_prep_ablations.py\", line 237, in probe\n    F[nm][i, ri] = v\n    ~~~~~^^^^^^^\nRuntimeError: The expanded size of the tensor (16) must match the existing size (4) at non-singleton dimension 0.  Target sizes: [16, 49152].  Tensor sizes: [4, 49152]\n"
+ },
+ {
+  "job": "dortmund|labram",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/v3_prep_ablations.py\", line 216, in probe\n    assert h >= W\n           ^^^^^^\nAssertionError\n"
+ },
+ {
+  "job": "dortmund|cbramod",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/v3_prep_ablations.py\", line 216, in probe\n    assert h >= W\n           ^^^^^^\nAssertionError\n"
+ },
+ {
+  "job": "dortmund|reve",
+  "status": "failed",
+  "traceback": "Traceback (most recent call last):\n  File \"/root/v3_prep_ablations.py\", line 216, in probe\n    assert h >= W\n           ^^^^^^\nAssertionError\n"
+ }
+]

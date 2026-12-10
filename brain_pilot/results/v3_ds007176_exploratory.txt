@@ -1,0 +1,29 @@
+EXPLORATORY comparisons on ds007176 (not pre-registered, uncorrected). Design A, all cross-visit pairs, points.
+
+== EC
+   REVE final: 0.5-75 vs 0.1-75 Hz, plain                                  +11.2 [  +7.6,  +14.7] p=0.0001 (n=39)
+   REVE final: 0.5-99.5 vs 0.5-75 Hz, plain                                 -0.5 [  -1.0,   -0.1] p=0.0342 (n=39)
+   CBraMod: 0.3-75 vs 0.1-75 Hz, plain                                     +10.4 [  +6.2,  +14.6] p=0.0002 (n=39)
+   REVE 0.5-75: block-11 vs final, cross-fitted full-space matcher          +3.9 [  +0.2,   +7.6] p=0.0530 (n=39)
+   REVE 0.1-75: block-11 vs final, plain                                    +3.5 [  +0.2,   +6.9] p=0.0475 (n=39)
+   UBM per-electrode vs amplitude correlation (car), plain                  -5.0 [ -12.2,   +1.9] p=0.1797 (n=39)
+   UBM per-electrode vs band power (car), top-20 removed                    +5.7 [  +0.5,  +11.3] p=0.0420 (n=39)
+   average reference: phase coupling car vs original, plain                +14.9 [ +10.9,  +19.3] p=0.0001 (n=39)
+   average reference: amplitude correlation car vs original, plain         +21.1 [ +14.2,  +27.8] p=0.0001 (n=39)
+   50/50 fusion vs UBM alone, plain                                        +11.2 [  +7.0,  +15.8] p=0.0001 (n=39)
+   50/50 fusion vs phase coupling alone, plain                              +7.3 [  +5.0,   +9.9] p=0.0001 (n=39)
+   UBM per-electrode, plain, by rung (accuracy %, people scored): {'within_recording': (99.9, 39), 'gap_1': (72.6, 39), 'gap_2': (70.6, 37), 'gap_3': (62.2, 27), 'all_cross_visit': (71.1, 39), 'future': (68.7, 37)} | EER within recording 0.0
+
+== EO
+   REVE final: 0.5-75 vs 0.1-75 Hz, plain                                  +10.1 [  +7.5,  +12.8] p=0.0001 (n=39)
+   REVE final: 0.5-99.5 vs 0.5-75 Hz, plain                                 -0.3 [  -0.8,   +0.3] p=0.3795 (n=39)
+   CBraMod: 0.3-75 vs 0.1-75 Hz, plain                                      +8.1 [  +5.1,  +11.4] p=0.0001 (n=39)
+   REVE 0.5-75: block-11 vs final, cross-fitted full-space matcher          +2.5 [  -0.7,   +5.3] p=0.1142 (n=39)
+   REVE 0.1-75: block-11 vs final, plain                                    +2.9 [  -0.6,   +6.5] p=0.1209 (n=39)
+   UBM per-electrode vs amplitude correlation (car), plain                  +3.3 [  -3.2,   +9.5] p=0.3161 (n=39)
+   UBM per-electrode vs band power (car), top-20 removed                    +5.0 [  -1.0,  +11.3] p=0.1302 (n=39)
+   average reference: phase coupling car vs original, plain                +15.6 [ +10.0,  +21.0] p=0.0001 (n=39)
+   average reference: amplitude correlation car vs original, plain         +17.3 [ +10.6,  +24.1] p=0.0001 (n=39)
+   50/50 fusion vs UBM alone, plain                                        +11.6 [  +7.5,  +15.8] p=0.0001 (n=39)
+   50/50 fusion vs phase coupling alone, plain                             +10.8 [  +6.8,  +15.1] p=0.0001 (n=39)
+   UBM per-electrode, plain, by rung (accuracy %, people scored): {'within_recording': (100.0, 39), 'gap_1': (75.4, 39), 'gap_2': (67.7, 37), 'gap_3': (74.4, 27), 'all_cross_visit': (73.3, 39), 'future': (72.6, 37)} | EER within recording 0.0

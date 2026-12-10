@@ -1,0 +1,1192 @@
+{
+ "ds": "swu",
+ "status": "ok",
+ "results": {
+  "EC": {
+   "band_power_car": {
+    "plain": {
+     "within_recording": 0.9066666849578421,
+     "same_day": 0.7862500104121863,
+     "cross_visit": 0.5516666704323143
+    },
+    "drift_m5": {
+     "within_recording": 0.9638889051663379,
+     "same_day": 0.8945833459186058,
+     "cross_visit": 0.6438541719845186
+    },
+    "drift_m20": {
+     "within_recording": 0.9786111271008849,
+     "same_day": 0.9375000130540381,
+     "cross_visit": 0.6879166713838155
+    },
+    "within_m20": {
+     "within_recording": 0.980555571615696,
+     "same_day": 0.9170833470920722,
+     "cross_visit": 0.6814583374342571
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9791666828095913,
+     "same_day": 0.9235416799007604,
+     "cross_visit": 0.7330208382802084
+    },
+    "pca_m20": {
+     "within_recording": 0.978888904924194,
+     "same_day": 0.9112500129578014,
+     "cross_visit": 0.6822916699728618
+    },
+    "rand_m50": {
+     "within_recording": 0.9058333515189588,
+     "same_day": 0.7852083437765638,
+     "cross_visit": 0.5507291703329732
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9586111281688015,
+     "same_day": 0.8731250113652398,
+     "cross_visit": 0.6063541699200868
+    }
+   },
+   "cbramod_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 0.9916666820645332,
+     "same_day": 0.8829166792333126,
+     "cross_visit": 0.47312500327825546
+    },
+    "drift_m5": {
+     "within_recording": 0.9947222374379635,
+     "same_day": 0.9635416793947419,
+     "cross_visit": 0.5797916707582772
+    },
+    "drift_m20": {
+     "within_recording": 0.9944444596767426,
+     "same_day": 0.9710416798169414,
+     "cross_visit": 0.6113541703593607
+    },
+    "within_m20": {
+     "within_recording": 0.99666668176651,
+     "same_day": 0.9504166789352894,
+     "cross_visit": 0.5647916715592146
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9955555707216263,
+     "same_day": 0.9639583464091023,
+     "cross_visit": 0.6375000036864852
+    },
+    "pca_m20": {
+     "within_recording": 0.9977777928113938,
+     "same_day": 0.9679166793823242,
+     "cross_visit": 0.5979166695227226
+    },
+    "rand_m50": {
+     "within_recording": 0.9913889043033123,
+     "same_day": 0.8829166791091363,
+     "cross_visit": 0.4736458366503939
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9516666837036609,
+     "same_day": 0.8375000115173559,
+     "cross_visit": 0.43208333596897625
+    }
+   },
+   "coh_complex_car": {
+    "plain": {
+     "within_recording": 0.969444460918506,
+     "same_day": 0.9550000122127433,
+     "cross_visit": 0.7585416719162216
+    },
+    "drift_m5": {
+     "within_recording": 0.9900000154972076,
+     "same_day": 0.9702083461297055,
+     "cross_visit": 0.7913541731579851
+    },
+    "drift_m20": {
+     "within_recording": 0.9952777929604053,
+     "same_day": 0.9745833470951766,
+     "cross_visit": 0.8022916730570917
+    },
+    "within_m20": {
+     "within_recording": 0.9944444596767426,
+     "same_day": 0.9720833477874596,
+     "cross_visit": 0.820833339743937
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9950000151991845,
+     "same_day": 0.9772916805775215,
+     "cross_visit": 0.8368750062615921
+    },
+    "pca_m20": {
+     "within_recording": 0.9894444599747658,
+     "same_day": 0.9704166808786492,
+     "cross_visit": 0.7893750067645063
+    },
+    "rand_m50": {
+     "within_recording": 0.969444460918506,
+     "same_day": 0.9554166788235307,
+     "cross_visit": 0.7582291722297668
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9619444612413645,
+     "same_day": 0.9225000113404046,
+     "cross_visit": 0.5969791689421982
+    }
+   },
+   "coh_complex_fcz": {
+    "plain": {
+     "within_recording": 0.9750000163912773,
+     "same_day": 0.9358333455398679,
+     "cross_visit": 0.7597916729593028
+    },
+    "drift_m5": {
+     "within_recording": 0.9875000156462193,
+     "same_day": 0.9477083462445687,
+     "cross_visit": 0.7784375071292743
+    },
+    "drift_m20": {
+     "within_recording": 0.9936111263930798,
+     "same_day": 0.9633333466947078,
+     "cross_visit": 0.7892708408723895
+    },
+    "within_m20": {
+     "within_recording": 0.9916666820645332,
+     "same_day": 0.9529166798417766,
+     "cross_visit": 0.7881250056593369
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9933333486318588,
+     "same_day": 0.9589583466139933,
+     "cross_visit": 0.8165625064556177
+    },
+    "pca_m20": {
+     "within_recording": 0.988333348929882,
+     "same_day": 0.9462500132930776,
+     "cross_visit": 0.7995833393962433
+    },
+    "rand_m50": {
+     "within_recording": 0.9750000163912773,
+     "same_day": 0.936458345518137,
+     "cross_visit": 0.7603125061684598
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9608333504448334,
+     "same_day": 0.9181250120202701,
+     "cross_visit": 0.5984375029957543
+    }
+   },
+   "connectivity_car": {
+    "plain": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9525000139139592,
+     "cross_visit": 0.6597916710500916
+    },
+    "drift_m5": {
+     "within_recording": 0.9991666816174984,
+     "same_day": 0.9629166807668904,
+     "cross_visit": 0.7045833384230112
+    },
+    "drift_m20": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9729166808227698,
+     "cross_visit": 0.7395833396275218
+    },
+    "within_m20": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9725000138084093,
+     "cross_visit": 0.7095833379309624
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9991666816174984,
+     "same_day": 0.9756250144603352,
+     "cross_visit": 0.7952083393853778
+    },
+    "pca_m20": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9770833472410838,
+     "cross_visit": 0.7633333393217375
+    },
+    "rand_m50": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9525000139139592,
+     "cross_visit": 0.6592708376391481
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9908333487187823,
+     "same_day": 0.9408333462973436,
+     "cross_visit": 0.4927083363601317
+    }
+   },
+   "connectivity_fcz": {
+    "plain": {
+     "within_recording": 0.9788889050483703,
+     "same_day": 0.914166679357489,
+     "cross_visit": 0.6379166709724814
+    },
+    "drift_m5": {
+     "within_recording": 0.9997222371399402,
+     "same_day": 0.956666680937633,
+     "cross_visit": 0.7323958378983662
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9689583477408935,
+     "cross_visit": 0.7356250055444737
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9716666808972756,
+     "cross_visit": 0.7208333396818489
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9997222371399402,
+     "same_day": 0.9645833474894364,
+     "cross_visit": 0.7781250070625295
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9666666803260644,
+     "cross_visit": 0.7645833386729161
+    },
+    "rand_m50": {
+     "within_recording": 0.9788889050483703,
+     "same_day": 0.9139583459744851,
+     "cross_visit": 0.6379166709259152
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9858333488926292,
+     "same_day": 0.9181250129360705,
+     "cross_visit": 0.5136458360900481
+    }
+   },
+   "labram_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.9583333499729634,
+     "same_day": 0.8370833448134363,
+     "cross_visit": 0.517083335807547
+    },
+    "drift_m5": {
+     "within_recording": 0.9675000165899594,
+     "same_day": 0.8818750124114255,
+     "cross_visit": 0.6170833373675123
+    },
+    "drift_m20": {
+     "within_recording": 0.9769444607198239,
+     "same_day": 0.8737500114366412,
+     "cross_visit": 0.6335416712099686
+    },
+    "within_m20": {
+     "within_recording": 0.9772222383568684,
+     "same_day": 0.8441666783454518,
+     "cross_visit": 0.5450000028746823
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9691666830951969,
+     "same_day": 0.8422916778518508,
+     "cross_visit": 0.5975000046348821
+    },
+    "pca_m20": {
+     "within_recording": 0.9400000177323818,
+     "same_day": 0.7425000085805853,
+     "cross_visit": 0.45750000382152695
+    },
+    "rand_m50": {
+     "within_recording": 0.9525000168010592,
+     "same_day": 0.8335416780784726,
+     "cross_visit": 0.5121875025564805
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9469444622596105,
+     "same_day": 0.8310416772495955,
+     "cross_visit": 0.5784375031323482
+    }
+   },
+   "labram_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9645833471789956,
+     "cross_visit": 0.6479166718199849
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9829166807855169,
+     "cross_visit": 0.7147916703329732
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9864583473652602,
+     "cross_visit": 0.7390625043539331
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9820833471914132,
+     "cross_visit": 0.7275000034055362
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9858333467816313,
+     "cross_visit": 0.7550000053364784
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9920833470920721,
+     "cross_visit": 0.735833337608104
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9645833471789956,
+     "cross_visit": 0.6479166716958086
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9758333493024111,
+     "same_day": 0.8881250118526319,
+     "cross_visit": 0.5126041695941239
+    }
+   },
+   "reve_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.9711111277341843,
+     "same_day": 0.7895833442298075,
+     "cross_visit": 0.3345833357423544
+    },
+    "drift_m5": {
+     "within_recording": 0.9816666823501389,
+     "same_day": 0.8727083454684664,
+     "cross_visit": 0.4417708357796073
+    },
+    "drift_m20": {
+     "within_recording": 0.9886111264427503,
+     "same_day": 0.9127083457695941,
+     "cross_visit": 0.4651041689251239
+    },
+    "within_m20": {
+     "within_recording": 0.9927777929852406,
+     "same_day": 0.8812500115173558,
+     "cross_visit": 0.40333333659606674
+    },
+    "xdrift_m20": {
+     "within_recording": 0.983611126554509,
+     "same_day": 0.8820833450648934,
+     "cross_visit": 0.48958333622819433
+    },
+    "pca_m20": {
+     "within_recording": 0.9738889052222173,
+     "same_day": 0.8470833445588748,
+     "cross_visit": 0.4133333363880714
+    },
+    "rand_m50": {
+     "within_recording": 0.9711111277341843,
+     "same_day": 0.7897916779387743,
+     "cross_visit": 0.33447916905085245
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9708333493520817,
+     "same_day": 0.8402083440994222,
+     "cross_visit": 0.38906250273964055
+    }
+   },
+   "reve_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 0.9977777928113938,
+     "same_day": 0.9720833471044898,
+     "cross_visit": 0.46125000386188425
+    },
+    "drift_m5": {
+     "within_recording": 0.9983333483338356,
+     "same_day": 0.9770833476912231,
+     "cross_visit": 0.529375004915831
+    },
+    "drift_m20": {
+     "within_recording": 0.9986111260950565,
+     "same_day": 0.9785416810773313,
+     "cross_visit": 0.5238541703515996
+    },
+    "within_m20": {
+     "within_recording": 0.9983333483338356,
+     "same_day": 0.9783333475391071,
+     "cross_visit": 0.4814583373721689
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9787500141809384,
+     "cross_visit": 0.5668750025409585
+    },
+    "pca_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9787500143051148,
+     "cross_visit": 0.5422916691750288
+    },
+    "rand_m50": {
+     "within_recording": 0.9977777928113938,
+     "same_day": 0.9720833471044898,
+     "cross_visit": 0.46135417054562516
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9944444596767426,
+     "same_day": 0.9216666798728208,
+     "cross_visit": 0.25281250139232725
+    }
+   },
+   "ubm_base_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.97333334920307,
+     "same_day": 0.885000012225161,
+     "cross_visit": 0.5822916708576182
+    },
+    "drift_m5": {
+     "within_recording": 0.979166682312886,
+     "same_day": 0.9212500134327759,
+     "cross_visit": 0.6740625049142788
+    },
+    "drift_m20": {
+     "within_recording": 0.9950000151991845,
+     "same_day": 0.9579166807234287,
+     "cross_visit": 0.7477083396709835
+    },
+    "within_m20": {
+     "within_recording": 0.9961111262440682,
+     "same_day": 0.9270833460614085,
+     "cross_visit": 0.6404166721273213
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9975000149880846,
+     "same_day": 0.9443750131254395,
+     "cross_visit": 0.7676041730213911
+    },
+    "pca_m20": {
+     "within_recording": 0.99666668176651,
+     "same_day": 0.916666679115345,
+     "cross_visit": 0.6608333371579647
+    },
+    "rand_m50": {
+     "within_recording": 0.973611126964291,
+     "same_day": 0.8854166788049043,
+     "cross_visit": 0.5837500041117891
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9836111267407736,
+     "same_day": 0.9268750123834858,
+     "cross_visit": 0.6666666712999965
+    }
+   },
+   "ubm_base_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9775000140381356,
+     "cross_visit": 0.7106250049546361
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9789583477191627,
+     "cross_visit": 0.7437500059061374
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9802083478930096,
+     "cross_visit": 0.7754166724160314
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9808333475453158,
+     "cross_visit": 0.7614583390454451
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9835416813070575,
+     "cross_visit": 0.7995833403353269
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9816666811704635,
+     "cross_visit": 0.7606250063981861
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9775000140381356,
+     "cross_visit": 0.7105208382631342
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9947222374379635,
+     "same_day": 0.9452083463625361,
+     "cross_visit": 0.5447916706635927
+    }
+   },
+   "ubm_base_random_perchannel": {
+    "plain": {
+     "within_recording": 0.6950000205387672,
+     "same_day": 0.5979166758557161,
+     "cross_visit": 0.3033333360683173
+    },
+    "drift_m5": {
+     "within_recording": 0.8330555761853854,
+     "same_day": 0.7327083421094964,
+     "cross_visit": 0.38687500259838997
+    },
+    "drift_m20": {
+     "within_recording": 0.8650000201538205,
+     "same_day": 0.7639583428700765,
+     "cross_visit": 0.4032291694156205
+    },
+    "within_m20": {
+     "within_recording": 0.845555575316151,
+     "same_day": 0.737500009406358,
+     "cross_visit": 0.3950000033092996
+    },
+    "xdrift_m20": {
+     "within_recording": 0.8666666868453224,
+     "same_day": 0.7758333422398815,
+     "cross_visit": 0.42718750206598394
+    },
+    "pca_m20": {
+     "within_recording": 0.813888909916083,
+     "same_day": 0.7220833409888049,
+     "cross_visit": 0.3683333358882616
+    },
+    "rand_m50": {
+     "within_recording": 0.6958333538845182,
+     "same_day": 0.5977083425192783,
+     "cross_visit": 0.30364583604969086
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.7086111312111218,
+     "same_day": 0.6029166745642821,
+     "cross_visit": 0.3127083360139901
+    }
+   },
+   "ubm_tiny_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9750000139698386,
+     "cross_visit": 0.6464583373783778
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9791666809469461,
+     "cross_visit": 0.7078125056112186
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9814583478650699,
+     "cross_visit": 0.7386458392487839
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.980000014603138,
+     "cross_visit": 0.708541669882834
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.984166681052496,
+     "cross_visit": 0.7579166722716764
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9808333476384481,
+     "cross_visit": 0.7260416705161333
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9752083473528425,
+     "cross_visit": 0.646979170688428
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9930555708706379,
+     "same_day": 0.9297916799783706,
+     "cross_visit": 0.4797916697260613
+    }
+   }
+  },
+  "EO": {
+   "band_power_car": {
+    "plain": {
+     "within_recording": 0.9488889060914516,
+     "same_day": 0.6737500089841585,
+     "cross_visit": 0.5135416716647645
+    },
+    "drift_m5": {
+     "within_recording": 0.9897222377359867,
+     "same_day": 0.8727083453287681,
+     "cross_visit": 0.6184375025642415
+    },
+    "drift_m20": {
+     "within_recording": 0.9930555708706379,
+     "same_day": 0.9439583460489909,
+     "cross_visit": 0.6659375037842741
+    },
+    "within_m20": {
+     "within_recording": 0.9961111262440682,
+     "same_day": 0.8804166788856188,
+     "cross_visit": 0.5962500037470212
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9922222375869751,
+     "same_day": 0.9235416795592755,
+     "cross_visit": 0.6517708372402315
+    },
+    "pca_m20": {
+     "within_recording": 0.9916666820645332,
+     "same_day": 0.9062500118588408,
+     "cross_visit": 0.5818750044486175
+    },
+    "rand_m50": {
+     "within_recording": 0.9463889062404632,
+     "same_day": 0.6779166754800826,
+     "cross_visit": 0.5115625043632462
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9722222382202744,
+     "same_day": 0.8441666782212754,
+     "cross_visit": 0.5142708367900923
+    }
+   },
+   "cbramod_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 0.9972222372889519,
+     "same_day": 0.7804166755018135,
+     "cross_visit": 0.3637500018657496
+    },
+    "drift_m5": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9037500125200798,
+     "cross_visit": 0.4557291696158548
+    },
+    "drift_m20": {
+     "within_recording": 0.9997222371399402,
+     "same_day": 0.9327083455088238,
+     "cross_visit": 0.47781250237797696
+    },
+    "within_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.857916677898417,
+     "cross_visit": 0.42270833666746815
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9997222371399402,
+     "same_day": 0.9343750125262886,
+     "cross_visit": 0.5121875025875245
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9462500124238431,
+     "cross_visit": 0.45020833673576516
+    },
+    "rand_m50": {
+     "within_recording": 0.9972222372889519,
+     "same_day": 0.7804166755018135,
+     "cross_visit": 0.3634375018455709
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9719444608936707,
+     "same_day": 0.6929166754086812,
+     "cross_visit": 0.3264583357532198
+    }
+   },
+   "coh_complex_car": {
+    "plain": {
+     "within_recording": 0.9716666830082734,
+     "same_day": 0.7850000114490588,
+     "cross_visit": 0.5225000026635825
+    },
+    "drift_m5": {
+     "within_recording": 0.9827777936433753,
+     "same_day": 0.8312500111603488,
+     "cross_visit": 0.5490625040450444
+    },
+    "drift_m20": {
+     "within_recording": 0.9897222377359867,
+     "same_day": 0.8747916789104541,
+     "cross_visit": 0.6003125043741117
+    },
+    "within_m20": {
+     "within_recording": 0.9933333486318588,
+     "same_day": 0.8541666782150666,
+     "cross_visit": 0.5545833390982201
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9852777935564518,
+     "same_day": 0.8604166788669924,
+     "cross_visit": 0.612291670536312
+    },
+    "pca_m20": {
+     "within_recording": 0.984444460272789,
+     "same_day": 0.8700000112876296,
+     "cross_visit": 0.6025000035141905
+    },
+    "rand_m50": {
+     "within_recording": 0.9716666830082734,
+     "same_day": 0.7852083446923643,
+     "cross_visit": 0.5230208360590041
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9158333516679704,
+     "same_day": 0.6452083409298212,
+     "cross_visit": 0.32625000209081917
+    }
+   },
+   "coh_complex_fcz": {
+    "plain": {
+     "within_recording": 0.9638889058182637,
+     "same_day": 0.7525000109026829,
+     "cross_visit": 0.5454166698424766
+    },
+    "drift_m5": {
+     "within_recording": 0.9783333495259285,
+     "same_day": 0.8085416779698184,
+     "cross_visit": 0.5720833364175633
+    },
+    "drift_m20": {
+     "within_recording": 0.9911111265420913,
+     "same_day": 0.8529166784603148,
+     "cross_visit": 0.6264583361335099
+    },
+    "within_m20": {
+     "within_recording": 0.9944444596767426,
+     "same_day": 0.8425000116539498,
+     "cross_visit": 0.6037500025704503
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9813889048993587,
+     "same_day": 0.841041678050533,
+     "cross_visit": 0.6334375039907172
+    },
+    "pca_m20": {
+     "within_recording": 0.9872222378849983,
+     "same_day": 0.8487500107226272,
+     "cross_visit": 0.6114583373535425
+    },
+    "rand_m50": {
+     "within_recording": 0.9636111280570427,
+     "same_day": 0.7529166774979482,
+     "cross_visit": 0.5454166698036715
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9036111301121612,
+     "same_day": 0.6516666748560965,
+     "cross_visit": 0.3888541688056042
+    }
+   },
+   "connectivity_car": {
+    "plain": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.7829166776190202,
+     "cross_visit": 0.4295833371424427
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.8756250126597782,
+     "cross_visit": 0.5313541701373955
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9397916798014194,
+     "cross_visit": 0.6070833371253684
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.8804166799721619,
+     "cross_visit": 0.5052083365619182
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9468750131471704,
+     "cross_visit": 0.6305208382351944
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9412500137463212,
+     "cross_visit": 0.6233333374373615
+    },
+    "rand_m50": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.7829166776190202,
+     "cross_visit": 0.4296875037252903
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9930555708706379,
+     "same_day": 0.7833333443539838,
+     "cross_visit": 0.33604166940785946
+    }
+   },
+   "connectivity_fcz": {
+    "plain": {
+     "within_recording": 0.9961111262440682,
+     "same_day": 0.8095833459869027,
+     "cross_visit": 0.49166667039195694
+    },
+    "drift_m5": {
+     "within_recording": 0.9991666816174984,
+     "same_day": 0.9383333465550094,
+     "cross_visit": 0.5918750039845084
+    },
+    "drift_m20": {
+     "within_recording": 0.9994444593787193,
+     "same_day": 0.9587500139450034,
+     "cross_visit": 0.6175000043508286
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9200000135228038,
+     "cross_visit": 0.57500000433065
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9997222371399402,
+     "same_day": 0.9510416800621897,
+     "cross_visit": 0.6695833372262617
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9458333466512462,
+     "cross_visit": 0.6331250042188913
+    },
+    "rand_m50": {
+     "within_recording": 0.9961111262440682,
+     "same_day": 0.809791679152598,
+     "cross_visit": 0.49177083707569785
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9908333487187823,
+     "same_day": 0.8147916777990758,
+     "cross_visit": 0.3913541691067318
+    }
+   },
+   "labram_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.9583333505938451,
+     "same_day": 0.6425000074319541,
+     "cross_visit": 0.37520833673576515
+    },
+    "drift_m5": {
+     "within_recording": 0.9777777939413984,
+     "same_day": 0.76645834237958,
+     "cross_visit": 0.4928125019883737
+    },
+    "drift_m20": {
+     "within_recording": 0.9722222386548917,
+     "same_day": 0.7360416770912707,
+     "cross_visit": 0.5326041679829359
+    },
+    "within_m20": {
+     "within_recording": 0.9833333492279053,
+     "same_day": 0.7075000097664694,
+     "cross_visit": 0.481250001816079
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9663889057313403,
+     "same_day": 0.7268750099310031,
+     "cross_visit": 0.5722916689235718
+    },
+    "pca_m20": {
+     "within_recording": 0.9077777969340484,
+     "same_day": 0.6370833409018815,
+     "cross_visit": 0.4104166694606344
+    },
+    "rand_m50": {
+     "within_recording": 0.9575000172480941,
+     "same_day": 0.6366666745394468,
+     "cross_visit": 0.37250000327670324
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9366666844114662,
+     "same_day": 0.68020834227403,
+     "cross_visit": 0.477291668811813
+    }
+   },
+   "labram_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9000000129143397,
+     "cross_visit": 0.5377083372945587
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9543750136780242,
+     "cross_visit": 0.628541670460254
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9650000139294813,
+     "cross_visit": 0.656145836544844
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.942083346284926,
+     "cross_visit": 0.5987500045914202
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9645833472721279,
+     "cross_visit": 0.6985416716895998
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9670833472162486,
+     "cross_visit": 0.6558333370213707
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.899791679593424,
+     "cross_visit": 0.5382291705813259
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.988333348929882,
+     "same_day": 0.7875000110516945,
+     "cross_visit": 0.3705208360683173
+    }
+   },
+   "reve_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.980000016093254,
+     "same_day": 0.6879166761413217,
+     "cross_visit": 0.29854166869384546
+    },
+    "drift_m5": {
+     "within_recording": 0.9866666823625565,
+     "same_day": 0.8035416770726442,
+     "cross_visit": 0.3887500022149955
+    },
+    "drift_m20": {
+     "within_recording": 0.9919444598257542,
+     "same_day": 0.8987500114521633,
+     "cross_visit": 0.4390625031121696
+    },
+    "within_m20": {
+     "within_recording": 0.9944444596767426,
+     "same_day": 0.8404166776066025,
+     "cross_visit": 0.39083333487312
+    },
+    "xdrift_m20": {
+     "within_recording": 0.988333348929882,
+     "same_day": 0.8283333443105221,
+     "cross_visit": 0.4847916689701378
+    },
+    "pca_m20": {
+     "within_recording": 0.9777777940034866,
+     "same_day": 0.7912500070407986,
+     "cross_visit": 0.3883333358447999
+    },
+    "rand_m50": {
+     "within_recording": 0.980277793854475,
+     "same_day": 0.6872916758991778,
+     "cross_visit": 0.2971875020923714
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9808333493769169,
+     "same_day": 0.7916666763989876,
+     "cross_visit": 0.3164583346961687
+    }
+   },
+   "reve_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 0.9977777928113938,
+     "same_day": 0.9775000145037969,
+     "cross_visit": 0.48291666867832345
+    },
+    "drift_m5": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9816666814188163,
+     "cross_visit": 0.5184375043880816
+    },
+    "drift_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9816666814188163,
+     "cross_visit": 0.5222916699557876
+    },
+    "within_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9816666814188163,
+     "cross_visit": 0.5147916689980775
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9983333483338356,
+     "same_day": 0.9814583480358123,
+     "cross_visit": 0.5846875038230792
+    },
+    "pca_m20": {
+     "within_recording": 0.9988889038562775,
+     "same_day": 0.9816666814188163,
+     "cross_visit": 0.5377083354784796
+    },
+    "rand_m50": {
+     "within_recording": 0.9977777928113938,
+     "same_day": 0.9775000145037969,
+     "cross_visit": 0.482500002036492
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9969444595277309,
+     "same_day": 0.8775000111199915,
+     "cross_visit": 0.2283333349817743
+    }
+   },
+   "ubm_base_pretrained_mean": {
+    "plain": {
+     "within_recording": 0.9938889041543006,
+     "same_day": 0.7375000095305343,
+     "cross_visit": 0.5002083365339786
+    },
+    "drift_m5": {
+     "within_recording": 0.9952777929604053,
+     "same_day": 0.845625010986502,
+     "cross_visit": 0.5609375036942462
+    },
+    "drift_m20": {
+     "within_recording": 0.9980555705726146,
+     "same_day": 0.9166666779667139,
+     "cross_visit": 0.6619791716104373
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.8091666787241896,
+     "cross_visit": 0.5739583378192037
+    },
+    "xdrift_m20": {
+     "within_recording": 0.9955555707216263,
+     "same_day": 0.8797916780070713,
+     "cross_visit": 0.7171875044004992
+    },
+    "pca_m20": {
+     "within_recording": 0.99666668176651,
+     "same_day": 0.861250011747082,
+     "cross_visit": 0.5772916699604441
+    },
+    "rand_m50": {
+     "within_recording": 0.9936111263930798,
+     "same_day": 0.7379166761257996,
+     "cross_visit": 0.5010416692278038
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9883333488677939,
+     "same_day": 0.815208343990768,
+     "cross_visit": 0.5268750022475918
+    }
+   },
+   "ubm_base_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9604166803260644,
+     "cross_visit": 0.6625000050136198
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9739583474273483,
+     "cross_visit": 0.6883333399659023
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9820833479985595,
+     "cross_visit": 0.7337500075111165
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9758333475639422,
+     "cross_visit": 0.7104166738533725
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9770833477377892,
+     "cross_visit": 0.7822916726271312
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9779166810214519,
+     "cross_visit": 0.7197916717889409
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9604166803260644,
+     "cross_visit": 0.662187504939114
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9969444595277309,
+     "same_day": 0.8808333455274503,
+     "cross_visit": 0.4470833367202431
+    }
+   },
+   "ubm_base_random_perchannel": {
+    "plain": {
+     "within_recording": 0.6627777985607585,
+     "same_day": 0.38875000659997266,
+     "cross_visit": 0.2254166685199986
+    },
+    "drift_m5": {
+     "within_recording": 0.8172222432059546,
+     "same_day": 0.5452083409763873,
+     "cross_visit": 0.29708333596742403
+    },
+    "drift_m20": {
+     "within_recording": 0.8469444643085201,
+     "same_day": 0.5835416749119758,
+     "cross_visit": 0.30489583598294606
+    },
+    "within_m20": {
+     "within_recording": 0.8494444645941257,
+     "same_day": 0.5462500079224507,
+     "cross_visit": 0.29062500364768007
+    },
+    "xdrift_m20": {
+     "within_recording": 0.8452777978653709,
+     "same_day": 0.6225000076772024,
+     "cross_visit": 0.3261458364936213
+    },
+    "pca_m20": {
+     "within_recording": 0.8027777993430694,
+     "same_day": 0.5504166746512056,
+     "cross_visit": 0.28583333586963516
+    },
+    "rand_m50": {
+     "within_recording": 0.6633333541142444,
+     "same_day": 0.3889583399829765,
+     "cross_visit": 0.22531250189058483
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.6602777981199324,
+     "same_day": 0.36979167313935857,
+     "cross_visit": 0.23093750240126004
+    }
+   },
+   "ubm_tiny_pretrained_perchannel": {
+    "plain": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9575000140195091,
+     "cross_visit": 0.5816666706309964
+    },
+    "drift_m5": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9758333476260305,
+     "cross_visit": 0.6270833377338325
+    },
+    "drift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9802083478619655,
+     "cross_visit": 0.6636458391866957
+    },
+    "within_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9750000141561032,
+     "cross_visit": 0.6610416724191358
+    },
+    "xdrift_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9758333479364713,
+     "cross_visit": 0.7064583394831667
+    },
+    "pca_m20": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.9779166807730992,
+     "cross_visit": 0.6583333394490183
+    },
+    "rand_m50": {
+     "within_recording": 1.0000000149011612,
+     "same_day": 0.957708347402513,
+     "cross_visit": 0.5811458371113986
+    },
+    "drift_m20+matcher": {
+     "within_recording": 0.9963889040052891,
+     "same_day": 0.8472916776624818,
+     "cross_visit": 0.3847916685277596
+    }
+   }
+  }
+ },
+ "n": 60,
+ "ms": [
+  5,
+  20
+ ],
+ "gallery": 15
+}

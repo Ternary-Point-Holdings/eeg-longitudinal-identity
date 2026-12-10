@@ -1,0 +1,133 @@
+[
+ {
+  "model": "classical",
+  "status": "ok",
+  "non_finite": {},
+  "sizes": {
+   "band_power": 305,
+   "connectivity": 10980,
+   "coh_complex": 7320
+  },
+  "seconds": 16.821154356002808
+ },
+ {
+  "model": "ubm_tiny",
+  "status": "ok",
+  "twin_extra_reinit": 1,
+  "token_shape": [
+   2,
+   61,
+   16,
+   192
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "ubm_tiny_pretrained_perchannel": 11712,
+   "ubm_tiny_pretrained_mean": 192,
+   "ubm_tiny_random_perchannel": 11712,
+   "ubm_tiny_random_mean": 192
+  },
+  "seconds": 45.93815732002258
+ },
+ {
+  "model": "ubm_small",
+  "status": "ok",
+  "twin_extra_reinit": 1,
+  "token_shape": [
+   2,
+   61,
+   16,
+   384
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "ubm_small_pretrained_perchannel": 23424,
+   "ubm_small_pretrained_mean": 384,
+   "ubm_small_random_perchannel": 23424,
+   "ubm_small_random_mean": 384
+  },
+  "seconds": 59.795676708221436
+ },
+ {
+  "model": "ubm_base",
+  "status": "ok",
+  "twin_extra_reinit": 1,
+  "token_shape": [
+   2,
+   61,
+   16,
+   768
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "ubm_base_pretrained_perchannel": 46848,
+   "ubm_base_pretrained_mean": 768,
+   "ubm_base_random_perchannel": 46848,
+   "ubm_base_random_mean": 768
+  },
+  "seconds": 167.97614860534668
+ },
+ {
+  "model": "labram",
+  "status": "ok",
+  "twin_extra_reinit": 0,
+  "token_shape": [
+   2,
+   61,
+   8,
+   200
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "labram_pretrained_perchannel": 12200,
+   "labram_pretrained_mean": 200,
+   "labram_random_perchannel": 12200,
+   "labram_random_mean": 200
+  },
+  "seconds": 33.469884157180786
+ },
+ {
+  "model": "cbramod",
+  "status": "ok",
+  "twin_extra_reinit": 24,
+  "token_shape": [
+   2,
+   61,
+   8,
+   200
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "cbramod_pretrained_perchannel": 12200,
+   "cbramod_pretrained_mean": 200,
+   "cbramod_random_perchannel": 12200,
+   "cbramod_random_mean": 200
+  },
+  "seconds": 51.82506561279297
+ },
+ {
+  "model": "reve",
+  "status": "ok",
+  "twin_extra_reinit": 0,
+  "token_shape": [
+   2,
+   61,
+   8,
+   512
+  ],
+  "perturb_argmax_channel": 5,
+  "non_finite": {},
+  "sizes": {
+   "reve_pretrained_perchannel": 31232,
+   "reve_pretrained_mean": 512,
+   "reve_random_perchannel": 31232,
+   "reve_random_mean": 512
+  },
+  "seconds": 77.04105949401855
+ }
+]

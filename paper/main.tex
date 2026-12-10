@@ -1,0 +1,607 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage{arxiv_modern}
+\hypersetup{
+  pdftitle={Within-Recording Identity Is Not Longitudinal Identity: A Multi-Year, Pre-Specified Audit of EEG Foundation Models},
+  pdfauthor={Nishant Bhargava}
+}
+
+\begin{document}
+
+% ==============================================================================
+% HERO TITLE BLOCK (Meta FAIR / Google DeepMind arXiv Preprint Aesthetic)
+% ==============================================================================
+\thispagestyle{empty}
+\noindent{\color{Cobalt}\rule{\textwidth}{2.0pt}}\\[-2pt]
+{\sffamily\scriptsize\bfseries\color{TealAccent}\MakeUppercase{Preprint}\quad\color{RuleGray}$\vert$\quad\color{Slate}\MakeUppercase{EEG Foundation Models \& Longitudinal Neuroimaging Audit}}
+
+\vspace{8pt}
+\noindent{\sffamily\bfseries\fontsize{18.5}{22.5}\selectfont\color{Ink}%
+Within-Recording Identity Is Not Longitudinal Identity:\\
+A Multi-Year, Pre-Specified Audit of EEG Foundation Models\par}
+
+\vspace{9pt}
+\noindent{\sffamily\normalsize\color{Ink}%
+\textbf{Nishant Bhargava}\textsuperscript{1,\textdagger}}\\[2.5pt]
+{\sffamily\small\color{Slate}%
+\textsuperscript{1}Ternary Point Holding (Independent Research)\qquad
+\textsuperscript{\textdagger}Purdue University (Undergraduate Student)}\\[1.5pt]
+{\sffamily\footnotesize\color{Slate}%
+\faEnvelope[regular]\hspace{4pt}\href{mailto:nbhargava@ternarypoint.com}{\texttt{nbhargava@ternarypoint.com}}\quad$\cdot$\quad\href{mailto:bharga57@purdue.edu}{\texttt{bharga57@purdue.edu}}\qquad
+{\scriptsize\color{Muted}Conducted independently under Ternary Point Holding.}}
+
+\vspace{7pt}
+\noindent
+\metapill{\faDatabase}{OpenNeuro \texttt{ds005385} $\cdot$ \texttt{ds004148} $\cdot$ \texttt{ds007176}}\hspace{4pt}%
+\metapill{\faShield*}{Pre-Specified (Local SHA-256)}\hspace{4pt}%
+\metapill{\faGithub}{\href{https://github.com/Ternary-Point-Holdings/eeg-identity-paper}{Code \& Per-Person Outputs}}
+
+\begin{abstractcard}
+{\sffamily\bfseries\small\color{Navy}Abstract}\\[3pt]
+{\small
+Recent diagnostic studies report that frozen electroencephalography (EEG) foundation models classify participants at 80--100\% accuracy inside a single recording session, and these scores are frequently interpreted as stable personal identity when motivating erasure, disentanglement, or privacy risk analyses. Yet evaluating windows drawn from the \emph{same recording} confounds persistent neurophysiology with transient cap placement, electrode impedance, and session state.
+
+We test cross-visit persistence across three public longitudinal cohorts totaling 313 healthy adults (307 with repeat visits): the 5-year Dortmund Vital Study (\texttt{ds005385}, $N=208$), the 1-month Southwest University cohort (\texttt{ds004148}, $N=60$), and an independent 7--21-month holdout cohort (\texttt{ds007176}, $N=45$, 39 multi-visit) evaluated under a locally frozen pre-analysis protocol. Auditing four frozen foundation models---Meta's Universal Brain Model (UBM v0.1, released December 9, 2026), LaBraM, CBraMod, and REVE---against identical-architecture random-weight twins and microvolt classical baselines yields five primary findings. First, within-recording accuracy does not carry over across visits: open-set Equal Error Rate (EER) on plain eyes-closed UBM rises from $0.3\%$ to $12.2\%$ at five years on Dortmund, from $0.0\%$ to $14.0\%$ at one month on SWU, and from $0.0\%$ to $19.8\%$ on \texttt{ds007176}; single-window probes drop from $99$--$100\%$ to $33$--$56\%$; and saturated within-recording leaderboards are only weakly informative of longitudinal rankings. Second, avoiding an intermediate 100-component PCA bottleneck before Within-Class Covariance Normalization (WCCN) reverses an apparent whitening failure everywhere, and projecting out 20 same-day nuisance directions recovers $+6$ to $+15$ percentage points across years, matching full-space same-day whitening within $0.5$ points. Third, UBM and classical complex phase coherency (which reproduces prior 5-year phase benchmarks at $77.6\%$ plain) fail on partly different participants ($\rho=0.60$): equal-weight 50/50 score fusion---with zero tuned weights---outperforms both across all six cohort--state cells, cutting 5-year EER to $3.7\%$ ($93.7\%$ Rank-1), while per-person error forensics flag a Visit-2 amplifier fault (\texttt{sub-005}) and an unexplained clean-EEG mismatch (\texttt{sub-516}). Fourth, for fixed architectures, learned pretraining improves cross-visit accuracy by $+34.5$ to $+51.4$ points over random-weight twins, while population-level sex, age, eye-state, and cognitive decoding remain stable across visits. Fifth, benchmark hygiene---lifting low-end high-pass cutoffs to $0.3$--$0.5$~Hz ($+1.1$ to $+17.6$ pts across broadband models), common average referencing ($+8.1$ to $+21.1$ pts), and equal-size same-sex galleries---shifts scores substantially. On untouched \texttt{ds007176}, 6 of 8 pre-specified hypotheses confirmed under Holm--Bonferroni control in both eye states with zero contradictions.
+
+\vspace{3.5pt}
+\noindent{\sffamily\scriptsize\color{Navy}\textbf{Keywords:}\hspace{4pt}\color{Slate}EEG foundation models; longitudinal brain fingerprinting; biometric verification; nuisance attribute projection; covariance normalization; pre-specified validation.}}
+\end{abstractcard}
+
+% ==============================================================================
+% 1. INTRODUCTION
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Self-supervised EEG foundation models have scaled rapidly to over 100{,}000 hours of human brain recordings \citep{jiang2024labram,wang2025cbramod,elouahidi2025reve,banville2026ubm}, alongside standardized multi-task benchmarks \citep{banville2026neuralbench} and critical audits of what pretraining contributes beyond architecture \citep{mayelasserre2026promises}. Across several 2026 diagnostic studies, frozen EEG foundation-model embeddings have been shown to separate participants linearly at 80--100\% accuracy inside a single session \citep{lin2026identitytrap,tai2026stillleaking,deng2026deft,marty2026neurogpt}. Those studies target distinct mechanisms---for instance, \citet{lin2026identitytrap} warn that clinical accuracy can exploit subject-identity shortcuts (a concern regardless of whether identity reflects the recording session or the person), and \citet{tai2026stillleaking} audits cross-encoder attribute transfer and enrolled-subject linkage. More broadly, however, near-ceiling within-recording subject classification is frequently read as evidence of persistent personal identity, leaving open how much of that signal survives when a participant returns on a different day (Figure~\ref{fig:overview}a).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_study_overview.pdf}
+  \caption{\textbf{Recording-session confound and three-cohort longitudinal audit design.}
+  (\textbf{a}) Single-recording evaluations draw probe and gallery segments sharing one cap fit, gel impedance, and session state, yielding 99--100\% matching. Longitudinal identity must persist across cap removal, re-application, and months to years.
+  (\textbf{b}) Three independent public cohorts spanning 313 adults across Germany, China, and Colombia, two mains frequencies (50 and 60~Hz), and two online references (FCz and right mastoid), including the holdout \texttt{ds007176} evaluated under a locally frozen pre-analysis protocol.
+  (\textbf{c}) Leak-free evaluation pipeline spanning four frozen foundation models, random-weight twins, microvolt classical baselines, subspace calibration, zero-parameter fusion, and confirmatory testing.}
+  \label{fig:overview}
+\end{figure}
+
+Within a single session, windows separated by seconds or minutes share identical electrode micro-placements, gel impedances, amplifier baselines, muscle tone, and circadian arousal; frozen EEG encoders readily absorb acquisition-level context \citep{zare2026negativecontrol}. Classical EEG biometrics work has long emphasized that session separation---not within-recording discrimination---is the true test of persistence \citep{maiorana2018tifs,zhang2021brainsci,dasilvacastanheira2021meg,fallahi2025peers}. Most closely related to our baseline, \citet{goldstein2026fingerprints} evaluated training-free phase and complex coherency fingerprinting on two cohorts that overlap ours---RestCog/SWU ($N=60$, $\sim$1~month) and Dortmund ($N=206$, $\sim$5~years)---reaching roughly $78\%$ Rank-1 at five years; \citet{politanskaia2026cerebralcortex} and \citet{park2026frontiers} mapped 5-year univariate spectral reliability on Dortmund, while \citet{gebregergis2026reliability} examined univariate dimension-wise reliability of frozen foundation models.
+
+Building directly on that foundation, our contribution is fourfold: (1) we audit four frozen EEG foundation models---including Meta's Universal Brain Model \citep[UBM v0.1, released December 9, 2026;][]{banville2026ubm}---across months and years under matched open-set EER, closed-set Rank-1, and 8-s window-probe protocols, reproducing \citet{goldstein2026fingerprints}'s phase benchmark ($77.6\%$ plain on Dortmund EC) as our classical anchor; (2) we diagnose why naive within-recording whitening appears to degrade high-dimensional embeddings (an unnecessary PCA bottleneck) and compare ambient-space whitening against 20-D same-day Nuisance Attribute Projection (NAP) and unsupervised top-component removal; (3) we test whether neural embeddings and classical phase coherency are complementary via zero-parameter 50/50 score fusion and run per-person error forensics; and (4) we test eight directional hypotheses under a locally frozen pre-analysis protocol on an untouched third cohort (\texttt{ds007176}, $N=45$), alongside pretrained-vs.-random-weight controls \citep[paralleling][on decoding]{mayelasserre2026promises} and preprocessing hygiene checks.
+
+% ==============================================================================
+% 2. EXPERIMENTAL DESIGN AND METHODS
+% ==============================================================================
+\section{Experimental Design and Methods}
+\label{sec:methods}
+
+\subsection{Three Independent Longitudinal Cohorts and Pre-Specification Order}
+\label{sec:cohorts}
+
+We evaluated three public BIDS resting-state EEG cohorts spanning three countries, two power-line frequencies, two online references, and retest intervals from 90~minutes to 5.2~years (Table~\ref{tab:cohorts}). None appears in the released v0.1 pretraining manifests of Meta's UBM \citep{banville2026ubm}; Dortmund is used in NeuralBench-EEG solely for Session-1 age and sex benchmarks with Session~2 excluded \citep{banville2026neuralbench}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Three independent longitudinal EEG cohorts.} All recordings are from healthy adults. Because closed-set gallery sizes differ ($G=52$, $15$, and $\approx 10$), cross-cohort comparisons lead with open-set EER. On \texttt{ds007176}, Design~A evaluates all 39 multi-visit participants; Design~C tracks the 24 participants with complete Visits~V0--V3 at fixed gallery size 12; 6 single-visit participants contribute strictly inside training folds for unsupervised variance estimation.}
+  \label{tab:cohorts}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccc@{}}
+    \toprule
+    \textbf{Cohort (OpenNeuro ID)} & \textbf{Site / Online Ref} & \textbf{Mains} & \textbf{EEG Ch.} & \textbf{Multi-Visit $N$} & \textbf{Age (yr)} & \textbf{Retest Cadence} & \textbf{Eval Gallery} \\
+    \midrule
+    Dortmund Vital (\texttt{ds005385}) & Germany / FCz & 50 Hz & 64 & 208 (62.5\% F) & 20--70 ($47.0 \pm 13.7$) & 2 h; mean 5.17 yr & 52 (4-fold $\times$ 5) \\
+    Southwest Univ. (\texttt{ds004148}) & China / FCz & 50 Hz & 61\textsuperscript{a} & 60 (53.3\% F) & 18--28 ($20.0 \pm 1.9$) & 90 min; $\sim$30 d & 15 (4-fold $\times$ 5) \\
+    \rowcolor{RowTint}
+    Henao Holdout (\texttt{ds007176})\textsuperscript{b} & Colombia / M2 & 60 Hz & 58\textsuperscript{c} & 39 (A) / 24 (C) & Healthy adults & $\sim$7, $\sim$14, $\sim$21 mo & $\approx$10 (A) / 12 (C) \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  \parbox{\textwidth}{\sffamily\scriptsize\color{Slate}%
+    \textsuperscript{a}61 common scalp channels retained across sessions.\quad
+    \textsuperscript{b}Raw OpenNeuro v1.0.2 contains 45 participants (6 single-visit, 39 multi-visit; up to 4 visits per participant drawn from session labels V0--V4); locally frozen protocol SHA-256 \texttt{0ae64a7b...}.\quad
+    \textsuperscript{c}58 scalp channels after removing HEO/VEO ocular channels; right-mastoid (M2) reference.
+  }
+\end{table}
+
+\leadin{Dortmund Vital Study (\texttt{ds005385}, v1.0.3).}
+Collected by \citet{getzmann2024dortmund}, this lifespan cohort provides 64-channel resting EEG (BrainAmp DC, 1000~Hz, FCz reference, 50~Hz mains) from 208 adults who returned after an average of 5.17~years (130 female [62.5\%], 78 male; baseline age 20--70). Each visit contains four 3-minute resting blocks: eyes-closed (EC) and eyes-open (EO) recorded before (\texttt{pre}) and after (\texttt{post}) a 2-hour cognitive battery. An important cohort-level caveat affects interpreting Dortmund's 5-year shift as pure biological aging: a linear classifier trained on Visit~1 vs.\ Visit~2 separates unseen strangers' recordings by visit at $79.7\%$ on Connectivity (CAR), $77.5\%$ on UBM-Base (\texttt{\_pc}), and $73.7\%$ on Phase Coherency (Appendix Figure~\ref{fig:supp_diag}a), compared with $57$--$62\%$ on 1-month SWU. Given Dortmund's baseline age spread ($\text{SD}=13.71$~yr) and $5.17$-yr interval ($d'=0.38$), even a noiseless oracle given exact scalar chronological age achieves at most $58.2\%$ empirically on this sample ($57.5\%$ under a Gaussian approximation). Thus, Dortmund's multi-year shift likely combines equipment, protocol, or lab-habituation drift alongside aging.
+
+\leadin{Southwest University Cohort (\texttt{ds004148}).}
+Collected by \citet{wang2022swu}, this cohort records 60 young adults (32 female, age 18--28; 61 common scalp channels, 500~Hz, FCz reference, 50~Hz mains) across three sessions (0~min, 90~min same-day, and $\sim$30~days later) during EC rest, EO rest, and three active tasks (Memory, Music, and Mental Arithmetic).
+
+\leadin{Holdout Cohort (\texttt{ds007176}, v1.0.2) and Pre-Specification Sequence.}
+Collected by \citet{henaoisaza2026ds007176} in Colombia (58 scalp channels after dropping HEO/VEO, right-mastoid reference, 60~Hz mains, EC and EO, no same-day repeats), this dataset is summarized in its companion paper and NEMAR mirror as 43 adults across four sessions. In the raw OpenNeuro v1.0.2 BIDS release used here, 45 participants have raw EEG recordings, with each individual completing \emph{up to four visits} drawn from five study-wave labels (\texttt{ses-V0}--\texttt{ses-V4}, spaced $\sim$7.2~months apart): 24 complete \texttt{V0--V3}, 5 \texttt{V0,V1,V2,V4}, 5 \texttt{V0,V1,V2}, 3 \texttt{V0,V1,V3}, 2 \texttt{V0,V1}, and 6 \texttt{V0}-only (yielding 39 multi-visit participants for Design~A and 24 complete-visit participants for Design~C). We executed the holdout audit in a strict four-step order: (1) inspect public BIDS text metadata only (\texttt{participants.tsv}, \texttt{README.md}, JSON/TSV/header files; no EEG signals downloaded and \texttt{derivatives/} untouched); (2) edit the protocol to reflect the observed visit counts ($24$ complete \texttt{V0--V3}, no same-day repeats); (3) freeze and hash \texttt{PRE\_REGISTRATION.md} locally on 10~December~2026 (06:35~UTC, SHA-256 \nolinkurl{0ae64a7b3271ac2e029fad6fd890a492fe6cbcf8e2486d185af8ba272d164678}, saved in \texttt{logs/v3\_prereg\_hash.txt}; note that this hash was timestamped locally rather than posted publicly beforehand); and (4) download and analyze the \texttt{ds007176} EEG waveforms (Appendix~\ref{app:prereg}).
+
+\subsection{Preprocessing, Checkpoints, and Baselines}
+\label{sec:models}
+
+All recordings were converted to microvolts, resampled to 200~Hz, notch-filtered at local mains frequencies (50 or 60~Hz), and segmented into non-overlapping 8-second windows. For within-recording evaluation, each recording was split chronologically into its first and second halves (\texttt{h0} vs.\ \texttt{h1}) to preclude overlap leakage. Baseline preprocessing used a $0.1$--$75$~Hz bandpass matching UBM's native extractor. Because REVE \citep{elouahidi2025reve} was pretrained at $0.5$--$99.5$~Hz and CBraMod \citep{wang2025cbramod} at $0.3$--$75$~Hz, we ran a full $2 \times 2$ filter factorization on REVE ($\{0.1, 0.5\} \times \{75, 99.5\}$~Hz, plus a 100~Hz harmonic notch on SWU), a $0.1$ vs.\ $0.3$~Hz ablation on CBraMod, and an exploratory $0.1 \rightarrow 0.5$~Hz fairness sweep across UBM, LaBraM, and all classical features on all three cohorts.
+
+\leadin{Frozen Foundation Models and Random-Weight Twins.}
+We evaluated zero-shot frozen embeddings from four public checkpoints: \textbf{Meta UBM v0.1} \citep{banville2026ubm} (\texttt{universal-brain} package / Hugging Face \texttt{facebook/universal-brain-\{tiny,small,base\}}, released December~9, 2026 and downloaded December~9--10, 2026; Tiny $d=192$ [5.3M encoder params], Small $d=384$ [21M], Base $d=768$ [85M encoder / 130.4M total]); \textbf{LaBraM-Base} \citep{jiang2024labram} (\texttt{braindecode/labram-pretrained}, $d=200$, 12 layers); \textbf{CBraMod} \citep{wang2025cbramod} (\texttt{braindecode/cbramod-pretrained}, $d=200$, 12 criss-cross layers); and \textbf{REVE-Base} \citep{elouahidi2025reve} (\texttt{brain-bzh/reve-base}, $d=512$, 22 layers, 4D positional embeddings). For every encoder we extracted both \emph{per-electrode pooling} (\texttt{\_pc}, concatenating time-averaged channel tokens in $\R^{C \cdot d}$) and \emph{channel-averaged pooling} (\texttt{\_mean}, $\R^{d}$). Following the frozen random-weight control design used for decoding by \citet{mayelasserre2026promises}, we also ran freshly initialized \emph{random-weight twins} of identical architecture (UBM-Base and LaBraM) through the exact same pipeline.
+
+\leadin{Microvolt Classical Baselines.}
+Directly on the microvolt windows (native reference and Common Average Reference, CAR), we extracted three training-free baselines: \textbf{Band Power} (log Welch PSD across $\delta,\theta,\alpha,\beta,\gamma$ per channel), \textbf{Broadband Connectivity} (vectorized Fisher-$z$ inter-channel correlation), and \textbf{Complex Phase Coherency} (\texttt{coh\_complex}, real and imaginary multitaper coherency in $\alpha$ [8--13~Hz] and $\beta$ [13--30~Hz], closely matching the phase geometry studied by \citealt{goldstein2026fingerprints}).
+
+\subsection{Leak-Free Evaluation, Calibration, Fusion, and Statistics}
+\label{sec:geometry}
+
+Every identification and verification score used strictly \emph{subject-disjoint} splits (4 folds $\times$ 5 repeats = 20 splits): all normalization, subspace, whitening, and score-standardization parameters were estimated solely from training-fold participants ($75\%$) and applied out-of-sample to held-out gallery participants ($25\%$). Because closed-set \textbf{Rank-1} depends directly on gallery size ($G=52$ on Dortmund, $15$ on SWU, $\approx 10$ on \texttt{ds007176}), we lead cross-cohort comparisons with gallery-size-invariant open-set \textbf{Equal Error Rate (EER)}, alongside Rank-1, Rank-5, ROC-AUC, and TAR@1\%FAR. To directly replicate 2026 diagnostic audits \citep{lin2026identitytrap,deng2026deft}, we also trained regularized multi-class linear subject classifiers on single 8-s Visit-1 windows from all $N$ participants and evaluated held-out windows inside the same recording, same day, and later visit.
+
+\leadin{Ambient-Space WCCN (Without PCA Bottleneck) and Nuisance Attribute Projection.}
+High-dimensional per-electrode features ($D$ up to $49{,}152$) vastly exceed training sample size ($n \le 156$). Preceding Within-Class Covariance Normalization \citep[WCCN;][]{hatch2006wccn} with a 100-component PCA bottleneck discards informative person-specific directions outside the top-100 span. Instead, using standard thin-SVD linear algebra, let $Z \in \R^{M \times D}$ collect $M$ centered training-fold nuisance-difference vectors (within-recording half differences, same-day \texttt{pre}--\texttt{post} differences, or cross-visit differences), with empirical covariance $S_W = \frac{1}{M} Z^\top Z$ and shrunk covariance
+\begin{equation}
+  \Sigma_\alpha = (1 - \alpha)\, S_W + \alpha\,\bar{\lambda}\, I_D, \qquad \bar{\lambda} = \frac{\tr(S_W)}{D}.
+  \label{eq:regcov}
+\end{equation}
+From the thin SVD $Z/\sqrt{M} = Q \operatorname{diag}(\sigma_1,\dots,\sigma_r) V^\top$ ($r \le M$), applying $\Sigma_\alpha^{-1/2}$ directly in ambient space in $O(rD)$ time preserves the full $(D-r)$-dimensional orthogonal complement without forming a $D \times D$ matrix:
+\begin{equation}
+  \Sigma_\alpha^{-1/2} x
+  = c_0\, x + V \operatorname{diag}\!\left( \frac{1}{\sqrt{(1-\alpha)\sigma_j^2 + \alpha\bar{\lambda}}} - c_0 \right) V^\top x,
+  \qquad c_0 = \frac{1}{\sqrt{\alpha\bar{\lambda}}},
+  \label{eq:ambwccn}
+\end{equation}
+using fixed $\alpha = 0.1$ in primary tests (insensitive across $\alpha \in [0.01, 0.25]$, Oracle Approximating Shrinkage \citep{chen2010oas}, and inner CV). In the sharp low-rank limit, \textbf{Nuisance Attribute Projection} \citep[NAP;][]{solomonoff2005nap} orthogonally removes the top $m=20$ right singular nuisance vectors $V_{20} \in \R^{D \times 20}$:
+\begin{equation}
+  \tilde{x} = \frac{(I_D - V_{20} V_{20}^\top)\, x}{\norm{(I_D - V_{20} V_{20}^\top)\, x}_2}.
+  \label{eq:nap}
+\end{equation}
+We benchmark NAP against unsupervised \textbf{All-but-the-Top} \citep[\texttt{pca20};][]{mu2018allbutthetop}, which deletes the top 20 recording principal components without session labels, and a 20-D random subspace control. Subspace alignment is quantified via unseen 5-year drift variance captured, $E_{5\text{yr}}(V_{20}) = \norm{Z_{\text{test},5\text{yr}} V_{20}}_F^2 / \norm{Z_{\text{test},5\text{yr}}}_F^2$, and Grassmannian overlap $\mathcal{O}(V_A, V_B) = \frac{1}{20}\norm{V_A^\top V_B}_F^2$.
+
+\leadin{Zero-Parameter 50/50 Score Fusion and Participant-Level Inference.}
+Using only training-fold impostor means and standard deviations $(\mu_k, \sigma_k)$---with zero tuned mixing weights---we average standardized UBM (\texttt{\_pc}) and Phase Coherency (CAR) cosine similarity matrices:
+\begin{equation}
+  s_{\text{fuse}}(p, g) = \frac{1}{2}\left(\frac{s_{\text{UBM}}(p, g) - \mu_{\text{UBM}}}{\sigma_{\text{UBM}}} + \frac{s_{\text{Coh}}(p, g) - \mu_{\text{Coh}}}{\sigma_{\text{Coh}}}\right).
+  \label{eq:fusion}
+\end{equation}
+All paired comparisons operate strictly at the \emph{participant level} ($N=208, 60, 39,$ or $24$) via two-sided sign-flip permutation tests (10{,}000 permutations, Phipson--Smyth exact correction $p=(b+1)/(B+1)$; \citealt{phipson2010permutation}) and 95\% participant-level bootstrap CIs. All eight primary EC hypotheses on \texttt{ds007176} are controlled as one family via Holm--Bonferroni correction at $\alpha = 0.05$ \citep{holm1979simple}.
+
+% ==============================================================================
+% 3. RESULTS
+% ==============================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Within-Recording Saturation and Cross-Visit Degradation}
+\label{sec:res_mirage}
+
+\begin{finding}
+\textbf{Finding 1.} Within-recording subject identification saturates near 99--100\% for every strong representation, then degrades steeply across visits: open-set EER rises from $\le 0.3\%$ to $12.2$--$19.8\%$ on plain UBM across all three cohorts, single-window probes fall 44--68 points, and saturated within-recording scores are only weakly informative of longitudinal rankings.
+\end{finding}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_audit_mirage.pdf}
+  \caption{\textbf{Within-recording saturation versus cross-visit degradation across three cohorts.}
+  (\textbf{a}) Open-set Equal Error Rate (EER, lower is better) for plain eyes-closed embeddings rises from near zero within a recording (hollow markers) to 9.7--30.2\% across visits (filled markers), including a 40$\times$ increase on Meta UBM over five years.
+  (\textbf{b}) Direct replication of 2026 single-window closed-set subject probes (8-s windows, Dortmund EC, $N=208$, chance $0.5\%$): every method sits at 98.6--100.0\% inside one recording, then drops to 32.5--55.7\% five years later, with classical Band Power exceeding every per-electrode foundation model.
+  (\textbf{c}) Within-recording vs.\ 5-year Rank-1 on Dortmund EC across deduplicated 9-method sets: per-electrode models saturate in the 95--100\% ceiling zone ($\rho=+0.20$, n.s.).
+  (\textbf{d}) Per-electrode rank agreement across all six cohort--state cells: positive but non-significant in 5/6 cells plain-vs.-plain (with $k=9$, significance requires $\rho \gtrsim 0.7$) and non-significant in 6/6 cells against calibrated matchers.}
+  \label{fig:mirage}
+\end{figure}
+
+Inside a single recording session, every pretrained EEG foundation model achieves near-ceiling subject verification. Across all three cohorts, plain eyes-closed Meta UBM (\texttt{\_pc}) scored $0.3\%$ EER ($99.8\%$ Rank-1) on Dortmund, $0.0\%$ EER ($100.0\%$ Rank-1) on SWU, and $0.0\%$ EER ($99.9\%$ Rank-1) on \texttt{ds007176} (Table~\ref{tab:main_ladder}). Once the cap was removed and re-applied on a later visit, open-set verification degraded steeply in every model and cohort (Figure~\ref{fig:mirage}a). On plain UBM (\texttt{\_pc}), EER rose 40-fold to $12.2\%$ at five years on Dortmund ($75.1\%$ Rank-1 at $G=52$, $91.8\%$ Rank-5, $52.3\%$ TAR@1\%FAR), to $14.0\%$ at one month on SWU ($71.1\%$ Rank-1 at $G=15$), and to $19.8\%$ at 7--21~months on \texttt{ds007176} ($71.1\%$ Rank-1 at $G\approx 10$). LaBraM ($12.0$--$30.2\%$ EER), CBraMod ($14.9$--$23.1\%$), and published-filter REVE ($16.6$--$21.4\%$) showed the same multi-fold EER inflation. Notably, our training-free Phase Coherency (CAR) baseline reached $9.7\%$ EER and $77.6\%$ Rank-1 on 5-year Dortmund EC ($N=208$), closely reproducing \citet{goldstein2026fingerprints}'s $\sim 78\%$ benchmark ($N=206$).
+
+This cross-visit drop is not specific to untrained cosine matching. Replicating the 8-s single-window linear subject classifier used in 2026 diagnostic audits \citep{lin2026identitytrap,deng2026deft} produced an even larger gap (Figure~\ref{fig:mirage}b). On Dortmund EC ($N=208$, chance $0.5\%$), every foundation model and classical baseline scored $98.6$--$100.0\%$ inside the same recording, then dropped to $32.5$--$55.7\%$ five years later. REVE fell 67.5 points from $100.0\%$ to $32.5\%$ (last overall), while classical Band Power ($54.7\%$) outperformed every per-electrode foundation model (Meta UBM $52.3\%$, LaBraM $47.6\%$, CBraMod $42.0\%$). SWU ($N=60$) showed the same single-window drop one month later ($97.7$--$100.0\% \rightarrow 37.4$--$63.3\%$).
+
+Because per-electrode representations cluster tightly near the 95--100\% ceiling inside one recording, within-recording leaderboards are only weakly informative of cross-visit rankings (Figure~\ref{fig:mirage}c--d). Across deduplicated 9-method sets (3 CAR classical baselines + 6 per-electrode foundation models), all six plain within-recording vs.\ cross-visit Spearman correlations were positive, yet with $k=9$ methods (where significance requires $\rho \gtrsim 0.7$) five of six were non-significant (Dortmund EC $+0.20$, EO $+0.60$; SWU EC $+0.15$; \texttt{ds007176} EC $+0.06$, EO $+0.29$; all $p \ge 0.088$; SWU EO reached $+0.77, p=0.016$). Against calibrated cross-visit matchers or window probes, rank correlations were near zero or negative across all 6 cells ($\rho = -0.53$ to $+0.22$, all $p \ge 0.14$; on SWU EC window probes, all 9 methods tied at $100.0\%$).
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Longitudinal verification (EER) and identification (Rank-1) across three cohorts (Eyes Closed).} Open-set EER (\%) allows direct cross-cohort comparison across differing gallery sizes ($G=52, 15, \approx 10$). Within-recording (WR) Rank-1 is contrasted against plain cross-visit Rank-1/EER, unsupervised \texttt{pca20}, and 20-D same-day NAP (forward V0$\rightarrow$V1 NAP on \texttt{ds007176} unseen future visits V2--V4). Complete Eyes-Open results appear in Appendix Table~\ref{tab:supp_eo}.}
+  \label{tab:main_ladder}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l*{3}{rrrr}@{}}
+    \toprule
+    & \multicolumn{4}{c}{\textbf{Dortmund EC (5 yr, $N=208$, $G=52$)}}
+    & \multicolumn{4}{c}{\textbf{SWU EC (1 mo, $N=60$, $G=15$)}}
+    & \multicolumn{4}{c}{\textbf{\texttt{ds007176} EC (7--21 mo, $N=39$)}} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+    \textbf{Representation} & WR & Plain (EER) & \texttt{pca20} & NAP (EER) & WR & Plain (EER) & \texttt{pca20} & NAP (EER) & WR & Plain (EER) & \texttt{pca20} & Fwd-NAP \\
+    \midrule
+    \multicolumn{13}{l}{\textit{Pretrained Foundation Models (Per-Electrode, \texttt{\_pc})}} \\
+    Meta UBM-Base & 99.8 & 75.1 (12.2) & 81.9 & 87.5 (5.8) & 100.0 & 71.1 (14.0) & 76.1 & 77.5 (12.0) & 99.9 & 71.1 (19.8) & 79.7 & 77.7 \\
+    Meta UBM-Small & 99.9 & 67.3 (14.7) & 74.8 & 81.1 (7.4) & 100.0 & 65.1 (15.9) & 71.0 & 72.5 (13.8) & -- & -- & -- & -- \\
+    Meta UBM-Tiny & 99.8 & 68.2 (13.8) & 75.9 & 81.4 (7.6) & 100.0 & 64.6 (15.6) & 72.6 & 73.9 (13.0) & 100.0 & 62.0 (23.2) & 73.1 & 71.8 \\
+    LaBraM-Base (0.1 Hz) & 99.2 & 67.9 (12.0) & 75.7 & 80.8 (6.9) & 100.0 & 64.8 (15.2) & 73.6 & 73.9 (13.1) & 98.9 & 51.9 (30.2) & 66.9 & 64.8 \\
+    CBraMod (0.1 / 0.3 Hz)\textsuperscript{a} & 97.5 & 59.2 (14.9) & 67.7 & 73.6 (9.6) & 99.2 & 47.3 (23.1) & 59.8 & 61.1 (16.9) & 99.2 & 66.4 (21.8) & 72.7 & 73.1 \\
+    REVE-Base (pub. filt.)\textsuperscript{b} & 99.6 & 59.4 (16.6) & 64.5 & 67.0 (11.7) & 100.0 & 60.7 (18.0) & 63.7 & 62.6 (17.6) & 100.0 & 67.5 (21.4) & 69.8 & 71.7 \\
+    \midrule
+    \multicolumn{13}{l}{\textit{Channel-Averaged (\texttt{\_mean}) \& Random-Weight Controls}} \\
+    Meta UBM-Base (\texttt{\_mean}) & 98.4 & 66.5 (14.0) & 70.3 & 82.4 (7.3) & 97.3 & 58.2 (19.5) & 66.1 & 74.8 (13.1) & 99.2 & 60.9 (23.7) & 68.9 & 76.1 \\
+    UBM-Base Random Twin (\texttt{\_pc}) & 60.6 & 27.6 (26.0) & 28.0 & 41.6 (18.1) & 69.5 & 30.3 (32.6) & 36.8 & 40.3 (25.0) & 69.6 & 36.7 (33.8) & 36.0 & 46.1 \\
+    \midrule
+    \multicolumn{13}{l}{\textit{Classical Microvolt Baselines (Common Average Reference, CAR)}} \\
+    Band Power (5 bands) & 92.2 & 60.5 (16.7) & 74.4 & 81.2 (8.1) & 90.7 & 55.2 (23.4) & 68.2 & 68.8 (16.7) & 95.0 & 65.0 (22.5) & 73.9 & 79.2 \\
+    Broadband Connectivity & 99.2 & 74.7 (10.5) & 80.3 & 85.0 (7.0) & 99.9 & 66.0 (17.4) & 76.3 & 74.0 (14.1) & 99.6 & 76.0 (19.1) & 80.3 & 81.9 \\
+    Complex Phase Coherency & 97.6 & 77.6 (9.7) & 84.9 & 88.4 (6.0) & 96.9 & 75.9 (13.5) & 78.9 & 80.2 (12.3) & 95.1 & 75.0 (17.4) & 76.7 & 80.0 \\
+    \midrule
+    \rowcolor{TealTint}
+    \textbf{50/50 Score Fusion (UBM + Phase)} & -- & \textbf{87.2 (6.6)} & \textbf{91.1} & \textbf{93.7 (3.7)} & -- & \textbf{83.6 (9.4)} & \textbf{87.2} & \textbf{86.3 (9.1)} & -- & \textbf{82.3 (13.8)} & \textbf{87.4} & \textbf{87.9}\textsuperscript{c} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  \parbox{\textwidth}{\sffamily\scriptsize\color{Slate}%
+    \textsuperscript{a}Dortmund/SWU show baseline 0.1--75~Hz CBraMod; at its published 0.3--75~Hz high-pass, CBraMod reaches 83.5\% NAP on Dortmund EC (Section~\ref{sec:res_hygiene}).\quad
+    \textsuperscript{b}REVE uses published 0.5--99.5~Hz on Dortmund/SWU and pre-specified 0.5--75~Hz on \texttt{ds007176}.\quad
+    \textsuperscript{c}On \texttt{ds007176} EC, 50/50 fusion achieves 11.7\% EER (AUC 0.950) under \texttt{pca20} and 87.9\% Rank-1 / 11.2\% EER (AUC 0.955) under forward NAP on strictly future visits V2--V4.
+  }
+\end{table}
+
+\FloatBarrier
+\subsection{Calibration Geometry: Avoiding the PCA Bottleneck and Low-Rank Session Drift}
+\label{sec:res_geometry}
+
+\begin{finding}
+\textbf{Finding 2.} Preceding WCCN with a 100-component PCA bottleneck drops cross-visit accuracy by up to 23 points, whereas applying WCCN directly in ambient space reverses the sign in every cohort. Removing 20 same-day nuisance directions matches full-space same-day whitening within $0.5$ points while preserving identity directions that blind \texttt{pca20} discards in compact embeddings.
+\end{finding}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_calibration_geometry.pdf}
+  \caption{\textbf{Geometry of cross-visit calibration across cohorts and dimensions.}
+  (\textbf{a}) Preceding within-recording WCCN with a 100-component PCA bottleneck (\texttt{PCA+W}) degrades UBM across every cohort (pink band), whereas ambient-space WCCN (\texttt{Amb.}) improves plain cosine everywhere. Full-space same-day WCCN and 20-D same-day NAP perform virtually identically (0.0--0.5 pt gap, teal band).
+  (\textbf{b}) High-dimensional per-electrode features benefit substantially from unsupervised anisotropy removal (\texttt{pca20}: 55--67\% of NAP's gain), whereas in compact averaged embeddings \texttt{pca20} often harms accuracy while same-day NAP adds $+12$ to $+20$ points over \texttt{pca20}.
+  (\textbf{c}) Grassmannian subspace overlap and unseen 5-year drift variance captured on Dortmund EC: \texttt{pca20} and 20-D same-day NAP capture nearly identical shares of 5-year drift in compact embeddings (75\% vs.\ 74\% on UBM \texttt{\_mean}; 82\% vs.\ 81\% on LaBraM \texttt{\_mean}), indicating that NAP's advantage over \texttt{pca20} stems from removing less person-specific identity.}
+  \label{fig:geometry}
+\end{figure}
+
+In standard pipelines, fitting a within-recording WCCN matcher appeared to \emph{harm} high-dimensional foundation models across visits---dropping UBM (\texttt{\_pc}) from $75.1\% \rightarrow 69.8\%$ on Dortmund EC, $71.1\% \rightarrow 48.6\%$ on SWU EC, and $71.1\% \rightarrow 56.8\%$ on \texttt{ds007176} EC (Figure~\ref{fig:geometry}a, pink band). That degradation turned out to be a dimensionality-reduction artifact: compressing $49{,}152$-D embeddings into 100 total-variance principal components before whitening threw away person-specific variance outside the top-100 span. Applying regularized WCCN directly in ambient space (Eq.~\ref{eq:ambwccn}) preserved the orthogonal complement and reversed the sign in every cohort: within-recording ambient WCCN lifted plain UBM to $82.7\%$ ($+7.6, p=0.0001$) on Dortmund EC, $80.3\%$ ($+12.1$) on Dortmund EO, $76.4\%$ ($+5.3$) on SWU EC, $71.6\%$ ($+5.4$) on SWU EO, and $75.1\%$ ($+4.0, p=0.0001$) on \texttt{ds007176} EC.
+
+Replacing full-space same-day covariance whitening with a 20-dimensional orthogonal projection (same-day NAP, Eq.~\ref{eq:nap}) lost virtually no accuracy (Figure~\ref{fig:geometry}a, teal band): across Dortmund and SWU (EC and EO), 20-D same-day NAP matched full-space same-day WCCN within $0.0$--$0.5$ points ($87.5\%$ vs.\ $87.9\%$ on Dortmund EC, EER $5.8\%$; $83.4\%$ vs.\ $83.9\%$ EO; $77.5\%$ vs.\ $77.5\%$ SWU EC, EER $12.0\%$; $73.4\%$ vs.\ $73.6\%$ SWU EO), and sat within $1$ point of oracle cross-visit whitening ($88.4\%$).
+
+Comparing same-day NAP against unsupervised \texttt{pca20} clarifies why session labels matter in lower dimensions (Figure~\ref{fig:geometry}b--c). In high-dimensional per-electrode spaces, embeddings are anisotropic, so deleting the top 20 unlabeled principal components recovers 55--67\% of NAP's gain (while removing 20 random directions changes accuracy by $\le 0.3$ pts). In compact channel-averaged embeddings ($D = 200$--$768$), however, \texttt{pca20} actively degrades accuracy (LaBraM \texttt{\_mean} $54.5\% \rightarrow 40.6\%$; REVE \texttt{\_mean} $48.4\% \rightarrow 33.1\%$), whereas same-day NAP outperforms \texttt{pca20} by $+12.1$ pts on UBM, $+18.1$ on LaBraM, and $+19.6$ on REVE (and $+8.8$ pts on \texttt{ds007176}, $p=0.0004$). Crucially, Figure~\ref{fig:geometry}c shows that \texttt{pca20} and same-day NAP capture nearly the \emph{exact same share} of unseen 5-year drift variance in compact embeddings ($75\%$ vs.\ $74\%$ on UBM \texttt{\_mean}; $82\%$ vs.\ $81\%$ on LaBraM \texttt{\_mean}). Drift variance captured alone therefore cannot explain why NAP succeeds where \texttt{pca20} fails; rather, same-day NAP selectively removes within-person nuisance while sparing person-specific identity directions that dominate the top 20 total-variance components of compact embeddings.
+
+\FloatBarrier
+\subsection{Complementary Representations, Zero-Parameter Fusion, and Biometric Forensics}
+\label{sec:res_fusion}
+
+\begin{finding}
+\textbf{Finding 3.} Pretrained foundation models and classical phase coherency fail on partly different participants ($\rho = 0.60$). Zero-parameter 50/50 score fusion outperforms both constituents in 6 of 6 cohort--state cells (reaching 3.7\% EER and 93.7\% Rank-1 at 5 years), while per-person forensics trace 76--92\% of residual errors to 20\% of participants and flag two anomalies in public \texttt{ds005385}.
+\end{finding}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_fusion_and_zoo.pdf}
+  \caption{\textbf{Complementary representations, zero-parameter score fusion, and biometric forensics.}
+  (\textbf{a}) Equal-weight 50/50 standardized score fusion of Meta UBM (\texttt{\_pc}) and Phase Coherency (CAR) significantly beats both constituents across all six cohort--state cells ($+4.8$ to $+8.5$ pts over the stronger single; verified fusion EER printed below each label).
+  (\textbf{b}) Per-person Dortmund EC cross-visit accuracy ($N=208$) shows moderate agreement between UBM and Phase Coherency ($\rho=0.60$), compared with tighter clustering among foundation models ($\rho=0.78$--$0.84$, inset). Red rings mark \texttt{sub-005} (Visit-2 amplifier fault) and \texttt{sub-516} (clean EEG, unexplained cross-visit mismatch).
+  (\textbf{c}) Lorenz curves show Doddington biometric-zoo skew: the worst 20\% of individuals account for 76--92\% of all errors.}
+  \label{fig:fusion}
+\end{figure}
+
+Individually, foundation models and classical phase coherency traded leads by eye state: after same-day NAP, Phase Coherency (CAR) edged out Meta UBM in eyes-closed rest ($88.4\%$ vs.\ $87.5\%$ on Dortmund, EER $6.0\%$ vs.\ $5.8\%$; $80.2\%$ vs.\ $77.5\%$ on SWU), whereas UBM led in eyes-open rest ($83.4\%$ vs.\ $78.3\%$ on Dortmund, EER $6.5\%$ vs.\ $8.9\%$; $73.4\%$ vs.\ $60.0\%$ on SWU, EER $12.2\%$ vs.\ $19.8\%$). Inspecting per-person accuracy clarified the overlap (Figure~\ref{fig:fusion}b, inset): foundation models clustered tightly with one another ($\rho = 0.78$--$0.84$ across UBM, LaBraM, and CBraMod), whereas Phase Coherency showed only moderate correlation with neural models ($\rho = 0.58$--$0.60$), meaning the two families struggle on partly different participants.
+
+Combining them required zero tuned weights. Averaging standardized UBM and Phase Coherency similarities equally (Eq.~\ref{eq:fusion}) beat \emph{both} constituents significantly in \textbf{all 6 cohort--state cells} (Figure~\ref{fig:fusion}a; Table~\ref{tab:fusion_detail}). On 5-year Dortmund EC, 50/50 fusion cut EER from $5.8$--$6.0\%$ down to \textbf{3.7\%} and lifted Rank-1 to \textbf{93.7\%} ($+5.3$ pts over Phase Coherency, $p=0.0001$; Rank-5 $98.2\%$; even on uncalibrated plain scores, fusion rose $+9.6$ pts to $87.2\%$, EER $6.6\%$). Consistent gains held on Dortmund EO (EER $5.2\%$, $89.7\%$ Rank-1), SWU EC (EER $9.1\%$, $86.3\%$), SWU EO (EER $11.6\%$, $78.2\%$), and holdout \texttt{ds007176} (EER $11.7\%$ EC / $11.5\%$ EO; Rank-1 $87.4\%$ / $88.3\%$; AUC $0.950$ / $0.951$; Holm $p \le 0.001$). Adding Band Power as a third equal-weight stream contributed at most $0.2$--$1.9$ points.
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Zero-parameter 50/50 score fusion (Meta UBM \texttt{\_pc} + Phase Coherency CAR) across all cohorts and eye states.} Margins ($\Delta$) compare fusion against the \emph{stronger} individual constituent. Calibration uses 20-D same-day NAP on Dortmund/SWU and unsupervised \texttt{pca20} on \texttt{ds007176} (matching pre-specified H7).}
+  \label{tab:fusion_detail}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lccccccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Meta UBM (\texttt{\_pc})}}
+    & \multicolumn{2}{c}{\textbf{Phase Coh.\ (CAR)}}
+    & \multicolumn{4}{c}{\textbf{50/50 Score Fusion (0 tuned wts)}} & \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}
+    \textbf{Cohort / State} & R1 (\%) & EER (\%) & R1 (\%) & EER (\%) & R1 (\%) & R5 (\%) & EER (\%) & $\Delta$ vs.\ Best & \textbf{$p$-value} \\
+    \midrule
+    Dortmund EC (5 yr, NAP) & 87.5 & 5.8 & 88.4 & 6.0 & \textbf{93.7} & 98.2 & \textbf{3.7} & $+5.3$ & $0.0001$ \\
+    Dortmund EO (5 yr, NAP) & 83.4 & 6.5 & 78.3 & 8.9 & \textbf{89.7} & 97.4 & \textbf{5.2} & $+6.2$ & $0.0001$ \\
+    SWU EC (1 mo, NAP)      & 77.5 & 12.0 & 80.2 & 12.3 & \textbf{86.3} & 97.6 & \textbf{9.1} & $+6.0$ & $0.0009$ \\
+    SWU EO (1 mo, NAP)      & 73.4 & 12.2 & 60.0 & 19.8 & \textbf{78.2} & 96.9 & \textbf{11.6} & $+4.8$ & $0.0210$ \\
+    \rowcolor{TealTint}
+    \texttt{ds007176} EC (\texttt{pca20}) & 79.7 & 15.5 & 76.7 & 16.2 & \textbf{87.4} & -- & \textbf{11.7} & $+7.8$ & $0.0010$\textsuperscript{a} \\
+    \rowcolor{TealTint}
+    \texttt{ds007176} EO (\texttt{pca20}) & 79.8 & 14.8 & 76.2 & 17.6 & \textbf{88.3} & -- & \textbf{11.5} & $+8.5$ & $0.0008$\textsuperscript{a} \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  \parbox{\textwidth}{\sffamily\scriptsize\color{Slate}%
+    \textsuperscript{a}Holm--Bonferroni corrected confirmatory $p$-value (max $p$ against both singles; fusion exceeds Phase Coherency by $+10.7$ pts in EC and $+12.0$ pts in EO, both $p=0.0001$).
+  }
+\end{table}
+
+\leadin{Biometric-Zoo Concentration and Public-Dataset Forensics.}
+Errors concentrated heavily in a small tail of participants: mirroring Doddington's biometric menagerie \citep{doddington1998zoo}, the worst 20\% of Dortmund participants accounted for $76\%$ of UBM errors, $79\%$ of Phase Coherency errors, and $92\%$ of 50/50 fusion errors (Figure~\ref{fig:fusion}c). Inspecting the lowest-ranked participants in public \texttt{ds005385} flagged two concrete anomalies (we did not verify whether these correspond to the two subjects omitted in \citealt{goldstein2026fingerprints}'s $N=206$ sample): \textbf{\texttt{sub-005}} had clean Visit-1 EEG ($11$--$22\,\mu\text{V}$ median) but an extreme broadband Visit-2 fault across all 64 channels ($861\,\mu\text{V}$ EC / $452\,\mu\text{V}$ EO, alpha erased; cross-visit rank 100--171/208 despite rank~1 inside Visit~2); meanwhile, \textbf{\texttt{sub-516}} had clean, alpha-normal EEG on both visits ($13$--$22\,\mu\text{V}$, clear $10.1$--$10.5$~Hz posterior alpha peaks) yet ranked 60th--197th of 208 against itself across visits on both UBM and Phase Coherency despite ranking 1st within Visit~2. Because no single consistent nearest-neighbor partner emerged across both models and eye states, we classify \texttt{sub-516} conservatively as an unexplained cross-visit mismatch warranting verification with the dataset maintainers. In an exploratory zero-overlap check on the clean Dortmund subset ($n=179$, excluding the 29 highest-amplitude participants), a participant's 2-hour eyes-open stability correlated moderately with their 5-year eyes-closed survival---using completely disjoint recordings---across all representations (Band Power $\rho=+0.324$, $p=9.7\times 10^{-6}$; Phase Coherency $\rho=+0.290$, $p=8.1\times 10^{-5}$; CBraMod $\rho=+0.263$; LaBraM $\rho=+0.241$; Meta UBM $\rho=+0.228$, $p=0.0021$; vs.\ within-recording UBM $\rho=-0.032$, $p=0.67$), suggesting that individual temporal stability contributes modestly beyond isolated bad recordings.
+
+\FloatBarrier
+\subsection{Pretraining Controls, Group Decoding, and Exploratory Subspace Analyses}
+\label{sec:res_mech}
+
+\begin{finding}
+\textbf{Finding 4.} For fixed architectures, learned pretraining improves cross-visit accuracy by $+34.5$ to $+51.4$ points over identical random-weight twins (alongside a comparable jump in within-recording quality). Meanwhile, group-level sex, age, eye-state, and cognitive decoding remain 5-year stable---with foundation models leading all four---even as individual matching drops 25 points.
+\end{finding}
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_mechanism_dissociation.pdf}
+  \caption{\textbf{Pretraining controls, layer depth, and group-vs.-individual dissociation.}
+  (\textbf{a}) Pretrained UBM-Base beats its identical-architecture random-weight twin by $+37.2$ to $+51.4$ points across every cohort and eye state.
+  (\textbf{b}) Transformer layer depth profiles on Dortmund EC: UBM increases toward upper layers (9--12), whereas REVE's mid-depth peak failed to replicate on untouched \texttt{ds007176} (H8).
+  (\textbf{c}) Group-level decoding vs.\ individual identity: Sex AUC, Age correlation, Eyes accuracy (Dortmund, 5-year gap), and 5-way task decoding (SWU, 1-month gap) remain stable across visits---with UBM leading classical baselines on all four---while individual identification drops 25 percentage points.}
+  \label{fig:mech}
+\end{figure}
+
+To isolate the contribution of pretraining for a fixed architecture \citep[paralleling][on decoding tasks]{mayelasserre2026promises}, we evaluated identical-architecture random-weight twins under identical preprocessing (Figure~\ref{fig:mech}a). Pretrained UBM-Base exceeded its random twin by \textbf{$+37.2$ to $+51.4$ points} across every cohort and eye state (Dortmund EC $+45.9$, EO $+51.4$; SWU EC $+37.2$, EO $+42.9$; \texttt{ds007176} EC $+43.7$ [Holm $p=0.0008$], EO $+47.0$), with a comparable gap on LaBraM (\texttt{ds007176} EC $+34.5$ pts). Because pretraining also lifted within-recording accuracy substantially (UBM-Base Dortmund EC $60.6\% \rightarrow 99.8\%$), this gain reflects improved overall representation quality rather than longitudinal persistence selectively. Across UBM parameter scales, only Base clearly pulled ahead (beating Tiny by $+6.1$ to $+8.5$ pts), whereas Tiny matched or slightly exceeded Small in 5 of 6 eyes-closed comparisons (plain, \texttt{pca20}, and NAP on Dortmund and SWU; Table~\ref{tab:main_ladder}; Small was not evaluated on \texttt{ds007176}).
+
+Cross-visit individual drift did not compromise population-level biomedical decoding, revealing a clean \textbf{group-vs.-individual dissociation} (Figure~\ref{fig:mech}c; Appendix Table~\ref{tab:supp_downstream}). Linear probes trained solely on Visit~1 and tested on unseen participants five years later showed virtually zero degradation, and foundation models outperformed every classical baseline across all four tasks: \textbf{Sex AUC} reached $0.912$ on REVE and $0.887$ on UBM (vs.\ $0.819$ Connectivity CAR); \textbf{Age correlation} reached $r = 0.657$ (MAE $8.9$~yr) on UBM (vs.\ $r = 0.597$ Connectivity FCz), with a $-2.7$ to $-3.9$~yr Visit-2 prediction bias closely tracking expected ridge regression-to-the-mean attenuation $(r^2 - 1)\cdot 5.17$; \textbf{Eye-state accuracy} reached $94.7\%$ (\texttt{\_mean}) / $93.0\%$ (\texttt{\_pc}) on UBM (vs.\ $90.1\%$ Band Power); and \textbf{SWU 5-way task decoding} one month later reached $48.1\%$ on UBM (vs.\ $45.0\%$ Connectivity CAR and $39.9\%$ Phase Coherency).
+
+\leadin{Exploratory Subspace and Fatigue Analyses (Post-Hoc).}
+Two post-hoc analyses outside the pre-specified family shed further light on how pretrained embeddings respond to unsupervised component removal and same-day state shifts (Figure~\ref{fig:emergent}; additional exploratory REVE depth and perturbation diagnostics appear in Appendix~\ref{app:exp}):
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_emergent_mechanisms.pdf}
+  \caption{\textbf{Post-hoc exploratory analyses of unsupervised \texttt{pca20} and same-day fatigue shifts.}
+  (\textbf{a}) Paired comparison of unsupervised \texttt{pca20} gains on pretrained encoders vs.\ identical random-weight twins across all three cohorts ($^{**}p \le 0.005$, $^{***}p \le 0.001$; SWU n.s., $p > 0.6$).
+  (\textbf{b}) All six channel-averaged (\texttt{\_mean}) foundation models on Dortmund EC comparing plain 2-hour same-day accuracy (across the cognitive battery) against plain 5-year matched-state accuracy and 1-D cohort mean-centered 2-hour accuracy (\texttt{plain\_bc}).}
+  \label{fig:emergent}
+\end{figure}
+
+First, \textbf{unsupervised \texttt{pca20} helps pretrained models but fails or hurts random twins on Dortmund and \texttt{ds007176}} (Figure~\ref{fig:emergent}a). Deleting the top 20 recording PCs improved pretrained UBM and LaBraM by $+6.5$ to $+15.0$ pts across Dortmund and \texttt{ds007176} (\texttt{\_pc}), but yielded zero or negative change on identical random twins (Dortmund EC $+6.8$ vs.\ $+0.4$, paired permutation $p=0.0002$; EO $+11.2$ vs.\ $+0.4$, $p=0.0001$; \texttt{ds007176} UBM EC $+8.6$ vs.\ $-0.7$, $p=0.0008$; LaBraM EC $+15.0$ vs.\ $-3.1$, $p=0.0001$; \texttt{\_mean} twins $-10.5$ to $-11.8$ pts, $p \le 0.005$)---even though supervised NAP still improved those random twins ($+6$ to $+14$ pts). This pattern did \emph{not} hold on SWU ($N=60$), where random UBM (\texttt{\_pc}) also gained $+6.5$/$+6.0$ pts vs.\ pretrained $+5.0$/$+5.7$ pts ($p > 0.6$).
+
+Second, \textbf{in channel-averaged (\texttt{\_mean}) embeddings on Dortmund EC, 2-hour cognitive fatigue shifted several foundation models more than 5 years at matched fatigue state} (Figure~\ref{fig:emergent}b). Because Dortmund cross-visit pairs match fatigue state (\texttt{1pre}$\leftrightarrow$\texttt{2pre}, \texttt{1post}$\leftrightarrow$\texttt{2post}) whereas same-day pairs cross the 2-hour cognitive battery (\texttt{pre}$\leftrightarrow$\texttt{post}), 5-year plain Rank-1 significantly exceeded 2-hour Rank-1 in 3 of 6 \texttt{\_mean} models (UBM-Base $66.5\%$ vs.\ $57.4\%$, $+9.1$ pts, $p=0.0003$; UBM-Small $+7.0$, $p=0.005$; CBraMod $+4.5$, $p=0.043$), was non-significant in 2 (UBM-Tiny $+4.7$, $p=0.051$; LaBraM $+1.2$, $p=0.61$), and ran significantly in the \emph{opposite} direction for REVE ($39.0\%$ vs.\ $47.1\%$, $-8.1$ pts, $p=0.0028$). Held-out linear probes confirmed that foundation models decode 2-hour \texttt{pre} vs.\ \texttt{post} state far more strongly than classical phase or power (UBM-Base \texttt{\_mean} $86.6\%$ on Visit~1, generalizing $84.5\%$ five years later, vs.\ $62.5\%$ Phase Coherency and $64.5\%$ Band Power; Appendix Figure~\ref{fig:supp_diag}a); subtracting just the 1-D cohort-mean \texttt{pre}--\texttt{post} shift (\texttt{plain\_bc}) raised UBM 2-hour accuracy $+15.3$ pts to $72.7\%$, and no inversion appeared on SWU (where 90-min state decoding was $68.8\%$ and 90-min matching exceeded 1-month by $+30.3$ pts).
+
+\FloatBarrier
+\subsection{Benchmark Hygiene: Filter Cutoffs, Referencing, and Gallery Sex Confounds}
+\label{sec:res_hygiene}
+
+\begin{finding}
+\textbf{Finding 5.} Routine EEG preprocessing and gallery choices---low-end high-pass filtering ($+1.1$ to $+17.6$ pts across broadband models), common average referencing ($+8.1$ to $+21.1$ pts), and equal-size same-sex galleries (up to $20.1$ pts residual gap)---shift cross-visit scores by more than typical gaps between competing architectures.
+\end{finding}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_hygiene_confounds.pdf}
+  \caption{\textbf{EEG benchmark hygiene: filter cutoffs, perturbation mismatch, and gallery sex confounds.}
+  (\textbf{a}) Lifting the low-end high-pass cutoff from $0.1$ to $0.3$--$0.5$~Hz improves cross-visit accuracy for every broadband neural and classical method across Dortmund and SWU (20-D NAP), while leaving 8--30~Hz Phase Coherency unchanged ($0.0$ exact negative control); complete 6-cell matrix in Appendix Table~\ref{tab:supp_hp05}.
+  (\textbf{b}) Synthetic perturbation mismatch on Dortmund EC: REVE ranks \#1 under synthetic reference noise, dead channels, and combined artifacts (97--99\%) despite ranking lowest among neural models across real visits.
+  (\textbf{c}) Decomposing Dortmund EO male-minus-female gaps: equal-size same-sex galleries remove significance on UBM and Phase Coherency, while REVE ($+20.1^{***}$) and Connectivity CAR ($+13.7^{***}$) retain genuine sex disparities.}
+  \label{fig:hygiene}
+\end{figure}
+
+Evaluating REVE and CBraMod at UBM's $0.1$--$75$~Hz filter substantially understated their cross-visit accuracy. A $2 \times 2$ factorization on REVE showed that raising the low-end high-pass cutoff ($0.1 \rightarrow 0.5$~Hz) drove the entire gain ($+7.2$ to $+16.8$ pts plain across all three cohorts, all $p=0.0001$), whereas extending the upper passband ($75 \rightarrow 99.5$~Hz) added $-2.2$ to $+0.2$ pts (and un-notched 100~Hz harmonics on SWU hurt until notched). CBraMod's published $0.3$~Hz cutoff similarly added $+8.1$ to $+17.6$ pts ($83.5\%$ NAP on Dortmund EC).
+
+An exploratory $0.1 \rightarrow 0.5$~Hz fairness sweep across all models and cohorts (Figure~\ref{fig:hygiene}a; full 6-cell matrix in Appendix Table~\ref{tab:supp_hp05}) showed that every broadband representation gained calibrated Rank-1 accuracy from removing sub-$0.5$~Hz drift---including Meta UBM ($+1.1$ to $+7.4$ pts across all six cells, with one metric exception where Dortmund EC plain EER nudged $12.2\% \rightarrow 12.9\%$) and LaBraM ($+1.6$ to $+7.1$ pts)---while 8--30~Hz Phase Coherency moved by exactly $0.0$ points in all six cells as a negative control. At matched $0.3$--$0.5$~Hz on Dortmund EC (20-D NAP), model ordering remained stable: Meta UBM led foundation models at $89.0\%$, tied with Phase Coherency ($88.4\%$, $+0.6$, $p=0.56$), ahead of LaBraM ($83.7\%$), CBraMod ($83.5\%$), and REVE mid-depth ($79.8\%$). Across all three cohorts at $0.5$~Hz, UBM tied Phase Coherency in EC ($+0.6, +1.3, +4.1$; all n.s.) and exceeded it in EO ($+7.1, +20.8, +6.5$; all $p \le 0.04$).
+
+Finally, switching classical baselines from native reference to CAR added $+8.1$ pts for Dortmund Connectivity and $+14.9$ (Phase Coherency) to $+21.1$ pts (Connectivity) on mastoid-referenced \texttt{ds007176}. In Dortmund EO, raw male-minus-female gaps ($+9.3$ to $+26.5$ pts) were roughly half explained by Dortmund's 62.5\%-female gallery placing women against $\sim$31 same-sex distractors vs.\ $\sim$19 for men (Figure~\ref{fig:hygiene}c): in equal-size same-sex galleries, UBM ($+4.5$ pts, $p=0.09$) and Phase Coherency ($+5.3$ pts, $p=0.07$) dropped to non-significance, whereas \textbf{REVE} ($+20.1$ pts, $p<0.001$; EER $15.6\%$ F vs.\ $8.3\%$ M) and \textbf{Connectivity CAR} ($+13.7$ pts, $p<0.001$) retained genuine disparities (synthetic-perturbation details and sex cosine breakdowns appear in Appendix~\ref{app:exp}).
+
+\FloatBarrier
+\subsection{Pre-Specified Confirmatory Replication on Holdout \texttt{ds007176}}
+\label{sec:res_prereg}
+
+\begin{finding}
+\textbf{Finding 6.} On the independent Colombian holdout cohort (60~Hz mains, right-mastoid reference, 7--21-month retest cadence), 6 of 8 locally pre-specified hypotheses confirmed under Holm--Bonferroni control in both primary EC and secondary EO analyses, with zero contradictions.
+\end{finding}
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_preregistered_ds3.pdf}
+  \caption{\textbf{Confirmatory validation on holdout cohort \texttt{ds007176}.}
+  (\textbf{a}) Confirmatory forest plot of all eight pre-specified hypotheses with participant-level 95\% bootstrap CIs and Holm-adjusted $p$-values: 6/8 confirm in primary EC (teal circles) and the exact same 6/8 confirm in secondary EO (hollow squares), with 0/8 contradicted.
+  (\textbf{b}) Design~A ($N=39$) EC cross-visit leaderboard: zero-parameter 50/50 fusion leads every single representation at $87.4\%$ Rank-1 ($11.7\%$ EER).
+  (\textbf{c}) Within-cohort trajectory across the 24 complete-visit participants (Design~C, fixed gallery 12; H3): plain UBM shifts modestly from $61.9\%$ ($\sim$7~mo) to $56.9\%$ ($\sim$21~mo, n.s., underpowered at $n=24$), while calibrated trajectories stay near 67--71\%.}
+  \label{fig:ds3}
+\end{figure}
+
+Prior to downloading any \texttt{ds007176} EEG files, we froze eight directional hypotheses, the Holm--Bonferroni confirmatory family, and an automated rule selecting REVE's filter ($0.5$--$75$~Hz) strictly from Dortmund+SWU averages. Six core predictions confirmed out-of-sample (Figure~\ref{fig:ds3}; Table~\ref{tab:prereg}): within-recording vs.\ cross-visit degradation (H1: $+28.8$ pts, Holm $p=0.0008$), cross-visit vs.\ within-recording matcher gain (H2: $+8.1$ pts, $p=0.0078$; secondary H2e confirmed ambient WCCN improves plain by $+4.0$ pts while PCA-squeezed H2d drops $-14.2$ pts), All-but-the-Top gain (H4: $+8.6$ pts, $p=0.0010$), strictly forward NAP trained on Visits V0$\rightarrow$V1 of other people generalizing to unseen Visits V2--V4 (H5: $+8.9$ pts, $p=0.0008$), pretraining gain over random twins (H6: $+43.7$ pts, $p=0.0008$), and zero-parameter 50/50 fusion beating \emph{both} UBM and Phase Coherency (H7: $+7.8$ / $+10.7$ pts, Holm $p=0.0010$). The exact same 6/8 verdicts held in secondary EO tests.
+
+The two unconfirmed predictions establish clear boundary conditions. On H3 (within-cohort decay from $\sim$7 to $\sim$21~months among the 24 complete-visit adults; Figure~\ref{fig:ds3}c), plain UBM moved in the predicted direction ($61.9\% \rightarrow 56.9\%$, $+5.0$ pts) with wide uncertainty ($[-7.5, +17.3]$, $p=0.90$), indicating that the main loss occurs upon initial cap re-application rather than rapid year-two decay. On H8, REVE's block-11 mid-depth advantage did not replicate at $0.5$--$75$~Hz on plain cosine scores ($-0.7$ pts, $p=0.90$), preventing an over-generalized claim about intermediate REVE layers (exploratory Dortmund/calibrated REVE depth details are reported in Appendix~\ref{app:exp}).
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Pre-specified confirmatory scorecard on holdout cohort \texttt{ds007176}} (locally frozen prior to EEG download). Primary EC hypotheses are Holm--Bonferroni corrected as one 8-test family; secondary EO results replicate the exact same 6/8 verdicts.}
+  \label{tab:prereg}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}clrrclrrl@{}}
+    \toprule
+    & & \multicolumn{4}{c}{\textbf{Primary: Eyes Closed (EC)}} & \multicolumn{3}{c}{\textbf{Secondary: Eyes Open (EO)}} \\
+    \cmidrule(lr){3-6}\cmidrule(lr){7-9}
+    \textbf{ID} & \textbf{Pre-Specified Directional Hypothesis} & \textbf{$\Delta$ (pts)} & \textbf{95\% CI} & \textbf{Holm $p$} & \textbf{Verdict} & \textbf{$\Delta$ (pts)} & \textbf{Holm $p$} & \textbf{Verdict} \\
+    \midrule
+    H1 & Within-rec $\gg$ Cross-visit (UBM plain; $\ge 15$) & $+28.8$ & $[+22.1, +35.7]$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} & $+26.7$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    H2 & Cross-visit $>$ Within matcher (UBM \texttt{\_pc}) & $+8.1$ & $[+3.3, +13.2]$ & $0.0078$ & \textbf{\color{TealAccent}CONFIRMED} & $+7.9$ & $0.0018$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    H3 & Decay $\sim$7 mo $\rightarrow$ $\sim$21 mo (same $n=24$, plain) & $+5.0$ & $[-7.5, +17.3]$ & $0.8965$ & \color{Muted}Not conf. & $+3.0$ & $1.0000$ & \color{Muted}Not conf. \\
+    H4 & All-but-the-Top (\texttt{pca20}) $>$ Plain (UBM \texttt{\_pc}) & $+8.6$ & $[+5.0, +12.4]$ & $0.0010$ & \textbf{\color{TealAccent}CONFIRMED} & $+6.5$ & $0.0012$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    H5 & Forward NAP (V0$\rightarrow$V1) $>$ Plain on V2--V4 ($n=37$) & $+8.9$ & $[+5.7, +12.4]$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} & $+8.9$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    H6 & Pretrained $\gg$ Random twin (UBM \texttt{pca20}; $> 20$) & $+43.7$ & $[+37.3, +49.8]$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} & $+47.0$ & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    \rowcolor{TealTint}
+    H7 & 50/50 Fusion $>$ \emph{both} UBM \& Phase Coh.\ (\texttt{pca20}) & $+7.8$\textsuperscript{a} & $[+4.1, +11.6]$ & $0.0010$ & \textbf{\color{TealAccent}CONFIRMED} & $+8.5$\textsuperscript{a} & $0.0008$ & \textbf{\color{TealAccent}CONFIRMED} \\
+    H8 & REVE block-11 $>$ Final layer (0.5--75 Hz, plain) & $-0.7$ & $[-4.4, +2.9]$ & $0.8965$ & \color{Muted}Not conf. & $-0.3$ & $1.0000$ & \color{Muted}Not conf. \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  \parbox{\textwidth}{\sffamily\scriptsize\color{Slate}%
+    \textsuperscript{a}Smaller of the two paired fusion margins shown (fusion vs.\ Phase Coherency alone: $+10.7$ pts in EC, $+12.0$ pts in EO; both $p=0.0001$).
+  }
+\end{table}
+
+% ==============================================================================
+% 4. DISCUSSION
+% ==============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\leadin{Separating Session Signatures From Longitudinal Identity.}
+Prior diagnostic studies showed that frozen EEG foundation models linearly separate participants within a single session \citep{lin2026identitytrap,tai2026stillleaking,deng2026deft,marty2026neurogpt}. Our longitudinal audit shows what happens once cap placement and session state change across visits: single-window accuracy drops by roughly half and open-set verification EER increases up to 40-fold. For clinical shortcut audits \citep{lin2026identitytrap}, confounding by session identity and confounding by stable biological identity are both problematic; for representation design, cross-session adaptation \citep{tao2026adapters}, and EEG authentication \citep{fallahi2026neuroshield}, however, distinguishing transient session variance from multi-year traits is essential. Single-session splits and synthetic artifact tests (where REVE ranked \#1 at 97--99\% while performing worst across real visits) do not reliably proxy cross-visit robustness.
+
+\leadin{Why Neural Embeddings and Phase Coherency Complement Each Other.}
+Frozen patch-based foundation models and classical complex phase coherency capture partly distinct features. Foundation models share closely correlated per-person error profiles ($\rho=0.78$--$0.84$), excelling at local spatio-spectral waveform structure and eyes-open rest (where UBM exceeds phase coherency by $+7$ to $+21$ pts at $0.5$~Hz). Multitaper complex phase coherency instead captures global inter-electrode $\alpha/\beta$ phase relationships across all $\binom{C}{2}$ sensor pairs \citep{goldstein2026fingerprints}. Averaging their standardized scores with zero tuned weights therefore improves verification across all three cohorts, lowering 5-year Dortmund EER from $5.8$--$6.0\%$ to $3.7\%$ ($93.7\%$ Rank-1).
+
+\leadin{Practical Standards for Longitudinal EEG Audits.}
+Because pipeline and gallery choices moved accuracy by 8--21 points, future longitudinal EEG audits should: (1) lead cross-cohort comparisons with open-set EER alongside Rank-1/Rank-5 on subject-disjoint splits; (2) apply WCCN directly in ambient space rather than through a 100-D PCA bottleneck, and pair low-rank NAP with an unsupervised \texttt{pca20} baseline; (3) report both a matched $0.5$~Hz high-pass and model-published filters alongside CAR classical baselines; (4) test equal-size same-sex galleries before interpreting demographic gaps; and (5) run per-person self-rank forensics (flagging anomalies such as \texttt{sub-005} and \texttt{sub-516}) alongside held-out visit-classification controls before attributing multi-year shifts to biology.
+
+\leadin{Privacy Implications and Limitations.}
+From a privacy standpoint, raw cross-visit linkage is substantially weaker than within-recording scores imply ($12$--$20\%$ EER), yet combining frozen public UBM weights with 20 nuisance directions from unrelated individuals and classical phase coherency lowers 5-year EER to $3.7\%$---reinforcing the out-of-scope warnings against individual re-identification in UBM's model card \citep{banville2026ubm}. Six limitations bound our conclusions: (i) on Dortmund, a held-out linear probe separates Visit~1 from Visit~2 at up to $79.7\%$ vs.\ a $58.2\%$ empirical ($57.5\%$ Gaussian) scalar-aging ceiling, indicating that Dortmund's 5-year drift includes a substantial cohort-era, hardware, or protocol component beyond biological aging; (ii) all cohorts examine healthy adult resting-state EEG (plus three tasks in SWU), leaving clinical, sleep, pediatric, and ERP paradigms untested; (iii) holdout \texttt{ds007176} has modest sample size ($N=39$ multi-visit; $N=24$ complete \texttt{V0--V3}), leaving 7-to-21-month decay slopes underpowered; (iv) scalp EEG matching cannot separate cortical generators from stable cranial geometry or habitual muscle topography; (v) we evaluated frozen checkpoints (UBM v0.1 up to Base rather than unreleased Large), whereas longitudinal contrastive fine-tuning \citep{fallahi2025peers,fallahi2026neuroshield} could shift absolute ceilings; and (vi) our $0.5$~Hz fairness sweep, \texttt{pca20} twin contrast, and fatigue/depth diagnostics were exploratory post-hoc analyses, and our pre-analysis protocol was timestamped locally rather than posted on a public registry prior to data download.
+
+% ==============================================================================
+% 5. STATEMENTS & DISCLOSURES
+% ==============================================================================
+\section*{Data, Code, Ethics, and Disclosure Statements}
+
+\leadin{Data and Code Availability.}
+All recordings are publicly accessible via OpenNeuro: Dortmund Vital Study (\href{https://doi.org/10.18112/openneuro.ds005385.v1.0.3}{\texttt{ds005385}}, v1.0.3, CC0), Southwest University (\href{https://doi.org/10.1038/s41597-022-01607-9}{\texttt{ds004148}}), and Henao Isaza et al.\ (\href{https://doi.org/10.18112/openneuro.ds007176.v1.0.2}{\texttt{ds007176}}, v1.0.2). Frozen pretrained checkpoints were obtained from public releases (Meta UBM v0.1, LaBraM, CBraMod, REVE). Full analysis code, per-participant result files, figure scripts, and the locally timestamped pre-analysis protocol are publicly available at \url{https://github.com/Ternary-Point-Holdings/eeg-identity-paper}.
+
+\leadin{Ethics \& Competing Interests.}
+This study performed secondary analyses exclusively on de-identified public EEG datasets acquired under institutional ethics approvals reported in the original descriptors \citep{getzmann2024dortmund,wang2022swu,henaoisaza2026ds007176}. This work was conducted independently under Ternary Point Holding; the author declares no competing financial interests.
+
+\leadin{AI Assistance Disclosure.}
+Large language model assistants assisted with software engineering, code auditing, literature verification, figure scripting, and language editing. All experimental runs, statistical tests, bibliography records, and reported numbers were independently verified against logged JSON outputs and primary publication records by the author, who assumes full responsibility for the manuscript.
+
+% ==============================================================================
+% REFERENCES
+% ==============================================================================
+\bibliographystyle{apalike}
+\bibliography{references}
+
+% ==============================================================================
+% SUPPLEMENTARY APPENDIX
+% ==============================================================================
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\parskip}{3.5pt}
+\setlength{\intextsep}{7pt plus 2pt minus 2pt}
+\captionsetup{skip=4.5pt}
+\titlespacing*{\section}{0pt}{4pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt plus 1pt minus 1pt}{3pt}
+
+\section{Supplementary Tables, Protocol Record, and Exploratory Diagnostics}
+\label{app:supp}
+
+\subsection{Complete Eyes-Open Longitudinal Ladder}
+\label{app:eo}
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Longitudinal verification (EER) and identification (Rank-1) across all three cohorts (Eyes Open, EO).} Mirrors Main Text Table~\ref{tab:main_ladder} for eyes-open resting-state recordings across Dortmund ($N=208$), SWU ($N=60$), and \texttt{ds007176} ($N=39$).}
+  \label{tab:supp_eo}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l*{3}{rrrr}@{}}
+    \toprule
+    & \multicolumn{4}{c}{\textbf{Dortmund EO (5 yr, $N=208$, $G=52$)}}
+    & \multicolumn{4}{c}{\textbf{SWU EO (1 mo, $N=60$, $G=15$)}}
+    & \multicolumn{4}{c}{\textbf{\texttt{ds007176} EO (7--21 mo, $N=39$)}} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+    \textbf{Representation} & WR & Plain (EER) & \texttt{pca20} & NAP (EER) & WR & Plain (EER) & \texttt{pca20} & NAP (EER) & WR & Plain (EER) & \texttt{pca20} & Fwd-NAP \\
+    \midrule
+    Meta UBM-Base (\texttt{\_pc}) & 99.8 & 68.2 (14.4) & 79.4 & 83.4 (6.5) & 100.0 & 66.3 (15.7) & 72.0 & 73.4 (12.2) & 100.0 & 73.3 (19.0) & 79.8 & 81.5 \\
+    Meta UBM-Tiny (\texttt{\_pc}) & 99.6 & 63.5 (15.0) & 73.6 & 78.5 (7.9) & 100.0 & 58.2 (17.7) & 65.8 & 66.4 (15.2) & 100.0 & 63.5 (23.2) & 72.7 & 73.5 \\
+    LaBraM-Base (\texttt{\_pc}, 0.1 Hz) & 98.7 & 57.1 (15.8) & 70.0 & 75.1 (9.0) & 100.0 & 53.8 (20.7) & 65.6 & 65.6 (16.0) & 98.0 & 50.3 (31.8) & 62.4 & 64.3 \\
+    CBraMod (\texttt{\_pc}, 0.1 / 0.3 Hz) & 95.3 & 45.4 (20.4) & 56.5 & 65.2 (11.7) & 99.7 & 36.4 (29.0) & 45.0 & 47.8 (22.8) & 98.5 & 61.5 (23.9) & 69.4 & 73.1 \\
+    REVE-Base (\texttt{\_pc}, pub. filt.) & 98.9 & 58.2 (16.1) & 64.4 & 64.0 (12.2) & 100.0 & 60.5 (18.3) & 62.6 & 63.4 (16.9) & 100.0 & 69.8 (21.1) & 73.3 & 76.2 \\
+    Meta UBM-Base (\texttt{\_mean}) & 96.2 & 58.6 (17.4) & 64.4 & 77.0 (8.7) & 99.4 & 50.0 (22.3) & 57.7 & 66.2 (14.8) & 99.0 & 64.2 (22.4) & 70.9 & 75.6 \\
+    UBM Random Twin (\texttt{\_pc}) & 52.6 & 19.1 (31.0) & 19.5 & 32.0 (21.6) & 66.3 & 22.5 (38.6) & 28.6 & 30.5 (30.4) & 66.5 & 34.4 (35.6) & 32.7 & 39.2 \\
+    \midrule
+    Band Power (CAR) & 87.7 & 48.3 (19.9) & 67.7 & 72.9 (10.8) & 94.9 & 51.4 (22.7) & 58.2 & 66.6 (16.8) & 92.3 & 63.5 (23.1) & 74.8 & 79.1 \\
+    Broadband Connectivity (CAR) & 98.4 & 56.6 (17.8) & 75.4 & 77.5 (9.5) & 99.9 & 43.0 (28.6) & 62.3 & 60.7 (18.6) & 99.1 & 70.0 (21.8) & 77.5 & 79.4 \\
+    Complex Phase Coherency (CAR) & 94.2 & 64.4 (13.3) & 73.9 & 78.3 (8.9) & 97.2 & 52.2 (22.5) & 60.2 & 60.0 (19.8) & 92.5 & 74.0 (19.0) & 76.2 & 78.4 \\
+    \midrule
+    \rowcolor{TealTint}
+    \textbf{50/50 Score Fusion (UBM + Phase)} & -- & \textbf{78.8 (9.7)} & \textbf{87.5} & \textbf{89.7 (5.2)} & -- & \textbf{70.1 (14.1)} & \textbf{76.7} & \textbf{78.2 (11.6)} & -- & \textbf{84.8 (13.9)} & \textbf{88.3} & \textbf{89.1} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Complete Exploratory \texorpdfstring{$0.1 \rightarrow 0.5$}{0.1 to 0.5}~Hz Fairness Matrix}
+\label{app:hp05}
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Exploratory $0.1 \rightarrow 0.5$~Hz high-pass fairness sweep across all three cohorts and both eye states.} Calibrated cross-visit Rank-1 (\%) is shown before $\rightarrow$ after raising the high-pass cutoff (20-D same-day NAP on Dortmund/SWU; \texttt{pca20} on \texttt{ds007176}). Every broadband method gains accuracy ($+0.4$ to $+7.4$ pts); 8--30~Hz Phase Coherency serves as an exact $0.0$ negative control.}
+  \label{tab:supp_hp05}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    \textbf{Representation} & \textbf{Dortmund EC} & \textbf{Dortmund EO} & \textbf{SWU EC} & \textbf{SWU EO} & \textbf{\texttt{ds007176} EC} & \textbf{\texttt{ds007176} EO} \\
+    \midrule
+    Meta UBM-Base (\texttt{\_pc}) & $87.5 \rightarrow 89.0$ ($+1.5$) & $83.4 \rightarrow 85.4$ ($+2.0$) & $77.5 \rightarrow 81.6$ ($+4.0$) & $73.4 \rightarrow 80.8$ ($+7.4$) & $79.7 \rightarrow 80.8$ ($+1.1$) & $79.8 \rightarrow 82.7$ ($+3.0$) \\
+    LaBraM-Base (\texttt{\_pc})   & $80.8 \rightarrow 83.7$ ($+2.9$) & $75.1 \rightarrow 77.9$ ($+2.9$) & $73.9 \rightarrow 80.9$ ($+7.0$) & $65.6 \rightarrow 72.7$ ($+7.1$) & $66.9 \rightarrow 68.9$ ($+2.1$) & $62.4 \rightarrow 64.0$ ($+1.6$) \\
+    Band Power (CAR)              & $81.2 \rightarrow 84.3$ ($+3.0$) & $72.9 \rightarrow 74.4$ ($+1.5$) & $68.8 \rightarrow 71.7$ ($+2.9$) & $66.6 \rightarrow 67.1$ ($+0.5$) & $73.9 \rightarrow 77.7$ ($+3.8$) & $74.8 \rightarrow 76.2$ ($+1.4$) \\
+    Connectivity (CAR)            & $85.0 \rightarrow 86.1$ ($+1.1$) & $77.5 \rightarrow 78.9$ ($+1.4$) & $74.0 \rightarrow 76.1$ ($+2.1$) & $60.7 \rightarrow 62.0$ ($+1.3$) & $80.3 \rightarrow 81.3$ ($+1.0$) & $77.5 \rightarrow 78.0$ ($+0.4$) \\
+    \rowcolor{RowTint}
+    Phase Coherency (8--30 Hz)    & $88.4 \rightarrow 88.4$ ($0.0$)  & $78.3 \rightarrow 78.3$ ($0.0$)  & $80.2 \rightarrow 80.2$ ($0.0$)  & $60.0 \rightarrow 60.0$ ($0.0$)  & $76.7 \rightarrow 76.7$ ($0.0$)  & $76.2 \rightarrow 76.2$ ($0.0$)  \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\subsection{Downstream Group-Level Longitudinal Decoding}
+\label{app:downstream}
+
+\begin{table}[!ht]
+  \centering
+  \caption{\textbf{Group-level longitudinal decoding across 5 years (Dortmund) and 1 month (SWU).} Linear ridge/logistic probes trained on Session~1 are evaluated on held-out subjects at Session~1 (Same) and on the later visit (Later). Foundation models lead all four group tasks with negligible cross-visit loss.}
+  \label{tab:supp_downstream}
+  \tabfont
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}lcccccccc@{}}
+    \toprule
+    & \multicolumn{2}{c}{\textbf{Sex (Dortmund AUC)}} & \multicolumn{3}{c}{\textbf{Age (Dortmund $r$ / MAE yr)}} & \multicolumn{2}{c}{\textbf{Eyes (Dortmund \%)}} & \textbf{5-Way Task (SWU \%)} \\
+    \cmidrule(lr){2-3}\cmidrule(lr){4-6}\cmidrule(lr){7-8}\cmidrule(lr){9-9}
+    \textbf{Representation} & Same & 5 yr Later & Same $r$ & 5 yr $r$ & 5 yr MAE & Same & 5 yr Later & Same / 1 mo Later \\
+    \midrule
+    Meta UBM-Base (\texttt{\_pc})   & 0.879 & 0.887 & 0.616 & \textbf{0.657} & \textbf{8.9} & 92.2 & 93.0 & \textbf{53.7} / \textbf{48.1} \\
+    Meta UBM-Base (\texttt{\_mean}) & 0.845 & 0.868 & 0.595 & 0.626 & 9.2 & 92.1 & \textbf{94.7} & 50.8 / 46.2 \\
+    REVE-Base (CAR, \texttt{\_pc})  & \textbf{0.899} & \textbf{0.912} & 0.490 & 0.510 & 10.6 & 88.9 & 91.2 & 49.6 / 43.7\textsuperscript{a} \\
+    LaBraM-Base (\texttt{\_pc})     & 0.865 & 0.814 & 0.575 & 0.562 & 9.9 & 89.5 & 90.7 & 49.2 / 46.6 \\
+    CBraMod (\texttt{\_pc})         & 0.831 & 0.807 & 0.608 & 0.603 & 9.3 & 88.5 & 91.4 & 49.3 / 45.9 \\
+    \midrule
+    Connectivity (CAR)              & 0.847 & 0.819 & 0.524 & 0.566 & 9.9 & 90.1 & 89.3 & 49.3 / 45.0 \\
+    Connectivity (FCz)              & 0.847 & 0.810 & 0.556 & 0.597 & 9.3 & 89.4 & 89.5 & 47.7 / 42.8 \\
+    Band Power (CAR)                & 0.740 & 0.728 & 0.498 & 0.491 & 10.2 & 89.1 & 90.1 & 48.8 / 44.3 \\
+    Phase Coherency (CAR)           & 0.799 & 0.746 & 0.539 & 0.532 & 10.3 & 87.2 & 84.8 & 43.9 / 39.9 \\
+    \bottomrule
+  \end{tabular}%
+  }
+  \vspace{2pt}
+  \parbox{\textwidth}{\sffamily\scriptsize\color{Slate}%
+    \textsuperscript{a}SWU 5-way task row shows native-reference REVE (\texttt{reve\_pretrained\_perchannel}).
+  }
+\end{table}
+
+\clearpage
+\subsection{Pre-Specification Chronology and Deviations Log}
+\label{app:prereg}
+
+{\small\setstretch{1.03}%
+The holdout analysis on \texttt{ds007176} followed four strictly ordered steps: (1) inspection of public BIDS text metadata only (\texttt{participants.tsv}, \texttt{README.md}, \texttt{dataset\_description.json}, \texttt{*\_eeg.json}, \texttt{*\_channels.tsv}, \texttt{*\_scans.tsv}, and \texttt{.vhdr} headers via \texttt{inspect\_ds007176.py}; no EEG signal files downloaded and \texttt{derivatives/} unopened); (2) editing \texttt{PRE\_REGISTRATION.md} to incorporate metadata-verified sample sizes (24 participants with complete \texttt{V0--V3} vs.\ $\ge 35$ initially hoped, and absence of same-day repeats); (3) freezing and locally hashing \texttt{PRE\_REGISTRATION.md} on 10~December~2026 at 06:35~UTC (SHA-256 \nolinkurl{0ae64a7b3271ac2e029fad6fd890a492fe6cbcf8e2486d185af8ba272d164678}, stored locally in \texttt{logs/v3\_prereg\_hash.txt}; not publicly posted on an external registry prior to data download); and (4) downloading and analyzing the \texttt{ds007176} EEG files. Two execution notes apply: (a) an initial analysis worker timed out after $\sim$25\% of feature rows and was refactored into four parallel sub-jobs with zero algorithmic changes, reproducing all 43 initially logged plain rows identically; and (b) the $0.1 \rightarrow 0.5$~Hz fairness sweep on UBM, LaBraM, and classical features, the ambient-space WCCN controls on \texttt{ds007176}, the fusion EER table, and the post-hoc exploratory analyses in Figure~\ref{fig:emergent} and Section~\ref{app:exp} were added outside the pre-specified confirmatory family.\par}
+
+\subsection{Supplementary Exploratory Diagnostics}
+\label{app:exp}
+
+\begin{figure}[!ht]
+  \centering
+  \vspace{-5pt}
+  \includegraphics[width=0.86\textwidth]{figures/figS1_supp_diagnostics.pdf}
+  \vspace{-3pt}
+  \caption{\textbf{Supplementary Dortmund cohort-shift and exploratory REVE depth diagnostics.}
+  (\textbf{a}) Held-out stranger linear decoding on Dortmund EC for 2-hour \texttt{pre} vs.\ \texttt{post} cognitive state (blue) and Visit~1 vs.\ Visit~2 cohort-era shift (ochre), compared against the $58.2\%$ empirical ($57.5\%$ Gaussian) Bayes ceiling for scalar chronological aging.
+  (\textbf{b}) Exploratory REVE per-channel depth profile on Dortmund EC (\texttt{L05}--\texttt{L22}): same-cap 2-hour accuracy increases $+6.9$ pts from block~11 to block~22 while 5-year cross-visit accuracy declines $-9.4$ pts plain ($-14.7$ pts at $0.5$~Hz + NAP20). Because pre-specified H8 did not confirm on \texttt{ds007176}, this pattern is reported strictly as a Dortmund-specific exploratory observation.}
+  \label{fig:supp_diag}
+\end{figure}
+
+{\small\setstretch{1.03}%
+\leadin{Dortmund Cohort Shift and Exploratory REVE Depth Profile.}
+Figure~\ref{fig:supp_diag}a details the held-out linear state and visit classifiers referenced in Section~\ref{sec:cohorts} and Section~\ref{sec:res_mech}. On Dortmund EC, 2-hour \texttt{pre} vs.\ \texttt{post} state decoding reached $86.6\%$ on UBM-Base (\texttt{\_mean}), $84.6\%$ on REVE (CAR), $82.0\%$ on LaBraM, and $80.2\%$ on CBraMod, versus $64.5\%$ on Band Power and $62.5\%$ on Phase Coherency; Visit~1 vs.\ Visit~2 separability reached $79.7\%$ (Connectivity CAR) and $77.5\%$ (UBM-Base \texttt{\_pc}) against the $58.2\%$ empirical ($57.5\%$ Gaussian) aging ceiling. Figure~\ref{fig:supp_diag}b shows REVE's exploratory depth divergence on Dortmund EC: from block~11 to block~22, within-recording ($96.5\% \rightarrow 98.8\%$) and same-day ($84.5\% \rightarrow 91.4\%$) matching rose while 5-year cross-visit matching declined ($61.1\% \rightarrow 51.7\%$ plain; $80.8\% \rightarrow 66.1\%$ at $0.5$~Hz + NAP20; SWU $0.5$~Hz NAP: $75.8\% \rightarrow 64.5\%$). On \texttt{ds007176}, pre-specified plain H8 failed ($-0.7$ pts, $p=0.90$), though an exploratory post-hoc \texttt{pca20} check showed block~11 at $74.4\%$ vs.\ final layer $69.8\%$ ($+4.6$ pts, $p=0.020$).
+
+\leadin{Synthetic Perturbations, Loud-Recording Control, and Sex Cosine Anatomy.}
+On Dortmund EC synthetic perturbations (Figure~\ref{fig:hygiene}b), REVE ranked first against injected reference noise ($97.4\%$), three dead channels ($99.0\%$), and combined artifacts ($99.3\%$), confirming that within-recording perturbation robustness does not track real cross-visit stability. Dropping the 29 highest-amplitude Dortmund recordings in a matched gallery-44 control left calibrated UBM unchanged ($88.5\%$ vs.\ $88.5\%$ EC). Finally, decomposing Dortmund EO equal-size same-sex galleries showed that REVE's and Connectivity's residual male advantages reflected lower female 5-year genuine self-similarity ($0.178$ F vs.\ $0.260$ M on REVE EO; Connectivity EO $0.289$ vs.\ $0.398$) rather than higher female-to-female impostor similarity ($0.158$ vs.\ $0.169$ on REVE EO; $4.5\times$ narrower margin $+0.020$ vs.\ $+0.091$). Although male Dortmund recordings exhibited higher median microvolt amplitude ($22.4$ vs.\ $18.3\,\mu\text{V}$, Mann--Whitney $p=0.0011$), amplitude did not correlate with accuracy within either sex ($\rho=-0.02$ to $-0.04$).\par}
+
+\end{document}

@@ -1,0 +1,30 @@
+[
+ {
+  "job": "dortmund|classical",
+  "status": "ok",
+  "head_radius_mm": 96.7939820101365,
+  "non_finite": [],
+  "seconds": 459.7350981235504
+ },
+ {
+  "job": "dortmund|ubm_tiny",
+  "status": "ok",
+  "head_radius_mm": 96.7939820101365,
+  "non_finite": [],
+  "seconds": 521.9111976623535
+ },
+ {
+  "job": "dortmund|ubm_small",
+  "status": "ok",
+  "head_radius_mm": 96.7939820101365,
+  "non_finite": [],
+  "seconds": 534.9809520244598
+ },
+ {
+  "job": "dortmund|ubm_base",
+  "status": "ok",
+  "head_radius_mm": 96.7939820101365,
+  "non_finite": [],
+  "seconds": 766.6620824337006
+ }
+]

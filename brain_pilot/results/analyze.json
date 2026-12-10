@@ -1,0 +1,180 @@
+{
+ "status": "ok",
+ "n_subjects": 96,
+ "seeds": [
+  0,
+  1
+ ],
+ "chance_top1": 0.010416666666666666,
+ "identity": {
+  "adapter: other recordings, same seed": {
+   "top1": 0.96875,
+   "top5": 0.9895833730697632,
+   "mean_rank": 1.1614583358168602,
+   "own_sim": 0.7753198146820068,
+   "other_sim": -0.005855269730091095
+  },
+  "spectral baseline: other recordings": {
+   "top1": 0.7291666865348816,
+   "top5": 0.7916666865348816,
+   "mean_rank": 8.911458730697632,
+   "own_sim": 0.5891674757003784,
+   "other_sim": -0.00022805594926467165
+  },
+  "frozen-model embedding baseline: other recordings": {
+   "top1": 0.7604166865348816,
+   "top5": 0.8906250298023224,
+   "mean_rank": 4.1093751192092896,
+   "own_sim": 0.7078258395195007,
+   "other_sim": 0.00034858009894378483
+  },
+  "adapter: other recordings, other seed": {
+   "top1": 0.9739583432674408,
+   "top5": 0.9895833730697632,
+   "mean_rank": 1.0885416716337204,
+   "own_sim": 0.3831218183040619,
+   "other_sim": -0.003092898754402995
+  },
+  "adapter: same recordings, other seed": {
+   "top1": 1.0,
+   "top5": 1.0,
+   "mean_rank": 1.0,
+   "own_sim": 0.4396519362926483,
+   "other_sim": -0.003462353488430381
+  }
+ },
+ "traits": {
+  "age": {
+   "n": 96,
+   "adapter": {
+    "metric": "pearson_r",
+    "mean": 0.7330144067058001,
+    "sd_over_repeats": 0.036303800358834626
+   },
+   "spectral": {
+    "metric": "pearson_r",
+    "mean": 0.5601996912108248,
+    "sd_over_repeats": 0.027986096187132607
+   },
+   "embedding": {
+    "metric": "pearson_r",
+    "mean": 0.7344444716204219,
+    "sd_over_repeats": 0.04493538190664016
+   }
+  },
+  "p_factor": {
+   "n": 93,
+   "adapter": {
+    "metric": "pearson_r",
+    "mean": 0.029826375923849912,
+    "sd_over_repeats": 0.05879458824338406
+   },
+   "spectral": {
+    "metric": "pearson_r",
+    "mean": -0.19044376142377092,
+    "sd_over_repeats": 0.04530205285928498
+   },
+   "embedding": {
+    "metric": "pearson_r",
+    "mean": -0.15396460393524095,
+    "sd_over_repeats": 0.04237974615045031
+   }
+  },
+  "attention": {
+   "n": 93,
+   "adapter": {
+    "metric": "pearson_r",
+    "mean": -0.0584787889921925,
+    "sd_over_repeats": 0.0897594028880802
+   },
+   "spectral": {
+    "metric": "pearson_r",
+    "mean": -0.17110462308415966,
+    "sd_over_repeats": 0.058982237558517656
+   },
+   "embedding": {
+    "metric": "pearson_r",
+    "mean": -0.11150548662053121,
+    "sd_over_repeats": 0.056650284264847126
+   }
+  },
+  "internalizing": {
+   "n": 93,
+   "adapter": {
+    "metric": "pearson_r",
+    "mean": -0.136730199950267,
+    "sd_over_repeats": 0.04763379255866058
+   },
+   "spectral": {
+    "metric": "pearson_r",
+    "mean": -0.006382242539690245,
+    "sd_over_repeats": 0.07284052099593342
+   },
+   "embedding": {
+    "metric": "pearson_r",
+    "mean": 0.053026181746544485,
+    "sd_over_repeats": 0.04925713420931172
+   }
+  },
+  "externalizing": {
+   "n": 93,
+   "adapter": {
+    "metric": "pearson_r",
+    "mean": -0.1659772242558822,
+    "sd_over_repeats": 0.043564026463308536
+   },
+   "spectral": {
+    "metric": "pearson_r",
+    "mean": -0.08012048566288495,
+    "sd_over_repeats": 0.04182992746065572
+   },
+   "embedding": {
+    "metric": "pearson_r",
+    "mean": -0.02078362946431462,
+    "sd_over_repeats": 0.03189956379861908
+   }
+  },
+  "sex": {
+   "n": 96,
+   "adapter": {
+    "metric": "AUC",
+    "mean": 0.7832457983193277,
+    "sd_over_repeats": 0.019450934053001478
+   },
+   "spectral": {
+    "metric": "AUC",
+    "mean": 0.601155462184874,
+    "sd_over_repeats": 0.027994436507816276
+   },
+   "embedding": {
+    "metric": "AUC",
+    "mean": 0.8528886554621848,
+    "sd_over_repeats": 0.028261183234095433
+   }
+  }
+ },
+ "trait_note": "5-fold cross-validation repeated 5 times on 30 principal components; PCA fitted on all subjects without labels",
+ "personalization": {
+  "loss_no_adapter": 0.639070637524128,
+  "loss_own_adapter": 0.21330713535038134,
+  "loss_other_persons_adapter": 0.2333462046873239,
+  "own_vs_none": {
+   "mean_diff": -0.42576350217374664,
+   "rel_pct": -66.62229136723123,
+   "t": -120.33385406848667,
+   "share_better": 1.0
+  },
+  "own_vs_other": {
+   "mean_diff": -0.020039069336942498,
+   "rel_pct": -8.587698850210218,
+   "t": -18.77314304073253,
+   "share_better": 0.9895833333333334
+  },
+  "other_vs_none": {
+   "mean_diff": -0.40572443283680415,
+   "rel_pct": -63.48663340388348,
+   "t": -101.02837481951002,
+   "share_better": 1.0
+  }
+ }
+}

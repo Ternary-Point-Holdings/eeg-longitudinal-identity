@@ -1,0 +1,2502 @@
+{
+ "job": "dortmund|all|feats_revefilt",
+ "status": "ok",
+ "excluded_people": [],
+ "k_sweep": [
+  15,
+  25,
+  43,
+  60,
+  100
+ ],
+ "results": {
+  "EC": {
+   "reve_pretrained_offfilt_car_mean": {
+    "plain": {
+     "within_recording": 0.9770432838167136,
+     "same_day": 0.5927283747900779,
+     "cross_visit": 0.5064302970019455,
+     "cross_visit_cross_state": 0.29993990919767666
+    },
+    "plain_bc": {
+     "within_recording": 0.9780048223642203,
+     "same_day": 0.7457932811499072,
+     "cross_visit": 0.5313101046664926,
+     "cross_visit_cross_state": 0.3884014489191871
+    },
+    "drift_m1": {
+     "within_recording": 0.9754206874551108,
+     "same_day": 0.7292668382086469,
+     "cross_visit": 0.5112079405919828,
+     "cross_visit_cross_state": 0.360637025482272
+    },
+    "drift_m5": {
+     "within_recording": 0.9899038607612826,
+     "same_day": 0.855588954562196,
+     "cross_visit": 0.5448016909783922,
+     "cross_visit_cross_state": 0.4353665943445566
+    },
+    "drift_m20": {
+     "within_recording": 0.9930889571013932,
+     "same_day": 0.9214543399239818,
+     "cross_visit": 0.5213341430286303,
+     "cross_visit_cross_state": 0.43269231484289494
+    },
+    "within|wccn": {
+     "within_recording": 0.9943509764539508,
+     "same_day": 0.7979567435417826,
+     "cross_visit": 0.4454927952342237,
+     "cross_visit_cross_state": 0.29266827429035824
+    },
+    "within|pca": {
+     "within_recording": 0.9756009762103741,
+     "same_day": 0.5820913554858774,
+     "cross_visit": 0.5012620274031249,
+     "cross_visit_cross_state": 0.29423077411663073
+    },
+    "within|oas": {
+     "within_recording": 0.9943509764539508,
+     "same_day": 0.7987980897126433,
+     "cross_visit": 0.4418870263034478,
+     "cross_visit_cross_state": 0.29122596656312594
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9841346296195227,
+     "same_day": 0.5102764507128785,
+     "cross_visit": 0.3525841404245092,
+     "cross_visit_cross_state": 0.208353369228112
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9852163603600974,
+     "same_day": 0.507992796958066,
+     "cross_visit": 0.3388221208140469,
+     "cross_visit_cross_state": 0.19711538810336676
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9915865530761389,
+     "same_day": 0.6506610672580652,
+     "cross_visit": 0.3961538524017669,
+     "cross_visit_cross_state": 0.2372596191081147
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9919471300135438,
+     "same_day": 0.6534855864503277,
+     "cross_visit": 0.37650240976990274,
+     "cross_visit_cross_state": 0.22554086887976155
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9935096301711522,
+     "same_day": 0.734014435505602,
+     "cross_visit": 0.4217548140978369,
+     "cross_visit_cross_state": 0.2652644275759275
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9936298224358604,
+     "same_day": 0.7371995309770752,
+     "cross_visit": 0.4082331792764867,
+     "cross_visit_cross_state": 0.25745192758936003
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9938702071801975,
+     "same_day": 0.763281261951376,
+     "cross_visit": 0.43611779590495503,
+     "cross_visit_cross_state": 0.2783653899051177
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9939903995165458,
+     "same_day": 0.7662259734844645,
+     "cross_visit": 0.42620193023377884,
+     "cross_visit_cross_state": 0.27193510124030024
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9943509764539508,
+     "same_day": 0.7979567435417826,
+     "cross_visit": 0.4454927952342237,
+     "cross_visit_cross_state": 0.29266827429035824
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9943509764539508,
+     "same_day": 0.7987980897126433,
+     "cross_visit": 0.4418870263034478,
+     "cross_visit_cross_state": 0.29122596656312594
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9951923225934689,
+     "same_day": 0.9033053010666313,
+     "cross_visit": 0.48545673851353616,
+     "cross_visit_cross_state": 0.3854567365756688
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9941706879852483,
+     "same_day": 0.9355769363733438,
+     "cross_visit": 0.5925781338323409,
+     "cross_visit_cross_state": 0.4975060175078957
+    },
+    "same_day|pca": {
+     "within_recording": 0.9772235721063155,
+     "same_day": 0.5989182780590804,
+     "cross_visit": 0.5099158733747362,
+     "cross_visit_cross_state": 0.3041466401616792
+    },
+    "same_day|oas": {
+     "within_recording": 0.9945913611624676,
+     "same_day": 0.9394831860084266,
+     "cross_visit": 0.5814603452521484,
+     "cross_visit_cross_state": 0.48915265181970496
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.977343764120283,
+     "same_day": 0.6977764533702822,
+     "cross_visit": 0.4400841415313502,
+     "cross_visit_cross_state": 0.3302283709165819
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9772836679162887,
+     "same_day": 0.7058894339492187,
+     "cross_visit": 0.43287260300488783,
+     "cross_visit_cross_state": 0.3254206788103777
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9878605919030423,
+     "same_day": 0.8305589059914033,
+     "cross_visit": 0.5150540945738052,
+     "cross_visit_cross_state": 0.4088341413455335
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9888221303430887,
+     "same_day": 0.8400841468851118,
+     "cross_visit": 0.5010216419983547,
+     "cross_visit_cross_state": 0.4025841412456849
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9912860724501885,
+     "same_day": 0.8953425607558949,
+     "cross_visit": 0.5580829413330111,
+     "cross_visit_cross_state": 0.46141827644001193
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9920072263966386,
+     "same_day": 0.9006310229082234,
+     "cross_visit": 0.5435096238574121,
+     "cross_visit_cross_state": 0.45525842108942854
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9926682841749146,
+     "same_day": 0.9169771768166146,
+     "cross_visit": 0.5805589032444494,
+     "cross_visit_cross_state": 0.4840144311534599
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9933293418457302,
+     "same_day": 0.9215144365085647,
+     "cross_visit": 0.5681490471089581,
+     "cross_visit_cross_state": 0.4775540946911161
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9941706879852483,
+     "same_day": 0.9355769363733438,
+     "cross_visit": 0.5925781338323409,
+     "cross_visit_cross_state": 0.4975060175078957
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9945913611624676,
+     "same_day": 0.9394831860084266,
+     "cross_visit": 0.5814603452521484,
+     "cross_visit_cross_state": 0.48915265181970496
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9945312649584733,
+     "same_day": 0.9436298212631999,
+     "cross_visit": 0.6289363070973195,
+     "cross_visit_cross_state": 0.5246093834486181
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9897235726866012,
+     "same_day": 0.8367488099611364,
+     "cross_visit": 0.7011718848997799,
+     "cross_visit_cross_state": 0.527103373906217
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9778245335014967,
+     "same_day": 0.5863581828083485,
+     "cross_visit": 0.5028846234647342,
+     "cross_visit_cross_state": 0.29612380315218334
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9897235726866012,
+     "same_day": 0.8362980889505707,
+     "cross_visit": 0.701171884678143,
+     "cross_visit_cross_state": 0.5263822200739434
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9656250134217911,
+     "same_day": 0.49359976826011775,
+     "cross_visit": 0.4782752483666767,
+     "cross_visit_cross_state": 0.2803485627742842
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9659254941731118,
+     "same_day": 0.4929387106743749,
+     "cross_visit": 0.4769230848670794,
+     "cross_visit_cross_state": 0.27947716825292446
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.9823317450041381,
+     "same_day": 0.6614182797851614,
+     "cross_visit": 0.6026141913316678,
+     "cross_visit_cross_state": 0.40324519905978096
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9821514565712557,
+     "same_day": 0.6594651547650126,
+     "cross_visit": 0.6012019317265815,
+     "cross_visit_cross_state": 0.4008413531745856
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9875000146790766,
+     "same_day": 0.7573617900242635,
+     "cross_visit": 0.6604567406152805,
+     "cross_visit_cross_state": 0.4662860654218373
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9875000147148967,
+     "same_day": 0.7562199630886496,
+     "cross_visit": 0.6589543367937529,
+     "cross_visit_cross_state": 0.4652944788730775
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9886418417669259,
+     "same_day": 0.8009615501773973,
+     "cross_visit": 0.6828425581266996,
+     "cross_visit_cross_state": 0.4994591432892216
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9887019378992801,
+     "same_day": 0.799879819479359,
+     "cross_visit": 0.6822115483899744,
+     "cross_visit_cross_state": 0.49795673931993617
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9897235726866012,
+     "same_day": 0.8367488099611364,
+     "cross_visit": 0.7011718848997799,
+     "cross_visit_cross_state": 0.527103373906217
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9897235726866012,
+     "same_day": 0.8362980889505707,
+     "cross_visit": 0.701171884678143,
+     "cross_visit_cross_state": 0.5263822200739434
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.990444726525591,
+     "same_day": 0.8874098685404394,
+     "cross_visit": 0.7141526542724862,
+     "cross_visit_cross_state": 0.5834435192541255
+    }
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "plain": {
+     "within_recording": 0.9956730915090213,
+     "same_day": 0.9576322253157671,
+     "cross_visit": 0.5930889507827277,
+     "cross_visit_cross_state": 0.46472356458140823
+    },
+    "plain_bc": {
+     "within_recording": 0.9956730915806614,
+     "same_day": 0.9666466488986492,
+     "cross_visit": 0.6469351058342279,
+     "cross_visit_cross_state": 0.5426081819415021
+    },
+    "drift_m1": {
+     "within_recording": 0.9959134762533582,
+     "same_day": 0.9693810240043184,
+     "cross_visit": 0.6218449607415375,
+     "cross_visit_cross_state": 0.5117488060316716
+    },
+    "drift_m5": {
+     "within_recording": 0.998137033974322,
+     "same_day": 0.9887920819366207,
+     "cross_visit": 0.6536057792254724,
+     "cross_visit_cross_state": 0.5593149128477447
+    },
+    "drift_m20": {
+     "within_recording": 0.9987379954053233,
+     "same_day": 0.9914964088955178,
+     "cross_visit": 0.6632512118577814,
+     "cross_visit_cross_state": 0.5838040960281012
+    },
+    "within|wccn": {
+     "within_recording": 0.996274053477324,
+     "same_day": 0.9483173221278076,
+     "cross_visit": 0.3067908704889795,
+     "cross_visit_cross_state": 0.23449519658998513
+    },
+    "within|pca": {
+     "within_recording": 0.9881009760384376,
+     "same_day": 0.829927897935984,
+     "cross_visit": 0.4564302960374894,
+     "cross_visit_cross_state": 0.32055289052480546
+    },
+    "within|oas": {
+     "within_recording": 0.996274053477324,
+     "same_day": 0.9474759756659086,
+     "cross_visit": 0.3165865438327623,
+     "cross_visit_cross_state": 0.24230769620491907
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9865384760241096,
+     "same_day": 0.6551682792935305,
+     "cross_visit": 0.235877408426649,
+     "cross_visit_cross_state": 0.15546875240173763
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9873798220919875,
+     "same_day": 0.6608173177541735,
+     "cross_visit": 0.22013221563807187,
+     "cross_visit_cross_state": 0.1460336564654986
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.993028860897399,
+     "same_day": 0.7969351083604403,
+     "cross_visit": 0.25288461920662,
+     "cross_visit_cross_state": 0.16778846454466334
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9931490532337472,
+     "same_day": 0.7977163581034312,
+     "cross_visit": 0.23665865757860816,
+     "cross_visit_cross_state": 0.15991586833171403
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.995552899602514,
+     "same_day": 0.8830528980201612,
+     "cross_visit": 0.26670673554494545,
+     "cross_visit_cross_state": 0.185456733738717
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9956730919388624,
+     "same_day": 0.8836538597556333,
+     "cross_visit": 0.25667067751055583,
+     "cross_visit_cross_state": 0.17872596448824668
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9956730920105026,
+     "same_day": 0.9161057830429994,
+     "cross_visit": 0.2836538511194074,
+     "cross_visit_cross_state": 0.20270433036449292
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9956730920105026,
+     "same_day": 0.916045686628562,
+     "cross_visit": 0.28118990873022437,
+     "cross_visit_cross_state": 0.2001802918340008
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.996274053477324,
+     "same_day": 0.9483173221278076,
+     "cross_visit": 0.3067908704889795,
+     "cross_visit_cross_state": 0.23449519658998513
+    },
+    "within|oas_k100": {
+     "within_recording": 0.996274053477324,
+     "same_day": 0.9474759756659086,
+     "cross_visit": 0.3165865438327623,
+     "cross_visit_cross_state": 0.24230769620491907
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9960336689479076,
+     "same_day": 0.9729567450524953,
+     "cross_visit": 0.3524639479538354,
+     "cross_visit_cross_state": 0.2890024088600722
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9967548224286964,
+     "same_day": 0.9725360717767706,
+     "cross_visit": 0.4332331797811024,
+     "cross_visit_cross_state": 0.3667367846087123
+    },
+    "same_day|pca": {
+     "within_recording": 0.989903860904563,
+     "same_day": 0.8379206855047064,
+     "cross_visit": 0.48906250768609777,
+     "cross_visit_cross_state": 0.3466646689227603
+    },
+    "same_day|oas": {
+     "within_recording": 0.9967548224286964,
+     "same_day": 0.9723858314996155,
+     "cross_visit": 0.4413762085806901,
+     "cross_visit_cross_state": 0.3731670730563704
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9754206868819892,
+     "same_day": 0.7374399155557442,
+     "cross_visit": 0.32923678426260056,
+     "cross_visit_cross_state": 0.24807692751234683
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9760817446602652,
+     "same_day": 0.747686310330979,
+     "cross_visit": 0.3176682744031915,
+     "cross_visit_cross_state": 0.24483173514510362
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9871394380282325,
+     "same_day": 0.8634014552763591,
+     "cross_visit": 0.3592247654003306,
+     "cross_visit_cross_state": 0.2809194761144821
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.987379822629289,
+     "same_day": 0.8704928018291517,
+     "cross_visit": 0.3470252461444873,
+     "cross_visit_cross_state": 0.27533053378843203
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9927884764038026,
+     "same_day": 0.9347355904174037,
+     "cross_visit": 0.4017427952404922,
+     "cross_visit_cross_state": 0.32533053454020633
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9929687647650448,
+     "same_day": 0.9369891961776795,
+     "cross_visit": 0.38734976605449517,
+     "cross_visit_cross_state": 0.31694712089329885
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9944711687186589,
+     "same_day": 0.9552884754308392,
+     "cross_visit": 0.4149939965931341,
+     "cross_visit_cross_state": 0.34483173663969724
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9947115532838955,
+     "same_day": 0.95603967741884,
+     "cross_visit": 0.40606971744833015,
+     "cross_visit_cross_state": 0.3383713998370625
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9967548224286964,
+     "same_day": 0.9725360717767706,
+     "cross_visit": 0.4332331797811024,
+     "cross_visit_cross_state": 0.3667367846087123
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9967548224286964,
+     "same_day": 0.9723858314996155,
+     "cross_visit": 0.4413762085806901,
+     "cross_visit_cross_state": 0.3731670730563704
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9964543417669259,
+     "same_day": 0.9732872739774533,
+     "cross_visit": 0.4635516901169187,
+     "cross_visit_cross_state": 0.3893329387400837
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.992668283959994,
+     "same_day": 0.9073317442022156,
+     "cross_visit": 0.6083533741117347,
+     "cross_visit_cross_state": 0.4674278918694024
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9894230915591694,
+     "same_day": 0.8516226094059396,
+     "cross_visit": 0.4654747672992436,
+     "cross_visit_cross_state": 0.33236178459125
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9923678031907632,
+     "same_day": 0.9039964075715173,
+     "cross_visit": 0.5830829415085296,
+     "cross_visit_cross_state": 0.4387319776690744
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9571514550345734,
+     "same_day": 0.5673077018761362,
+     "cross_visit": 0.3997596225571425,
+     "cross_visit_cross_state": 0.2749098605597213
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.957451935732164,
+     "same_day": 0.5690504904509558,
+     "cross_visit": 0.3986177957536151,
+     "cross_visit_cross_state": 0.27208534147268015
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.9799278989577522,
+     "same_day": 0.6874399148442675,
+     "cross_visit": 0.4660757292294875,
+     "cross_visit_cross_state": 0.3258413517995415
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9796875142134153,
+     "same_day": 0.6899339052548524,
+     "cross_visit": 0.46141827701537225,
+     "cross_visit_cross_state": 0.3184495246275149
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.987019245333683,
+     "same_day": 0.8048678001885912,
+     "cross_visit": 0.5305889511767489,
+     "cross_visit_cross_state": 0.3783653912318047
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9867788608042667,
+     "same_day": 0.8071514542971272,
+     "cross_visit": 0.5178185185336938,
+     "cross_visit_cross_state": 0.3699819774102742
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9903846301783162,
+     "same_day": 0.8524339065501968,
+     "cross_visit": 0.5664363068465789,
+     "cross_visit_cross_state": 0.4155949591390359
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9899639571443773,
+     "same_day": 0.8550781378580723,
+     "cross_visit": 0.5485877491121826,
+     "cross_visit_cross_state": 0.4012620260674829
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.992668283959994,
+     "same_day": 0.9073317442022156,
+     "cross_visit": 0.6083533741117347,
+     "cross_visit_cross_state": 0.4674278918694024
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9923678031907632,
+     "same_day": 0.9039964075715173,
+     "cross_visit": 0.5830829415085296,
+     "cross_visit_cross_state": 0.4387319776690744
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.9932692455342755,
+     "same_day": 0.9338040998510013,
+     "cross_visit": 0.6221454420838899,
+     "cross_visit_cross_state": 0.5087439982274261
+    }
+   },
+   "reve_pretrained_offfilt_mean": {
+    "plain": {
+     "within_recording": 0.9771634755799403,
+     "same_day": 0.620312509395612,
+     "cross_visit": 0.4840144312295776,
+     "cross_visit_cross_state": 0.29705529382828477
+    },
+    "plain_bc": {
+     "within_recording": 0.9766827062345468,
+     "same_day": 0.7418870297484458,
+     "cross_visit": 0.5055288542688896,
+     "cross_visit_cross_state": 0.3736177945527463
+    },
+    "drift_m1": {
+     "within_recording": 0.9752403983774667,
+     "same_day": 0.7201021735404188,
+     "cross_visit": 0.4903545755436286,
+     "cross_visit_cross_state": 0.34615385222535294
+    },
+    "drift_m5": {
+     "within_recording": 0.9783053019513878,
+     "same_day": 0.8182992904576867,
+     "cross_visit": 0.5169170760110808,
+     "cross_visit_cross_state": 0.40441707358919443
+    },
+    "drift_m20": {
+     "within_recording": 0.9870192448680217,
+     "same_day": 0.877734386787499,
+     "cross_visit": 0.527493998652342,
+     "cross_visit_cross_state": 0.4229867857177921
+    },
+    "within|wccn": {
+     "within_recording": 0.9939903995165458,
+     "same_day": 0.7787860689254907,
+     "cross_visit": 0.4915264504290043,
+     "cross_visit_cross_state": 0.30889423576613456
+    },
+    "within|pca": {
+     "within_recording": 0.974879821547522,
+     "same_day": 0.5978966434128009,
+     "cross_visit": 0.4728365461073386,
+     "cross_visit_cross_state": 0.2876201973413117
+    },
+    "within|oas": {
+     "within_recording": 0.9936298225075006,
+     "same_day": 0.761057703737886,
+     "cross_visit": 0.5170072196633555,
+     "cross_visit_cross_state": 0.31862981323725903
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9858173214328977,
+     "same_day": 0.5231971247658993,
+     "cross_visit": 0.36352164084718636,
+     "cross_visit_cross_state": 0.2181490422047388
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9859375136976058,
+     "same_day": 0.5238581826202929,
+     "cross_visit": 0.3575721211426963,
+     "cross_visit_cross_state": 0.2153846192657231
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9914663606681503,
+     "same_day": 0.6397235676189527,
+     "cross_visit": 0.4203125064377673,
+     "cross_visit_cross_state": 0.25486779334739995
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9914663606681503,
+     "same_day": 0.6397836638811546,
+     "cross_visit": 0.4206129874353512,
+     "cross_visit_cross_state": 0.25492788940811384
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.992788476153062,
+     "same_day": 0.7065504910603452,
+     "cross_visit": 0.4575120259855444,
+     "cross_visit_cross_state": 0.2766826971783303
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9925480915520054,
+     "same_day": 0.6978365490571238,
+     "cross_visit": 0.47271635299190307,
+     "cross_visit_cross_state": 0.2827524086370921
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9932692454984555,
+     "same_day": 0.7367187613003457,
+     "cross_visit": 0.4724759681624934,
+     "cross_visit_cross_state": 0.29050481267936096
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9929086684894103,
+     "same_day": 0.7234976068094301,
+     "cross_visit": 0.4952524116065783,
+     "cross_visit_cross_state": 0.29891827412379474
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9939903995165458,
+     "same_day": 0.7787860689254907,
+     "cross_visit": 0.4915264504290043,
+     "cross_visit_cross_state": 0.30889423576613456
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9936298225075006,
+     "same_day": 0.761057703737886,
+     "cross_visit": 0.5170072196633555,
+     "cross_visit_cross_state": 0.31862981323725903
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9942307841892426,
+     "same_day": 0.899759627887621,
+     "cross_visit": 0.526562508329964,
+     "cross_visit_cross_state": 0.41057692958453956
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9911057838382056,
+     "same_day": 0.9057091468421277,
+     "cross_visit": 0.5681490470686605,
+     "cross_visit_cross_state": 0.46706731520512573
+    },
+    "same_day|pca": {
+     "within_recording": 0.9760817448393657,
+     "same_day": 0.6131610671962755,
+     "cross_visit": 0.48725962315130833,
+     "cross_visit_cross_state": 0.29167668790950513
+    },
+    "same_day|oas": {
+     "within_recording": 0.991225976174554,
+     "same_day": 0.9077223680282119,
+     "cross_visit": 0.5611177971922399,
+     "cross_visit_cross_state": 0.4628004881759317
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9756009755297922,
+     "same_day": 0.6844952035216221,
+     "cross_visit": 0.4227464013361336,
+     "cross_visit_cross_state": 0.3111177937176902
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9755408792183377,
+     "same_day": 0.6890324628240285,
+     "cross_visit": 0.4147836607209264,
+     "cross_visit_cross_state": 0.30724159205475676
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9826923220131832,
+     "same_day": 0.7921875116075031,
+     "cross_visit": 0.5016826997475269,
+     "cross_visit_cross_state": 0.3866887082896518
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9837139566930441,
+     "same_day": 0.7990985693624959,
+     "cross_visit": 0.49663462305145983,
+     "cross_visit_cross_state": 0.38605769854397154
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9861778990867046,
+     "same_day": 0.8476562624430068,
+     "cross_visit": 0.5318209214982255,
+     "cross_visit_cross_state": 0.41763822762564257
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9868389568291605,
+     "same_day": 0.8514122719554087,
+     "cross_visit": 0.5239783734186159,
+     "cross_visit_cross_state": 0.41307091974886134
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9893028990079004,
+     "same_day": 0.8707632334284986,
+     "cross_visit": 0.544381018524291,
+     "cross_visit_cross_state": 0.43837140098688765
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9894831874766029,
+     "same_day": 0.8738581850775518,
+     "cross_visit": 0.5368689987226389,
+     "cross_visit_cross_state": 0.43410457399351376
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9911057838382056,
+     "same_day": 0.9057091468421277,
+     "cross_visit": 0.5681490470686605,
+     "cross_visit_cross_state": 0.46706731520512573
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.991225976174554,
+     "same_day": 0.9077223680282119,
+     "cross_visit": 0.5611177971922399,
+     "cross_visit_cross_state": 0.4628004881759317
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9920673224573525,
+     "same_day": 0.9155048197135329,
+     "cross_visit": 0.5910757298630555,
+     "cross_visit_cross_state": 0.48668870972156025
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9846754951330905,
+     "same_day": 0.7881911170709197,
+     "cross_visit": 0.6446514519988201,
+     "cross_visit_cross_state": 0.4801682768156752
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9756009753865118,
+     "same_day": 0.6055589037781689,
+     "cross_visit": 0.4778846233116033,
+     "cross_visit_cross_state": 0.2896334186124687
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9848557834585125,
+     "same_day": 0.7862980883868519,
+     "cross_visit": 0.644260827418363,
+     "cross_visit_cross_state": 0.47626202663881345
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.967427897768525,
+     "same_day": 0.5111177973829819,
+     "cross_visit": 0.4745492868488117,
+     "cross_visit_cross_state": 0.2816706781472581
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9688101093141506,
+     "same_day": 0.5095853459004922,
+     "cross_visit": 0.4720853444976875,
+     "cross_visit_cross_state": 0.27983774505152653
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.976502417622564,
+     "same_day": 0.6404447215967454,
+     "cross_visit": 0.5601863066638963,
+     "cross_visit_cross_state": 0.3691406315774657
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9763221290822213,
+     "same_day": 0.6347956831853551,
+     "cross_visit": 0.5561598644932159,
+     "cross_visit_cross_state": 0.3628906314955272
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9787860717266225,
+     "same_day": 0.7159254919410719,
+     "cross_visit": 0.6066105863697325,
+     "cross_visit_cross_state": 0.4281250072728234
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9789062640629709,
+     "same_day": 0.7104867899257582,
+     "cross_visit": 0.6021634709322825,
+     "cross_visit_cross_state": 0.4207031321667063
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9817307833940364,
+     "same_day": 0.7493990492724921,
+     "cross_visit": 0.6229266928679024,
+     "cross_visit_cross_state": 0.4491586613495691
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9816105910935081,
+     "same_day": 0.7458533761718382,
+     "cross_visit": 0.6196214042429347,
+     "cross_visit_cross_state": 0.44284856508154635
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9846754951330905,
+     "same_day": 0.7881911170709197,
+     "cross_visit": 0.6446514519988201,
+     "cross_visit_cross_state": 0.4801682768156752
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9848557834585125,
+     "same_day": 0.7862980883868519,
+     "cross_visit": 0.644260827418363,
+     "cross_visit_cross_state": 0.47626202663881345
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.984975975794861,
+     "same_day": 0.8411057806157399,
+     "cross_visit": 0.6630709228674487,
+     "cross_visit_cross_state": 0.5310396722902974
+    }
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "plain": {
+     "within_recording": 0.9956730915806614,
+     "same_day": 0.9593750141525211,
+     "cross_visit": 0.5937500096848592,
+     "cross_visit_cross_state": 0.4676682763921025
+    },
+    "plain_bc": {
+     "within_recording": 0.9953125148581771,
+     "same_day": 0.9692908795281815,
+     "cross_visit": 0.6408052982565445,
+     "cross_visit_cross_state": 0.5375601044148565
+    },
+    "drift_m1": {
+     "within_recording": 0.9957331878204758,
+     "same_day": 0.9719651587164173,
+     "cross_visit": 0.6212139518600173,
+     "cross_visit_cross_state": 0.5143028925231192
+    },
+    "drift_m5": {
+     "within_recording": 0.9973557840387982,
+     "same_day": 0.9897836684249341,
+     "cross_visit": 0.6588942399584294,
+     "cross_visit_cross_state": 0.5659254895961987
+    },
+    "drift_m20": {
+     "within_recording": 0.9977163609403831,
+     "same_day": 0.9916166011960461,
+     "cross_visit": 0.6697115482238587,
+     "cross_visit_cross_state": 0.5872596245160542
+    },
+    "within|wccn": {
+     "within_recording": 0.9957932842035706,
+     "same_day": 0.9518028986102973,
+     "cross_visit": 0.3231971208856871,
+     "cross_visit_cross_state": 0.2481370239984244
+    },
+    "within|pca": {
+     "within_recording": 0.9885817455271115,
+     "same_day": 0.8379807826713659,
+     "cross_visit": 0.44849760334741756,
+     "cross_visit_cross_state": 0.31790865915648353
+    },
+    "within|oas": {
+     "within_recording": 0.9957932842035706,
+     "same_day": 0.9499399180864342,
+     "cross_visit": 0.3378605824142981,
+     "cross_visit_cross_state": 0.2570913506206125
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9868990529615146,
+     "same_day": 0.6595552982852007,
+     "cross_visit": 0.2444711583845604,
+     "cross_visit_cross_state": 0.1640625029372481
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9875000145716163,
+     "same_day": 0.6665865485242998,
+     "cross_visit": 0.22782452335545364,
+     "cross_visit_cross_state": 0.15709134900960356
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9935096303144326,
+     "same_day": 0.811358184974569,
+     "cross_visit": 0.2603966392030438,
+     "cross_visit_cross_state": 0.1823918302409136
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9935096303144326,
+     "same_day": 0.8145432817848184,
+     "cross_visit": 0.24423077354619566,
+     "cross_visit_cross_state": 0.1760817337467765
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9951923228083894,
+     "same_day": 0.8899639553677005,
+     "cross_visit": 0.2818509664995453,
+     "cross_visit_cross_state": 0.20150240750249046
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9951923228083894,
+     "same_day": 0.8907452051868089,
+     "cross_visit": 0.2746394278320412,
+     "cross_visit_cross_state": 0.19897836902572846
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.995432707409446,
+     "same_day": 0.9195913600448805,
+     "cross_visit": 0.305889428293225,
+     "cross_visit_cross_state": 0.21875000387752572
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9953125151447378,
+     "same_day": 0.9192908792532622,
+     "cross_visit": 0.3065504862371689,
+     "cross_visit_cross_state": 0.21947115765383038
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9957932842035706,
+     "same_day": 0.9518028986102973,
+     "cross_visit": 0.3231971208856871,
+     "cross_visit_cross_state": 0.2481370239984244
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9957932842035706,
+     "same_day": 0.9499399180864342,
+     "cross_visit": 0.3378605824142981,
+     "cross_visit_cross_state": 0.2570913506206125
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9959134766115592,
+     "same_day": 0.9725360720722864,
+     "cross_visit": 0.37824519873202705,
+     "cross_visit_cross_state": 0.31063702437453544
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9957932841677505,
+     "same_day": 0.9742788603493514,
+     "cross_visit": 0.44972957391515733,
+     "cross_visit_cross_state": 0.3768028906465938
+    },
+    "same_day|pca": {
+     "within_recording": 0.9898437649154892,
+     "same_day": 0.848737993868641,
+     "cross_visit": 0.48016827721641253,
+     "cross_visit_cross_state": 0.3401141879574145
+    },
+    "same_day|oas": {
+     "within_recording": 0.9957331879995763,
+     "same_day": 0.9739783795801207,
+     "cross_visit": 0.4626201994229072,
+     "cross_visit_cross_state": 0.38722957354576254
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9777043413084286,
+     "same_day": 0.7402944828835853,
+     "cross_visit": 0.3270733225754856,
+     "cross_visit_cross_state": 0.24759615812441693
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9783053028827103,
+     "same_day": 0.7478966462815431,
+     "cross_visit": 0.31751803411484264,
+     "cross_visit_cross_state": 0.24230769631014062
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9879206880353965,
+     "same_day": 0.8747596286120825,
+     "cross_visit": 0.3634615440364891,
+     "cross_visit_cross_state": 0.291225966755659
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9884615534056838,
+     "same_day": 0.8802584262627463,
+     "cross_visit": 0.3521935152977956,
+     "cross_visit_cross_state": 0.2850661107759851
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9934495341462585,
+     "same_day": 0.9416466478209119,
+     "cross_visit": 0.41403245808144745,
+     "cross_visit_cross_state": 0.3343750056116663
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9934495342178986,
+     "same_day": 0.943028859646382,
+     "cross_visit": 0.40670072733281326,
+     "cross_visit_cross_state": 0.3287860630796506
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9949519380282325,
+     "same_day": 0.9598858312282783,
+     "cross_visit": 0.42337741087137076,
+     "cross_visit_cross_state": 0.35408654447886734
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9950721303645808,
+     "same_day": 0.9601562639671521,
+     "cross_visit": 0.4199519299212485,
+     "cross_visit_cross_state": 0.3510817367126807
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9957932841677505,
+     "same_day": 0.9742788603493514,
+     "cross_visit": 0.44972957391515733,
+     "cross_visit_cross_state": 0.3768028906465938
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9957331879995763,
+     "same_day": 0.9739783795801207,
+     "cross_visit": 0.4626201994229072,
+     "cross_visit_cross_state": 0.38722957354576254
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9957331880712166,
+     "same_day": 0.9750300624873489,
+     "cross_visit": 0.4792668342818685,
+     "cross_visit_cross_state": 0.40090144844277975
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9932091494019215,
+     "same_day": 0.9106971288543159,
+     "cross_visit": 0.6089843838439825,
+     "cross_visit_cross_state": 0.47076322863666487
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9901442457563602,
+     "same_day": 0.8561298213160347,
+     "cross_visit": 0.4566105847367838,
+     "cross_visit_cross_state": 0.3280949571389311
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9933293416308095,
+     "same_day": 0.9084435231477703,
+     "cross_visit": 0.5750601052691658,
+     "cross_visit_cross_state": 0.43698918957558747
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9582331860437989,
+     "same_day": 0.5853064995944106,
+     "cross_visit": 0.38698918957379647,
+     "cross_visit_cross_state": 0.26715745619731024
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9590745323445075,
+     "same_day": 0.5857572207572118,
+     "cross_visit": 0.384975968123539,
+     "cross_visit_cross_state": 0.26574519654744877
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.9808293413191748,
+     "same_day": 0.7091045777443259,
+     "cross_visit": 0.4594351044573929,
+     "cross_visit_cross_state": 0.3223257263441785
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9815504949253339,
+     "same_day": 0.7095552989899611,
+     "cross_visit": 0.4502103447918601,
+     "cross_visit_cross_state": 0.31454327439020674
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9885817456703919,
+     "same_day": 0.8160156374886776,
+     "cross_visit": 0.5303786146553018,
+     "cross_visit_cross_state": 0.37857572734355927
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9887019379351002,
+     "same_day": 0.8192007331258188,
+     "cross_visit": 0.5126502491744199,
+     "cross_visit_cross_state": 0.36778846788085784
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9910456878133118,
+     "same_day": 0.8606670799983056,
+     "cross_visit": 0.5711839033017616,
+     "cross_visit_cross_state": 0.42304688191283135
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9907452072231815,
+     "same_day": 0.8626502533756698,
+     "cross_visit": 0.5453125083944402,
+     "cross_visit_cross_state": 0.4027043337051649
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9932091494019215,
+     "same_day": 0.9106971288543159,
+     "cross_visit": 0.6089843838439825,
+     "cross_visit_cross_state": 0.47076322863666487
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9933293416308095,
+     "same_day": 0.9084435231477703,
+     "cross_visit": 0.5750601052691658,
+     "cross_visit_cross_state": 0.43698918957558747
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.9938101109762031,
+     "same_day": 0.9347055425415209,
+     "cross_visit": 0.6218449608892954,
+     "cross_visit_cross_state": 0.5088341426475941
+    }
+   }
+  },
+  "EO": {
+   "reve_pretrained_offfilt_car_mean": {
+    "plain": {
+     "within_recording": 0.9593750147793728,
+     "same_day": 0.6060697218725601,
+     "cross_visit": 0.4341346224447569,
+     "cross_visit_cross_state": 0.27037260074687836
+    },
+    "plain_bc": {
+     "within_recording": 0.9592548222997441,
+     "same_day": 0.7486178007675335,
+     "cross_visit": 0.4558293339706814,
+     "cross_visit_cross_state": 0.3534254868684981
+    },
+    "drift_m1": {
+     "within_recording": 0.9570312647220607,
+     "same_day": 0.7328425601702363,
+     "cross_visit": 0.43010818018452623,
+     "cross_visit_cross_state": 0.32298678446498413
+    },
+    "drift_m5": {
+     "within_recording": 0.9888822262605222,
+     "same_day": 0.8498197238838586,
+     "cross_visit": 0.4664964019320905,
+     "cross_visit_cross_state": 0.36998197708565456
+    },
+    "drift_m20": {
+     "within_recording": 0.9899038610836635,
+     "same_day": 0.9334735703797867,
+     "cross_visit": 0.4752103438950144,
+     "cross_visit_cross_state": 0.40459736227057874
+    },
+    "within|wccn": {
+     "within_recording": 0.991346168761643,
+     "same_day": 0.814483184985315,
+     "cross_visit": 0.42974760343517676,
+     "cross_visit_cross_state": 0.30300481306263605
+    },
+    "within|pca": {
+     "within_recording": 0.956490399244313,
+     "same_day": 0.592908664208013,
+     "cross_visit": 0.4262019298084152,
+     "cross_visit_cross_state": 0.26520433118835524
+    },
+    "within|oas": {
+     "within_recording": 0.9914663610979915,
+     "same_day": 0.8354567433080564,
+     "cross_visit": 0.3876201985045694,
+     "cross_visit_cross_state": 0.27656250467631394
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9734375138695424,
+     "same_day": 0.5129206820543354,
+     "cross_visit": 0.35120192874455824,
+     "cross_visit_cross_state": 0.20901442652729413
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9784855907782912,
+     "same_day": 0.5153846241883002,
+     "cross_visit": 0.31610577398588735,
+     "cross_visit_cross_state": 0.1953125033312692
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9860577068936366,
+     "same_day": 0.6417067412895938,
+     "cross_visit": 0.37968750637418663,
+     "cross_visit_cross_state": 0.23876202329903698
+    },
+    "within|oas_k25": {
+     "within_recording": 0.987500014499976,
+     "same_day": 0.6515024145080063,
+     "cross_visit": 0.32998798570882243,
+     "cross_visit_cross_state": 0.2137620228727778
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9895432839313378,
+     "same_day": 0.7329327034038635,
+     "cross_visit": 0.41502404522347763,
+     "cross_visit_cross_state": 0.2767427932972518
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9905048224788445,
+     "same_day": 0.7515024159578249,
+     "cross_visit": 0.36850962134149784,
+     "cross_visit_cross_state": 0.2480168313307401
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9905048224072044,
+     "same_day": 0.7688101076323969,
+     "cross_visit": 0.4248798146055868,
+     "cross_visit_cross_state": 0.2915865436527663
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9909855917525979,
+     "same_day": 0.7897235698183067,
+     "cross_visit": 0.3775841410433014,
+     "cross_visit_cross_state": 0.26310096617985085
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.991346168761643,
+     "same_day": 0.814483184985315,
+     "cross_visit": 0.42974760343517676,
+     "cross_visit_cross_state": 0.30300481306263605
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9914663610979915,
+     "same_day": 0.8354567433080564,
+     "cross_visit": 0.3876201985045694,
+     "cross_visit_cross_state": 0.27656250467631394
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.990745207366462,
+     "same_day": 0.9202524165604979,
+     "cross_visit": 0.47776443070212665,
+     "cross_visit_cross_state": 0.3993389490015733
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9909254957277042,
+     "same_day": 0.9412259748944332,
+     "cross_visit": 0.5327824606098986,
+     "cross_visit_cross_state": 0.4579627478983289
+    },
+    "same_day|pca": {
+     "within_recording": 0.9552884760778397,
+     "same_day": 0.6146334242299557,
+     "cross_visit": 0.4303786131338431,
+     "cross_visit_cross_state": 0.2746694758019518
+    },
+    "same_day|oas": {
+     "within_recording": 0.9909254956560639,
+     "same_day": 0.9441706862103624,
+     "cross_visit": 0.5230468829932551,
+     "cross_visit_cross_state": 0.45375601703283164
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9657452058655998,
+     "same_day": 0.7026742900399348,
+     "cross_visit": 0.3896935160715097,
+     "cross_visit_cross_state": 0.302043274472593
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9680889558512717,
+     "same_day": 0.7137920784969958,
+     "cross_visit": 0.3843149098930343,
+     "cross_visit_cross_state": 0.30237380361694915
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9824519374479468,
+     "same_day": 0.8413762141001195,
+     "cross_visit": 0.442487988083695,
+     "cross_visit_cross_state": 0.36697717021049286
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9835336682601616,
+     "same_day": 0.8506009739760955,
+     "cross_visit": 0.4319110646499142,
+     "cross_visit_cross_state": 0.36093750626941284
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9888822263679825,
+     "same_day": 0.9026742918851176,
+     "cross_visit": 0.49335938305459703,
+     "cross_visit_cross_state": 0.41228967006631695
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9890625149441453,
+     "same_day": 0.9106670797627885,
+     "cross_visit": 0.48368390226432195,
+     "cross_visit_cross_state": 0.40811298736774076
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9902043417454339,
+     "same_day": 0.9219651577967363,
+     "cross_visit": 0.5136718835005573,
+     "cross_visit_cross_state": 0.43876202587405433
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9902043418528942,
+     "same_day": 0.9286658789250606,
+     "cross_visit": 0.5037860654075093,
+     "cross_visit_cross_state": 0.43422476688955125
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9909254957277042,
+     "same_day": 0.9412259748944332,
+     "cross_visit": 0.5327824606098986,
+     "cross_visit_cross_state": 0.4579627478983289
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9909254956560639,
+     "same_day": 0.9441706862103624,
+     "cross_visit": 0.5230468829932551,
+     "cross_visit_cross_state": 0.45375601703283164
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9909254957635242,
+     "same_day": 0.9453726100730889,
+     "cross_visit": 0.5556490472697008,
+     "cross_visit_cross_state": 0.479176690316168
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9852163606824783,
+     "same_day": 0.854326935525303,
+     "cross_visit": 0.6359375097985881,
+     "cross_visit_cross_state": 0.4923377485874181
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9575721298595175,
+     "same_day": 0.5951021736165365,
+     "cross_visit": 0.42785457443768304,
+     "cross_visit_cross_state": 0.26932091796725915
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9850961683461299,
+     "same_day": 0.8540565027349378,
+     "cross_visit": 0.635847365644832,
+     "cross_visit_cross_state": 0.4919771717261308
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9488581865667723,
+     "same_day": 0.5324519327998412,
+     "cross_visit": 0.42773438202073943,
+     "cross_visit_cross_state": 0.2650540911485083
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9484976095487722,
+     "same_day": 0.5309795767489749,
+     "cross_visit": 0.42545072809130385,
+     "cross_visit_cross_state": 0.2629507259206058
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.969951937530333,
+     "same_day": 0.6784254917337631,
+     "cross_visit": 0.5091045758610842,
+     "cross_visit_cross_state": 0.3512019289908214
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9698918413800689,
+     "same_day": 0.6762920781867041,
+     "cross_visit": 0.5079627491560621,
+     "cross_visit_cross_state": 0.3481069769320759
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9798678030403187,
+     "same_day": 0.7772235695805508,
+     "cross_visit": 0.5730769323373142,
+     "cross_visit_cross_state": 0.4209735651921409
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9796274184750823,
+     "same_day": 0.7761418389295264,
+     "cross_visit": 0.5723557784535492,
+     "cross_visit_cross_state": 0.4193509688775521
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9816105915233493,
+     "same_day": 0.8153545793410069,
+     "cross_visit": 0.6054387110545156,
+     "cross_visit_cross_state": 0.4509615459403274
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9815504953551751,
+     "same_day": 0.8146935216366098,
+     "cross_visit": 0.6042968842890472,
+     "cross_visit_cross_state": 0.4493990457536151
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9852163606824783,
+     "same_day": 0.854326935525303,
+     "cross_visit": 0.6359375097985881,
+     "cross_visit_cross_state": 0.4923377485874181
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9850961683461299,
+     "same_day": 0.8540565027349378,
+     "cross_visit": 0.635847365644832,
+     "cross_visit_cross_state": 0.4919771717261308
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.9864182838668617,
+     "same_day": 0.897085349903836,
+     "cross_visit": 0.6482271736604162,
+     "cross_visit_cross_state": 0.541856979514705
+    }
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "plain": {
+     "within_recording": 0.9901442459712808,
+     "same_day": 0.9481971287705864,
+     "cross_visit": 0.5742788556112478,
+     "cross_visit_cross_state": 0.4697115466831467
+    },
+    "plain_bc": {
+     "within_recording": 0.9900240537782128,
+     "same_day": 0.9624399177712173,
+     "cross_visit": 0.6065504908821402,
+     "cross_visit_cross_state": 0.5229567395603786
+    },
+    "drift_m1": {
+     "within_recording": 0.9904447268121518,
+     "same_day": 0.963010831389021,
+     "cross_visit": 0.5860276537423488,
+     "cross_visit_cross_state": 0.5004807784638475
+    },
+    "drift_m5": {
+     "within_recording": 0.9950120338382056,
+     "same_day": 0.9844952071210943,
+     "cross_visit": 0.6168269326064126,
+     "cross_visit_cross_state": 0.5453726051334973
+    },
+    "drift_m20": {
+     "within_recording": 0.9964543415161853,
+     "same_day": 0.989332947288998,
+     "cross_visit": 0.6243389522289642,
+     "cross_visit_cross_state": 0.5600961629064002
+    },
+    "within|wccn": {
+     "within_recording": 0.9931490533053875,
+     "same_day": 0.9464543411517158,
+     "cross_visit": 0.33605769770488575,
+     "cross_visit_cross_state": 0.2599158699964531
+    },
+    "within|pca": {
+     "within_recording": 0.9787259758808292,
+     "same_day": 0.8371394355870927,
+     "cross_visit": 0.4323918345124604,
+     "cross_visit_cross_state": 0.3244591402919748
+    },
+    "within|oas": {
+     "within_recording": 0.9930288610406793,
+     "same_day": 0.9476562639196905,
+     "cross_visit": 0.27217548558166105,
+     "cross_visit_cross_state": 0.21243990759830922
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9731971291968455,
+     "same_day": 0.649158664029808,
+     "cross_visit": 0.24699519648521134,
+     "cross_visit_cross_state": 0.16935096447391865
+    },
+    "within|oas_k15": {
+     "within_recording": 0.97788462938311,
+     "same_day": 0.6659855877559704,
+     "cross_visit": 0.2168870231656071,
+     "cross_visit_cross_state": 0.14879807931048653
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.988100976181718,
+     "same_day": 0.7770432812976651,
+     "cross_visit": 0.27926683170237365,
+     "cross_visit_cross_state": 0.19711538810784426
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9896634764826069,
+     "same_day": 0.7860577047193567,
+     "cross_visit": 0.2358774077057695,
+     "cross_visit_cross_state": 0.16995192610640794
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9923077071658694,
+     "same_day": 0.8790865517624368,
+     "cross_visit": 0.29723558170595565,
+     "cross_visit_cross_state": 0.2197115425996554
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9926682841032743,
+     "same_day": 0.8866586674837611,
+     "cross_visit": 0.2457331774595122,
+     "cross_visit_cross_state": 0.18527644551180017
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9930288610406793,
+     "same_day": 0.9139423215976701,
+     "cross_visit": 0.3147836588905193,
+     "cross_visit_cross_state": 0.2308894271711604
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9927884764396228,
+     "same_day": 0.923016840524864,
+     "cross_visit": 0.2582331776189116,
+     "cross_visit_cross_state": 0.19134615738697064
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9931490533053875,
+     "same_day": 0.9464543411517158,
+     "cross_visit": 0.33605769770488575,
+     "cross_visit_cross_state": 0.2599158699964531
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9930288610406793,
+     "same_day": 0.9476562639196905,
+     "cross_visit": 0.27217548558166105,
+     "cross_visit_cross_state": 0.21243990759830922
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9930288611123195,
+     "same_day": 0.9708533799410082,
+     "cross_visit": 0.382451929013209,
+     "cross_visit_cross_state": 0.3243990438238073
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9920072264324588,
+     "same_day": 0.9725360722670582,
+     "cross_visit": 0.3992187562622488,
+     "cross_visit_cross_state": 0.34486178459393646
+    },
+    "same_day|pca": {
+     "within_recording": 0.9799879954124873,
+     "same_day": 0.8511117914481124,
+     "cross_visit": 0.45471755585346657,
+     "cross_visit_cross_state": 0.34432091954603006
+    },
+    "same_day|oas": {
+     "within_recording": 0.9920673225648128,
+     "same_day": 0.972445928032707,
+     "cross_visit": 0.4020132274331095,
+     "cross_visit_cross_state": 0.346875005594204
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9671875132659736,
+     "same_day": 0.7483473676525486,
+     "cross_visit": 0.283022841053585,
+     "cross_visit_cross_state": 0.23743990775144014
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9701923210567867,
+     "same_day": 0.7595252526852374,
+     "cross_visit": 0.27346755257279326,
+     "cross_visit_cross_state": 0.23287259980077998
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9854567453909951,
+     "same_day": 0.8828125124833045,
+     "cross_visit": 0.326532457097738,
+     "cross_visit_cross_state": 0.28173077417886816
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9865985721922838,
+     "same_day": 0.8881610701456129,
+     "cross_visit": 0.3146334183066546,
+     "cross_visit_cross_state": 0.2721454371953419
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.990264437877788,
+     "same_day": 0.9420973696329523,
+     "cross_visit": 0.3588341404370462,
+     "cross_visit_cross_state": 0.3049579375230958
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9905048225146647,
+     "same_day": 0.9432391968013969,
+     "cross_visit": 0.34702524618254615,
+     "cross_visit_cross_state": 0.29816707207086995
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.991346168761643,
+     "same_day": 0.9592848699248862,
+     "cross_visit": 0.3743990446315505,
+     "cross_visit_cross_state": 0.322716351802228
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9911658803287607,
+     "same_day": 0.9599158795384798,
+     "cross_visit": 0.3666165925231046,
+     "cross_visit_cross_state": 0.3157752458892691
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9920072264324588,
+     "same_day": 0.9725360722670582,
+     "cross_visit": 0.3992187562622488,
+     "cross_visit_cross_state": 0.34486178459393646
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9920673225648128,
+     "same_day": 0.972445928032707,
+     "cross_visit": 0.4020132274331095,
+     "cross_visit_cross_state": 0.346875005594204
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9923678033698636,
+     "same_day": 0.9724158799262324,
+     "cross_visit": 0.4139423141135082,
+     "cross_visit_cross_state": 0.35949519820412834
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9881610725289927,
+     "same_day": 0.9147836676610706,
+     "cross_visit": 0.5567007301052889,
+     "cross_visit_cross_state": 0.4493389497757352
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.98118991838195,
+     "same_day": 0.8558293395102597,
+     "cross_visit": 0.4411358248505097,
+     "cross_visit_cross_state": 0.33713942923126383
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9876803032552394,
+     "same_day": 0.9112079461561874,
+     "cross_visit": 0.5469952015891277,
+     "cross_visit_cross_state": 0.43768029559242466
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9322716479386705,
+     "same_day": 0.5784254905078202,
+     "cross_visit": 0.33542668820546867,
+     "cross_visit_cross_state": 0.24375000437094757
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9322716480013556,
+     "same_day": 0.5792067404008077,
+     "cross_visit": 0.3339242841914081,
+     "cross_visit_cross_state": 0.2429086581687443
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.962800495326519,
+     "same_day": 0.7215745308069297,
+     "cross_visit": 0.41024640095509735,
+     "cross_visit_cross_state": 0.30661058204266456
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9625000145393782,
+     "same_day": 0.7176081852835173,
+     "cross_visit": 0.4035456797148352,
+     "cross_visit_cross_state": 0.3014122645187084
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9793870335516448,
+     "same_day": 0.8310396760442438,
+     "cross_visit": 0.4787259698294712,
+     "cross_visit_cross_state": 0.3718750064816469
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9784254950757784,
+     "same_day": 0.8249699649324891,
+     "cross_visit": 0.46652645021318817,
+     "cross_visit_cross_state": 0.3590745254970478
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9849759759739615,
+     "same_day": 0.8765625126341967,
+     "cross_visit": 0.5207331816558368,
+     "cross_visit_cross_state": 0.40724159334786236
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9842548221528816,
+     "same_day": 0.8704627529570224,
+     "cross_visit": 0.507001210263787,
+     "cross_visit_cross_state": 0.3951021701191516
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9881610725289927,
+     "same_day": 0.9147836676610706,
+     "cross_visit": 0.5567007301052889,
+     "cross_visit_cross_state": 0.4493389497757352
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9876803032552394,
+     "same_day": 0.9112079461561874,
+     "cross_visit": 0.5469952015891277,
+     "cross_visit_cross_state": 0.43768029559242466
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.988882226547083,
+     "same_day": 0.9380709272719776,
+     "cross_visit": 0.5621694807755725,
+     "cross_visit_cross_state": 0.48118991186045323
+    }
+   },
+   "reve_pretrained_offfilt_mean": {
+    "plain": {
+     "within_recording": 0.9603365526283876,
+     "same_day": 0.6411658761969122,
+     "cross_visit": 0.4489783735301059,
+     "cross_visit_cross_state": 0.2944711590714108
+    },
+    "plain_bc": {
+     "within_recording": 0.9611778986067153,
+     "same_day": 0.7618990505176882,
+     "cross_visit": 0.4665865456649604,
+     "cross_visit_cross_state": 0.3675480831029395
+    },
+    "drift_m1": {
+     "within_recording": 0.9569110715797601,
+     "same_day": 0.7417968870879401,
+     "cross_visit": 0.44534255578764714,
+     "cross_visit_cross_state": 0.34122596731937777
+    },
+    "drift_m5": {
+     "within_recording": 0.9798077069079647,
+     "same_day": 0.8366286175576254,
+     "cross_visit": 0.4618990457473466,
+     "cross_visit_cross_state": 0.3802283715183596
+    },
+    "drift_m20": {
+     "within_recording": 0.9852764569402027,
+     "same_day": 0.9038762137911712,
+     "cross_visit": 0.4830228441390388,
+     "cross_visit_cross_state": 0.40495793956394593
+    },
+    "within|wccn": {
+     "within_recording": 0.9901442457563602,
+     "same_day": 0.8116586661736409,
+     "cross_visit": 0.4582932764941898,
+     "cross_visit_cross_state": 0.3285456790785807
+    },
+    "within|pca": {
+     "within_recording": 0.9573317447569795,
+     "same_day": 0.6197716450372425,
+     "cross_visit": 0.4376202000779673,
+     "cross_visit_cross_state": 0.28581731270353955
+    },
+    "within|oas": {
+     "within_recording": 0.990264438235989,
+     "same_day": 0.8328726093660896,
+     "cross_visit": 0.43239183434679246,
+     "cross_visit_cross_state": 0.31664664021137956
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9728365526892818,
+     "same_day": 0.5157452014659961,
+     "cross_visit": 0.36682692907589415,
+     "cross_visit_cross_state": 0.21971154232204965
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9766827065927478,
+     "same_day": 0.5143028934790681,
+     "cross_visit": 0.3419471210038934,
+     "cross_visit_cross_state": 0.20492788856007302
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9837740527895781,
+     "same_day": 0.6359375108866236,
+     "cross_visit": 0.40685096798160186,
+     "cross_visit_cross_state": 0.25769231257100517
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9858173222209399,
+     "same_day": 0.6430889532381955,
+     "cross_visit": 0.3743990443628998,
+     "cross_visit_cross_state": 0.2362980812501449
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9876202071945255,
+     "same_day": 0.7191706840038443,
+     "cross_visit": 0.42307693007975244,
+     "cross_visit_cross_state": 0.28275240881619257
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9879807841319305,
+     "same_day": 0.7283052996365138,
+     "cross_visit": 0.3865384679207077,
+     "cross_visit_cross_state": 0.26304087011913696
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9885817458853126,
+     "same_day": 0.758353376281985,
+     "cross_visit": 0.43605769967857316,
+     "cross_visit_cross_state": 0.3015024094761779
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9888221305580094,
+     "same_day": 0.7731370310155818,
+     "cross_visit": 0.4035456799946797,
+     "cross_visit_cross_state": 0.2806490435748576
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9901442457563602,
+     "same_day": 0.8116586661736409,
+     "cross_visit": 0.4582932764941898,
+     "cross_visit_cross_state": 0.3285456790785807
+    },
+    "within|oas_k100": {
+     "within_recording": 0.990264438235989,
+     "same_day": 0.8328726093660896,
+     "cross_visit": 0.43239183434679246,
+     "cross_visit_cross_state": 0.31664664021137956
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9902644380927086,
+     "same_day": 0.9111778981706056,
+     "cross_visit": 0.4952524114230003,
+     "cross_visit_cross_state": 0.41646635355517414
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9871995340173061,
+     "same_day": 0.9181790995487693,
+     "cross_visit": 0.5163461619970173,
+     "cross_visit_cross_state": 0.44269832458051567
+    },
+    "same_day|pca": {
+     "within_recording": 0.955889436774529,
+     "same_day": 0.6393028953596234,
+     "cross_visit": 0.4428485651778129,
+     "cross_visit_cross_state": 0.29119591877455464
+    },
+    "same_day|oas": {
+     "within_recording": 0.9875601108830708,
+     "same_day": 0.9192908781920918,
+     "cross_visit": 0.508864190375719,
+     "cross_visit_cross_state": 0.43491587260863385
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9651442441480378,
+     "same_day": 0.7103065013204917,
+     "cross_visit": 0.39768630477304284,
+     "cross_visit_cross_state": 0.31914063036003004
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9665264558906739,
+     "same_day": 0.7186598670803226,
+     "cross_visit": 0.3927884680093624,
+     "cross_visit_cross_state": 0.31932091919588856
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9757812642134153,
+     "same_day": 0.8179086661279703,
+     "cross_visit": 0.4510516896396159,
+     "cross_visit_cross_state": 0.3757211598388564
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.9772836680953892,
+     "same_day": 0.8238581853936642,
+     "cross_visit": 0.44567308400068073,
+     "cross_visit_cross_state": 0.3730168329135407
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9828726108042667,
+     "same_day": 0.8767428009484249,
+     "cross_visit": 0.4737680363356888,
+     "cross_visit_cross_state": 0.4030649098925866
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9841346300135438,
+     "same_day": 0.8795673202302379,
+     "cross_visit": 0.46679688202969444,
+     "cross_visit_cross_state": 0.3975661121456561
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.985336553126287,
+     "same_day": 0.8968750125898693,
+     "cross_visit": 0.4965444788260636,
+     "cross_visit_cross_state": 0.42463942993512876
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9863581877703277,
+     "same_day": 0.899759627914486,
+     "cross_visit": 0.4893329404451204,
+     "cross_visit_cross_state": 0.4194411124783353
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9871995340173061,
+     "same_day": 0.9181790995487693,
+     "cross_visit": 0.5163461619970173,
+     "cross_visit_cross_state": 0.44269832458051567
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9875601108830708,
+     "same_day": 0.9192908781920918,
+     "cross_visit": 0.508864190375719,
+     "cross_visit_cross_state": 0.43491587260863385
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9875000148939972,
+     "same_day": 0.9239182823467462,
+     "cross_visit": 0.537349767897887,
+     "cross_visit_cross_state": 0.46024640176731807
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9798077064781234,
+     "same_day": 0.8186899149799362,
+     "cross_visit": 0.5879206826480535,
+     "cross_visit_cross_state": 0.45919471959440183
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9587740524349591,
+     "same_day": 0.6251502508843819,
+     "cross_visit": 0.4398738058449593,
+     "cross_visit_cross_state": 0.2870492837593282
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9797476103457694,
+     "same_day": 0.8158353478155242,
+     "cross_visit": 0.5911658750735044,
+     "cross_visit_cross_state": 0.457542075415124
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9507812636259657,
+     "same_day": 0.5448016919813549,
+     "cross_visit": 0.4359375076287856,
+     "cross_visit_cross_state": 0.28263221643059155
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9511418406350108,
+     "same_day": 0.544381019057115,
+     "cross_visit": 0.43278245948469984,
+     "cross_visit_cross_state": 0.2794471199315292
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.964182706316933,
+     "same_day": 0.6556490492814471,
+     "cross_visit": 0.5058293348164835,
+     "cross_visit_cross_state": 0.34921875609478986
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.9638221293437079,
+     "same_day": 0.6529747704737999,
+     "cross_visit": 0.5030949600376726,
+     "cross_visit_cross_state": 0.3446514483209914
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9709735716549823,
+     "same_day": 0.7387019342657788,
+     "cross_visit": 0.5487980855261692,
+     "cross_visit_cross_state": 0.4015625066800007
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9708533794260942,
+     "same_day": 0.7351562612457201,
+     "cross_visit": 0.5474158736312977,
+     "cross_visit_cross_state": 0.39756611254415475
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9768028986783555,
+     "same_day": 0.7771634731258158,
+     "cross_visit": 0.5706730856103465,
+     "cross_visit_cross_state": 0.4274639492661943
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9765024179449449,
+     "same_day": 0.774068521308856,
+     "cross_visit": 0.5685096243015813,
+     "cross_visit_cross_state": 0.4236478438475527
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9798077064781234,
+     "same_day": 0.8186899149799362,
+     "cross_visit": 0.5879206826480535,
+     "cross_visit_cross_state": 0.45919471959440183
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9797476103457694,
+     "same_day": 0.8158353478155242,
+     "cross_visit": 0.5911658750735044,
+     "cross_visit_cross_state": 0.457542075415124
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.9797476103636794,
+     "same_day": 0.868389434794573,
+     "cross_visit": 0.6023437596897845,
+     "cross_visit_cross_state": 0.5044771721094059
+    }
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "plain": {
+     "within_recording": 0.9894230921681111,
+     "same_day": 0.9503004945626554,
+     "cross_visit": 0.5816105871165816,
+     "cross_visit_cross_state": 0.48485577718999523
+    },
+    "plain_bc": {
+     "within_recording": 0.9889423231092783,
+     "same_day": 0.9624399181070308,
+     "cross_visit": 0.6144230874353804,
+     "cross_visit_cross_state": 0.5375000085735407
+    },
+    "drift_m1": {
+     "within_recording": 0.990264438235989,
+     "same_day": 0.9622596294457952,
+     "cross_visit": 0.5979567412130284,
+     "cross_visit_cross_state": 0.5112379894685896
+    },
+    "drift_m5": {
+     "within_recording": 0.9929687648725051,
+     "same_day": 0.9850360724286964,
+     "cross_visit": 0.6317908756676703,
+     "cross_visit_cross_state": 0.5599158743459086
+    },
+    "drift_m20": {
+     "within_recording": 0.9949519377416716,
+     "same_day": 0.9891526590352162,
+     "cross_visit": 0.639633423176397,
+     "cross_visit_cross_state": 0.5760216436689146
+    },
+    "within|wccn": {
+     "within_recording": 0.9914663613129121,
+     "same_day": 0.9481370338426831,
+     "cross_visit": 0.3674278909949443,
+     "cross_visit_cross_state": 0.27776442795472506
+    },
+    "within|pca": {
+     "within_recording": 0.9787259757733688,
+     "same_day": 0.8471754925647894,
+     "cross_visit": 0.4489783729480293,
+     "cross_visit_cross_state": 0.34807692919051847
+    },
+    "within|oas": {
+     "within_recording": 0.9914663612412719,
+     "same_day": 0.9498197258575461,
+     "cross_visit": 0.3033052935900811,
+     "cross_visit_cross_state": 0.22788461935348236
+    },
+    "within|wccn_k15": {
+     "within_recording": 0.9711538596580235,
+     "same_day": 0.6616586649324745,
+     "cross_visit": 0.2538461581078501,
+     "cross_visit_cross_state": 0.1810697146664517
+    },
+    "within|oas_k15": {
+     "within_recording": 0.9772836677730083,
+     "same_day": 0.6723557800287381,
+     "cross_visit": 0.22313702333485708,
+     "cross_visit_cross_state": 0.15823317546612367
+    },
+    "within|wccn_k25": {
+     "within_recording": 0.9866586685037384,
+     "same_day": 0.7958533781482122,
+     "cross_visit": 0.2938701976135445,
+     "cross_visit_cross_state": 0.2153245227617355
+    },
+    "within|oas_k25": {
+     "within_recording": 0.9888221304147289,
+     "same_day": 0.8033653968327249,
+     "cross_visit": 0.24645433108358142,
+     "cross_visit_cross_state": 0.1802283687911068
+    },
+    "within|wccn_k43": {
+     "within_recording": 0.9912259767118555,
+     "same_day": 0.8779447246074247,
+     "cross_visit": 0.3299278903958531,
+     "cross_visit_cross_state": 0.2351562544085587
+    },
+    "within|oas_k43": {
+     "within_recording": 0.9914663613129121,
+     "same_day": 0.8825120325782336,
+     "cross_visit": 0.26706731263906336,
+     "cross_visit_cross_state": 0.1911658686496174
+    },
+    "within|wccn_k60": {
+     "within_recording": 0.9909855919675186,
+     "same_day": 0.9172476103368143,
+     "cross_visit": 0.3484976018080488,
+     "cross_visit_cross_state": 0.2561298120104206
+    },
+    "within|oas_k60": {
+     "within_recording": 0.9911057843038669,
+     "same_day": 0.9212139561288775,
+     "cross_visit": 0.28233173561210817,
+     "cross_visit_cross_state": 0.20829327306441534
+    },
+    "within|wccn_k100": {
+     "within_recording": 0.9914663613129121,
+     "same_day": 0.9481370338426831,
+     "cross_visit": 0.3674278909949443,
+     "cross_visit_cross_state": 0.27776442795472506
+    },
+    "within|oas_k100": {
+     "within_recording": 0.9914663612412719,
+     "same_day": 0.9498197258575461,
+     "cross_visit": 0.3033052935900811,
+     "cross_visit_cross_state": 0.22788461935348236
+    },
+    "within|wccn_bc": {
+     "within_recording": 0.9918269381786768,
+     "same_day": 0.97163463007802,
+     "cross_visit": 0.4115985643584281,
+     "cross_visit_cross_state": 0.3469951977917495
+    },
+    "same_day|wccn": {
+     "within_recording": 0.9904447265972312,
+     "same_day": 0.9730769377112245,
+     "cross_visit": 0.4224759686129311,
+     "cross_visit_cross_state": 0.3677283715962683
+    },
+    "same_day|pca": {
+     "within_recording": 0.979687514499976,
+     "same_day": 0.8587440030913478,
+     "cross_visit": 0.4711538544663479,
+     "cross_visit_cross_state": 0.3642427945943872
+    },
+    "same_day|oas": {
+     "within_recording": 0.9902644382001689,
+     "same_day": 0.9730168415340953,
+     "cross_visit": 0.431700728415028,
+     "cross_visit_cross_state": 0.3744591409183788
+    },
+    "same_day|wccn_k15": {
+     "within_recording": 0.9703726097762299,
+     "same_day": 0.7520432807549906,
+     "cross_visit": 0.29227764894200775,
+     "cross_visit_cross_state": 0.24762620620626527
+    },
+    "same_day|oas_k15": {
+     "within_recording": 0.9727163599947324,
+     "same_day": 0.7619591463299002,
+     "cross_visit": 0.2857872641851337,
+     "cross_visit_cross_state": 0.2436899079923303
+    },
+    "same_day|wccn_k25": {
+     "within_recording": 0.9850360723212361,
+     "same_day": 0.8852464073592833,
+     "cross_visit": 0.34741587164731197,
+     "cross_visit_cross_state": 0.2997896683899363
+    },
+    "same_day|oas_k25": {
+     "within_recording": 0.985637033967158,
+     "same_day": 0.8903245319267555,
+     "cross_visit": 0.33777043863441436,
+     "cross_visit_cross_state": 0.29378005272323765
+    },
+    "same_day|wccn_k43": {
+     "within_recording": 0.9891226113272401,
+     "same_day": 0.9440204462734982,
+     "cross_visit": 0.39459135298742554,
+     "cross_visit_cross_state": 0.33882212107822013
+    },
+    "same_day|oas_k43": {
+     "within_recording": 0.9892428035561281,
+     "same_day": 0.945552898141054,
+     "cross_visit": 0.38725962190745544,
+     "cross_visit_cross_state": 0.3324218805713687
+    },
+    "same_day|wccn_k60": {
+     "within_recording": 0.9896634766617074,
+     "same_day": 0.9608774180031525,
+     "cross_visit": 0.408112987631914,
+     "cross_visit_cross_state": 0.3553485633008397
+    },
+    "same_day|oas_k60": {
+     "within_recording": 0.9896634766617074,
+     "same_day": 0.9615384757411308,
+     "cross_visit": 0.4033954393324585,
+     "cross_visit_cross_state": 0.35156250576703596
+    },
+    "same_day|wccn_k100": {
+     "within_recording": 0.9904447265972312,
+     "same_day": 0.9730769377112245,
+     "cross_visit": 0.4224759686129311,
+     "cross_visit_cross_state": 0.3677283715962683
+    },
+    "same_day|oas_k100": {
+     "within_recording": 0.9902644382001689,
+     "same_day": 0.9730168415340953,
+     "cross_visit": 0.431700728415028,
+     "cross_visit_cross_state": 0.3744591409183788
+    },
+    "same_day|wccn_bc": {
+     "within_recording": 0.9903245343683431,
+     "same_day": 0.9738581878258489,
+     "cross_visit": 0.4423677956354088,
+     "cross_visit_cross_state": 0.38683894885784514
+    },
+    "cross_visit|wccn": {
+     "within_recording": 0.9881610727439133,
+     "same_day": 0.9173377536420818,
+     "cross_visit": 0.5730468843853137,
+     "cross_visit_cross_state": 0.46234976724372245
+    },
+    "cross_visit|pca": {
+     "within_recording": 0.9811899182923998,
+     "same_day": 0.8640625125800188,
+     "cross_visit": 0.45808294066675725,
+     "cross_visit_cross_state": 0.3602163527774302
+    },
+    "cross_visit|oas": {
+     "within_recording": 0.9881610727439133,
+     "same_day": 0.9128305422289906,
+     "cross_visit": 0.5626502499776856,
+     "cross_visit_cross_state": 0.4502403919513409
+    },
+    "cross_visit|wccn_k15": {
+     "within_recording": 0.9347956864915502,
+     "same_day": 0.5950721251205183,
+     "cross_visit": 0.33765024617045686,
+     "cross_visit_cross_state": 0.2515324563159643
+    },
+    "cross_visit|oas_k15": {
+     "within_recording": 0.9348557825880841,
+     "same_day": 0.5942908752051432,
+     "cross_visit": 0.33611779404992165,
+     "cross_visit_cross_state": 0.2503305331091934
+    },
+    "cross_visit|wccn_k25": {
+     "within_recording": 0.965504821551104,
+     "same_day": 0.7387920797045808,
+     "cross_visit": 0.42199519938395286,
+     "cross_visit_cross_state": 0.3249399094000602
+    },
+    "cross_visit|oas_k25": {
+     "within_recording": 0.964423090685159,
+     "same_day": 0.7326923198662161,
+     "cross_visit": 0.4164062569661138,
+     "cross_visit_cross_state": 0.32004207292294057
+    },
+    "cross_visit|wccn_k43": {
+     "within_recording": 0.9812500143352036,
+     "same_day": 0.8414663593351949,
+     "cross_visit": 0.49131611406203146,
+     "cross_visit_cross_state": 0.37851563145075207
+    },
+    "cross_visit|oas_k43": {
+     "within_recording": 0.9802283798881735,
+     "same_day": 0.8347355898026413,
+     "cross_visit": 0.4818209215747909,
+     "cross_visit_cross_state": 0.37469952566271575
+    },
+    "cross_visit|wccn_k60": {
+     "within_recording": 0.9864783799992158,
+     "same_day": 0.8818810220803314,
+     "cross_visit": 0.5297175569486661,
+     "cross_visit_cross_state": 0.4188701990709748
+    },
+    "cross_visit|oas_k60": {
+     "within_recording": 0.9848557838167136,
+     "same_day": 0.875751214878759,
+     "cross_visit": 0.517848566478978,
+     "cross_visit_cross_state": 0.4107872663209072
+    },
+    "cross_visit|wccn_k100": {
+     "within_recording": 0.9881610727439133,
+     "same_day": 0.9173377536420818,
+     "cross_visit": 0.5730468843853137,
+     "cross_visit_cross_state": 0.46234976724372245
+    },
+    "cross_visit|oas_k100": {
+     "within_recording": 0.9881610727439133,
+     "same_day": 0.9128305422289906,
+     "cross_visit": 0.5626502499776856,
+     "cross_visit_cross_state": 0.4502403919513409
+    },
+    "cross_visit|wccn_bc": {
+     "within_recording": 0.9880408804792051,
+     "same_day": 0.9378004947480244,
+     "cross_visit": 0.5791165963657057,
+     "cross_visit_cross_state": 0.49591346950574705
+    }
+   }
+  }
+ },
+ "geometry": {
+  "EC": {
+   "reve_pretrained_offfilt_car_mean": {
+    "within_recording": {
+     "own": 0.9199030318369086,
+     "closest_other": 0.6516587695536705
+    },
+    "same_day": {
+     "own": 0.5720452948365934,
+     "closest_other": 0.5532402625271621
+    },
+    "cross_visit": {
+     "own": 0.6005433295560159,
+     "closest_other": 0.6344881875153917
+    },
+    "cross_visit_cross_state": {
+     "own": 0.4021320504246087,
+     "closest_other": 0.5403731853092233
+    }
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "within_recording": {
+     "own": 0.8554913312053452,
+     "closest_other": 0.31249681192163664
+    },
+    "same_day": {
+     "own": 0.5682265436491714,
+     "closest_other": 0.27235448646108407
+    },
+    "cross_visit": {
+     "own": 0.3057588259721692,
+     "closest_other": 0.2816653389823981
+    },
+    "cross_visit_cross_state": {
+     "own": 0.22929670057951276,
+     "closest_other": 0.24308169396737447
+    }
+   },
+   "reve_pretrained_offfilt_mean": {
+    "within_recording": {
+     "own": 0.8358023036987736,
+     "closest_other": 0.5846004875448461
+    },
+    "same_day": {
+     "own": 0.5237163736058462,
+     "closest_other": 0.49399899361798394
+    },
+    "cross_visit": {
+     "own": 0.5277770087704994,
+     "closest_other": 0.5676653987656419
+    },
+    "cross_visit_cross_state": {
+     "own": 0.3555036135174025,
+     "closest_other": 0.4811093718923915
+    }
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "within_recording": {
+     "own": 0.8528634517525251,
+     "closest_other": 0.30161579246990955
+    },
+    "same_day": {
+     "own": 0.5643591890738417,
+     "closest_other": 0.2646846380174303
+    },
+    "cross_visit": {
+     "own": 0.29419591480781004,
+     "closest_other": 0.2708329021787414
+    },
+    "cross_visit_cross_state": {
+     "own": 0.2228405068658853,
+     "closest_other": 0.2353638342510049
+    }
+   }
+  },
+  "EO": {
+   "reve_pretrained_offfilt_car_mean": {
+    "within_recording": {
+     "own": 0.8897804719252655,
+     "closest_other": 0.636441902221682
+    },
+    "same_day": {
+     "own": 0.566384732142069,
+     "closest_other": 0.545773121026846
+    },
+    "cross_visit": {
+     "own": 0.5545460291815778,
+     "closest_other": 0.6199297118358887
+    },
+    "cross_visit_cross_state": {
+     "own": 0.36760986015703495,
+     "closest_other": 0.5293660026509315
+    }
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "within_recording": {
+     "own": 0.8450494292908564,
+     "closest_other": 0.3119763685390353
+    },
+    "same_day": {
+     "own": 0.5866195495294121,
+     "closest_other": 0.2768774940005432
+    },
+    "cross_visit": {
+     "own": 0.2984744270842594,
+     "closest_other": 0.28106013094433224
+    },
+    "cross_visit_cross_state": {
+     "own": 0.23022847328152587,
+     "closest_other": 0.2467265289473849
+    }
+   },
+   "reve_pretrained_offfilt_mean": {
+    "within_recording": {
+     "own": 0.8323849872327768,
+     "closest_other": 0.5870819597218472
+    },
+    "same_day": {
+     "own": 0.5408801962691471,
+     "closest_other": 0.5017913979514
+    },
+    "cross_visit": {
+     "own": 0.515674304287621,
+     "closest_other": 0.571748235477851
+    },
+    "cross_visit_cross_state": {
+     "own": 0.3511045520247605,
+     "closest_other": 0.48656281003227025
+    }
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "within_recording": {
+     "own": 0.8415118873190994,
+     "closest_other": 0.3055502356459888
+    },
+    "same_day": {
+     "own": 0.5851026984701793,
+     "closest_other": 0.2731305507208722
+    },
+    "cross_visit": {
+     "own": 0.2956731662628814,
+     "closest_other": 0.2762141008055411
+    },
+    "cross_visit_cross_state": {
+     "own": 0.2323832448342168,
+     "closest_other": 0.24421812030665863
+    }
+   }
+  }
+ },
+ "probe": {
+  "EC": {
+   "reve_pretrained_offfilt_car_mean": {
+    "in_recording": 0.995192289352417,
+    "half0_to_later_visit": 0.30649039149284363,
+    "one_recording_to_later_visit": 0.3329326808452606,
+    "same_day_pair_to_later_visit": 0.4537259638309479
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "in_recording": 1.0,
+    "half0_to_later_visit": 0.40024039149284363,
+    "one_recording_to_later_visit": 0.38100960850715637,
+    "same_day_pair_to_later_visit": 0.5150240659713745
+   },
+   "reve_pretrained_offfilt_mean": {
+    "in_recording": 0.9855769276618958,
+    "half0_to_later_visit": 0.2728365361690521,
+    "one_recording_to_later_visit": 0.31610578298568726,
+    "same_day_pair_to_later_visit": 0.390625
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "in_recording": 1.0,
+    "half0_to_later_visit": 0.38942307233810425,
+    "one_recording_to_later_visit": 0.3834134638309479,
+    "same_day_pair_to_later_visit": 0.5114182829856873
+   }
+  },
+  "EO": {
+   "reve_pretrained_offfilt_car_mean": {
+    "in_recording": 0.9759615659713745,
+    "half0_to_later_visit": 0.28245192766189575,
+    "one_recording_to_later_visit": 0.328125,
+    "same_day_pair_to_later_visit": 0.42608171701431274
+   },
+   "reve_pretrained_offfilt_car_perchannel": {
+    "in_recording": 0.9807692170143127,
+    "half0_to_later_visit": 0.359375,
+    "one_recording_to_later_visit": 0.36538460850715637,
+    "same_day_pair_to_later_visit": 0.512620210647583
+   },
+   "reve_pretrained_offfilt_mean": {
+    "in_recording": 0.9711538553237915,
+    "half0_to_later_visit": 0.2319711595773697,
+    "one_recording_to_later_visit": 0.29086539149284363,
+    "same_day_pair_to_later_visit": 0.3725961446762085
+   },
+   "reve_pretrained_offfilt_perchannel": {
+    "in_recording": 0.9855769276618958,
+    "half0_to_later_visit": 0.37620192766189575,
+    "one_recording_to_later_visit": 0.37620192766189575,
+    "same_day_pair_to_later_visit": 0.5234375
+   }
+  }
+ },
+ "n": 208,
+ "components": 100,
+ "gallery": 52,
+ "oas_shrinkage": {
+  "within": 0.0878962193129355,
+  "same_day": 0.08792772073638902,
+  "cross_visit": 0.28806365126684075
+ }
+}

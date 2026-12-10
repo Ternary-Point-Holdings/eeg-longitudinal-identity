@@ -1,0 +1,69 @@
+[
+ {
+  "job": "tasks|classical",
+  "status": "ok",
+  "names": [
+   "band_power_car",
+   "band_power_fcz",
+   "coh_complex_car",
+   "coh_complex_fcz",
+   "connectivity_car",
+   "connectivity_fcz"
+  ],
+  "seconds": 59
+ },
+ {
+  "job": "tasks|ubm_tiny",
+  "status": "ok",
+  "names": [
+   "ubm_tiny_pretrained_mean",
+   "ubm_tiny_pretrained_perchannel"
+  ],
+  "seconds": 57
+ },
+ {
+  "job": "tasks|ubm_small",
+  "status": "ok",
+  "names": [
+   "ubm_small_pretrained_mean",
+   "ubm_small_pretrained_perchannel"
+  ],
+  "seconds": 60
+ },
+ {
+  "job": "tasks|ubm_base",
+  "status": "ok",
+  "names": [
+   "ubm_base_pretrained_mean",
+   "ubm_base_pretrained_perchannel"
+  ],
+  "seconds": 114
+ },
+ {
+  "job": "tasks|labram",
+  "status": "ok",
+  "names": [
+   "labram_pretrained_mean",
+   "labram_pretrained_perchannel"
+  ],
+  "seconds": 82
+ },
+ {
+  "job": "tasks|cbramod",
+  "status": "ok",
+  "names": [
+   "cbramod_pretrained_mean",
+   "cbramod_pretrained_perchannel"
+  ],
+  "seconds": 89
+ },
+ {
+  "job": "tasks|reve",
+  "status": "ok",
+  "names": [
+   "reve_pretrained_mean",
+   "reve_pretrained_perchannel"
+  ],
+  "seconds": 117
+ }
+]

@@ -1,0 +1,178 @@
+[
+ {
+  "job": "dortmund|classical",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "band_power_car",
+   "band_power_fcz",
+   "coh_complex_car",
+   "coh_complex_fcz",
+   "connectivity_car",
+   "connectivity_fcz"
+  ],
+  "seconds": 63
+ },
+ {
+  "job": "dortmund|ubm_tiny",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_tiny_pretrained_mean",
+   "ubm_tiny_pretrained_perchannel",
+   "ubm_tiny_random_mean",
+   "ubm_tiny_random_perchannel"
+  ],
+  "seconds": 134
+ },
+ {
+  "job": "dortmund|ubm_small",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_small_pretrained_mean",
+   "ubm_small_pretrained_perchannel",
+   "ubm_small_random_mean",
+   "ubm_small_random_perchannel"
+  ],
+  "seconds": 214
+ },
+ {
+  "job": "dortmund|ubm_base",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_base_pretrained_mean",
+   "ubm_base_pretrained_perchannel",
+   "ubm_base_random_mean",
+   "ubm_base_random_perchannel"
+  ],
+  "seconds": 653
+ },
+ {
+  "job": "dortmund|labram",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "labram_pretrained_mean",
+   "labram_pretrained_perchannel",
+   "labram_random_mean",
+   "labram_random_perchannel"
+  ],
+  "seconds": 108
+ },
+ {
+  "job": "dortmund|cbramod",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "cbramod_pretrained_mean",
+   "cbramod_pretrained_perchannel",
+   "cbramod_random_mean",
+   "cbramod_random_perchannel"
+  ],
+  "seconds": 102
+ },
+ {
+  "job": "dortmund|reve",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "reve_pretrained_car_mean",
+   "reve_pretrained_car_perchannel",
+   "reve_pretrained_mean",
+   "reve_pretrained_perchannel",
+   "reve_random_mean",
+   "reve_random_perchannel"
+  ],
+  "seconds": 490
+ },
+ {
+  "job": "swu|classical",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "band_power_car",
+   "band_power_fcz",
+   "coh_complex_car",
+   "coh_complex_fcz",
+   "connectivity_car",
+   "connectivity_fcz"
+  ],
+  "seconds": 27
+ },
+ {
+  "job": "swu|ubm_tiny",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_tiny_pretrained_mean",
+   "ubm_tiny_pretrained_perchannel",
+   "ubm_tiny_random_mean",
+   "ubm_tiny_random_perchannel"
+  ],
+  "seconds": 62
+ },
+ {
+  "job": "swu|ubm_small",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_small_pretrained_mean",
+   "ubm_small_pretrained_perchannel",
+   "ubm_small_random_mean",
+   "ubm_small_random_perchannel"
+  ],
+  "seconds": 71
+ },
+ {
+  "job": "swu|ubm_base",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "ubm_base_pretrained_mean",
+   "ubm_base_pretrained_perchannel",
+   "ubm_base_random_mean",
+   "ubm_base_random_perchannel"
+  ],
+  "seconds": 163
+ },
+ {
+  "job": "swu|labram",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "labram_pretrained_mean",
+   "labram_pretrained_perchannel",
+   "labram_random_mean",
+   "labram_random_perchannel"
+  ],
+  "seconds": 92
+ },
+ {
+  "job": "swu|cbramod",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "cbramod_pretrained_mean",
+   "cbramod_pretrained_perchannel",
+   "cbramod_random_mean",
+   "cbramod_random_perchannel"
+  ],
+  "seconds": 97
+ },
+ {
+  "job": "swu|reve",
+  "status": "ok",
+  "non_finite": [],
+  "names": [
+   "reve_pretrained_car_mean",
+   "reve_pretrained_car_perchannel",
+   "reve_pretrained_mean",
+   "reve_pretrained_perchannel",
+   "reve_random_mean",
+   "reve_random_perchannel"
+  ],
+  "seconds": 166
+ }
+]

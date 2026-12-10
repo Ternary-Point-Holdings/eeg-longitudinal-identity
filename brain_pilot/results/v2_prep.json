@@ -1,0 +1,1093 @@
+[
+ {
+  "job": "dortmund|sub-001",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-005",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-028",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-033",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-038",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-041",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-044",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-046",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-047",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-048",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-049",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-050",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-051",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-052",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-053",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-054",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-059",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-060",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-073",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-075",
+  "status": "ok",
+  "reordered": [
+   "1preEC",
+   "1preEO",
+   "1postEC",
+   "1postEO"
+  ],
+  "n_ch": 64,
+  "windows_per_half": {
+   "1pre|EC": 11,
+   "1pre|EO": 11,
+   "1post|EC": 10,
+   "1post|EO": 10,
+   "2pre|EC": 10,
+   "2pre|EO": 10,
+   "2post|EC": 10,
+   "2post|EO": 11
+  },
+  "amp_std_max": 423.3074645996094,
+  "seconds": 43
+ },
+ {
+  "job": "dortmund|sub-076",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-077",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-080",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-086",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-091",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-092",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-096",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-098",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-100",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-105",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-109",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-110",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-111",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-112",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-119",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-123",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-124",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-129",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-131",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-135",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-137",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-138",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-139",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-142",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-143",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-145",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-147",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-160",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-164",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-165",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-168",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-170",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-171",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-172",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-181",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-183",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-184",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-188",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-189",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-190",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-195",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-198",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-210",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-211",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-216",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-217",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-222",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-225",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-226",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-227",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-230",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-231",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-234",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-235",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-238",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-239",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-241",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-242",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-245",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-248",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-252",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-256",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-260",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-262",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-263",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-265",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-266",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-267",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-270",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-272",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-277",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-280",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-282",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-288",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-294",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-295",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-296",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-299",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-300",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-305",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-308",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-314",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-315",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-316",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-317",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-322",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-323",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-326",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-329",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-332",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-334",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-340",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-341",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-347",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-348",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-349",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-351",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-352",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-353",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-357",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-362",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-365",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-367",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-368",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-372",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-374",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-377",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-382",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-385",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-391",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-393",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-394",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-395",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-398",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-400",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-403",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-404",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-410",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-411",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-413",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-415",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-417",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-418",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-421",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-423",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-425",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-426",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-436",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-438",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-441",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-445",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-446",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-455",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-463",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-465",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-466",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-467",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-473",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-475",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-476",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-478",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-480",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-481",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-485",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-487",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-489",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-490",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-496",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-497",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-498",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-502",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-503",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-505",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-509",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-510",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-511",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-512",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-516",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-517",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-520",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-522",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-530",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-533",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-534",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-535",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-536",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-543",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-545",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-546",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-549",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-550",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-552",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-555",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-559",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-563",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-564",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-565",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-568",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-570",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-575",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-576",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-587",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-591",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-593",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-599",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-602",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-606",
+  "status": "cached"
+ },
+ {
+  "job": "dortmund|sub-608",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-01",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-02",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-03",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-04",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-05",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-06",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-07",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-08",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-09",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-10",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-11",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-12",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-13",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-14",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-15",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-16",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-17",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-18",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-19",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-20",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-21",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-22",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-23",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-24",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-25",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-26",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-27",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-28",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-29",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-30",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-31",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-32",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-33",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-34",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-35",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-36",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-37",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-38",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-39",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-40",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-41",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-42",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-43",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-44",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-45",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-46",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-47",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-48",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-49",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-50",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-51",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-52",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-53",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-54",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-55",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-56",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-57",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-58",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-59",
+  "status": "cached"
+ },
+ {
+  "job": "swu|sub-60",
+  "status": "cached"
+ }
+]

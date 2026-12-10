@@ -1,0 +1,153 @@
+pre-registration file hash now: 0ae64a7b3271ac2e029fad6fd890a492fe6cbcf8e2486d185af8ba272d164678 | frozen: 0ae64a7b3271ac2e029fad6fd890a492fe6cbcf8e2486d185af8ba272d164678
+people: 45 with data; 39 with two or more visits (Design A); 24 with visits V0-V3 (Design C); 6 single-visit (training only)
+REVE filter by the frozen rule (cross-visit plain accuracy, final layer, per-electrode, eyes closed, mean of Dortmund and SWU): {'f01_75': 47.9, 'f05_75': 61.1, 'f01_99': 46.9, 'f05_99': 60.1} -> f05_75
+
+################ PRIMARY (eyes closed): the eight pre-registered tests, Holm-corrected as one family
+   H1 within-recording minus cross-visit (UBM per-electrode, plain); needs >= 15 points                      +28.8 [ +22.1,  +35.7] p=0.0001 (n=39)  Holm p=0.0008  -> CONFIRMED
+   H2 cross-visit-fitted matcher minus within-recording-fitted matcher (UBM per-electrode)                    +8.1 [  +3.3,  +13.2] p=0.0026 (n=39)  Holm p=0.0078  -> CONFIRMED
+   H3 about 7 months minus about 21 months, same 24 people (UBM per-electrode, plain)                         +5.0 [  -7.5,  +17.3] p=0.4483 (n=24)  Holm p=0.8965  -> NOT CONFIRMED
+   H4 top-20 variance directions removed minus plain (UBM per-electrode)                                      +8.6 [  +5.0,  +12.4] p=0.0002 (n=39)  Holm p=0.0010  -> CONFIRMED
+   H5 20 directions from visits 1-2 of other people removed minus plain, later visits (UBM per-electrode)     +8.9 [  +5.7,  +12.4] p=0.0001 (n=37)  Holm p=0.0008  -> CONFIRMED
+   H6 pretrained minus random-weights twin (UBM per-electrode, top-20 removed); needs > 20 points            +43.7 [ +37.3,  +49.8] p=0.0001 (n=39)  Holm p=0.0008  -> CONFIRMED
+   H7 50/50 fusion of UBM + phase coupling beats BOTH (smaller gain shown, larger p used)                     +7.8 [  +4.1,  +11.6] p=0.0002 (n=39)  Holm p=0.0010  -> CONFIRMED
+   H8 REVE block-11 output minus final output (per-electrode, plain, filter f05_75)                           -0.7 [  -4.4,   +2.9] p=0.7168 (n=39)  Holm p=0.8965  -> NOT CONFIRMED
+   H7 detail: fusion vs UBM alone   +7.8 [  +4.1,  +11.6] p=0.0002 (n=39); fusion vs phase coupling alone  +10.7 [  +7.3,  +14.3] p=0.0001 (n=39)
+
+-- EC: secondary tests
+   H2b the same gain for the random-weights twin (predicted: smaller)                                         -0.3 [  -3.0,   +2.5] p=0.8293 (n=39)
+   H2c difference of those two gains (pretrained minus random)                                                +8.4 [  +3.4,  +13.7] p=0.0026 (n=39)
+   H2d within-recording-fitted matcher minus plain (UBM per-electrode; predicted: not above zero)            -14.2 [ -19.2,   -9.7] p=0.0001 (n=39)
+   H2e the same with exact full-space whitening (no PCA bottleneck)                                           +4.0 [  +2.3,   +5.9] p=0.0001 (n=39)
+   H2f full-space: cross-visit-fitted minus within-recording-fitted                                           +4.6 [  +2.2,   +7.4] p=0.0007 (n=39)
+   H3b phase coupling: about 7 months minus about 21 months                                                   -0.5 [ -11.1,  +10.1] p=0.9331 (n=24)
+   H3c UBM: about 7 months minus about 14 months                                                              +4.3 [  -4.0,  +11.4] p=0.2954 (n=24)
+   H3d UBM: about 14 months minus about 21 months                                                             +0.7 [ -12.0,  +13.5] p=0.9117 (n=24)
+   H5b UBM averaged: earlier-visit directions minus top-variance directions, later visits                     +8.8 [  +4.8,  +13.0] p=0.0004 (n=37)
+   H5c UBM per-electrode: earlier-visit directions minus top-variance directions, later visits                -0.4 [  -3.2,   +2.0] p=0.7478 (n=37)
+   H6b UBM per-electrode minus phase coupling (both top-20 removed; predicted inside -10..+10)                +2.9 [  -3.6,   +9.3] p=0.3832 (n=39)
+   H6c UBM per-electrode minus phase coupling (both plain)                                                    -3.9 [ -10.0,   +2.0] p=0.2193 (n=39)
+   H8b REVE block-10 output (the layer tested before) minus final output                                      -1.8 [  -6.0,   +2.2] p=0.3881 (n=39)
+   equal error rate, UBM per-electrode, all cross-visit pairs: plain  19.8%, top-20 removed  15.5%; later visits: plain  21.0%, earlier-visit directions removed  15.9%
+   H1 companions: median within-recording accuracy over nine per-electrode methods (incl. random twin) 99.2%; range 95.0-100.0%; rank agreement within-recording vs cross-visit over the eight non-random methods: +0.06 (p=0.888)
+
+-- EC: every fingerprint, Design A (gallery about 10). within-recording | all cross-visit: plain, within-fitted PCA+W, cross-fitted PCA+W, full-space within / cross, top-20 removed, within-20 removed | later visits: plain, earlier-visit dirs removed | EER plain / top-20 removed | Design C (same 24 people, gallery 12): about 7 / 14 / 21 months plain
+   band_power_car                      95.0 |  65.0  71.6  74.8  77.2  79.7  73.9  77.5 |  64.7  79.2 |  22.5  17.8 |  54.6 /  47.9 /  53.9
+   band_power_orig                     90.1 |  51.8  55.9  59.3  60.1  62.2  58.3  59.8 |  51.2  63.0 |  29.1  28.4 |  43.4 /  40.8 /  40.7
+   cbramod_f01_75_mean                 90.3 |  44.5  45.6  52.7  49.4  54.7  36.8  48.2 |  44.8  52.1 |  31.7  33.3 |  33.8 /  30.5 /  27.2
+   cbramod_f01_75_perchannel           99.4 |  56.0  47.0  54.4  59.8  65.4  62.9  60.1 |  56.3  65.3 |  26.9  22.8 |  49.6 /  45.5 /  36.1
+   cbramod_pretrained_mean             94.1 |  58.4  50.2  58.8  55.9  62.2  43.2  53.6 |  57.3  57.4 |  23.8  30.7 |  47.5 /  49.3 /  43.7
+   cbramod_pretrained_perchannel       99.2 |  66.4  56.2  62.4  69.8  74.4  72.7  69.7 |  65.8  73.1 |  21.8  18.5 |  59.0 /  62.4 /  52.3
+   coh_complex_car                     95.1 |  75.0  66.2  66.4  78.0  79.4  76.7  77.9 |  75.2  80.0 |  17.4  16.2 |  68.6 /  66.2 /  69.1
+   coh_complex_orig                    91.3 |  60.0  53.9  61.3  64.2  71.6  70.7  64.0 |  60.0  71.8 |  23.2  19.6 |  55.1 /  51.5 /  47.8
+   connectivity_car                    99.6 |  76.0  63.1  69.4  78.5  80.6  80.3  78.7 |  77.8  81.9 |  19.1  15.2 |  70.7 /  67.2 /  68.6
+   connectivity_orig                   99.4 |  55.0  57.2  65.7  64.6  74.7  70.8  65.3 |  54.3  74.6 |  27.4  19.8 |  47.7 /  41.6 /  41.2
+   labram_pretrained_mean              93.5 |  45.8  45.6  55.4  50.4  58.6  47.9  50.1 |  45.5  55.2 |  31.5  30.7 |  38.3 /  31.4 /  25.1
+   labram_pretrained_perchannel        98.9 |  51.9  46.7  53.0  55.9  66.1  66.9  56.1 |  50.2  64.8 |  30.2  22.0 |  47.0 /  38.1 /  31.4
+   labram_random_mean                  57.4 |  30.3  30.2  27.9  31.8  28.7  18.5  31.2 |  29.8  28.3 |  38.3  43.5 |  24.3 /  25.5 /  21.3
+   labram_random_perchannel            76.0 |  35.4  35.6  35.2  39.3  40.3  32.4  39.2 |  35.2  41.0 |  36.7  36.3 |  28.2 /  29.8 /  23.3
+   reve_f01_75_b10_mean                94.5 |  47.1  44.6  51.9  52.1  56.8  48.2  52.1 |  49.3  58.2 |  29.1  28.0 |  37.9 /  32.6 /  33.3
+   reve_f01_75_b10_perchannel          99.4 |  57.8  45.0  54.2  63.0  70.4  68.5  63.1 |  58.3  70.0 |  24.9  20.0 |  49.3 /  45.4 /  40.9
+   reve_f01_75_b11_mean                96.1 |  47.0  45.4  53.6  52.5  59.5  50.1  52.4 |  48.4  59.8 |  29.1  26.6 |  37.0 /  32.6 /  31.2
+   reve_f01_75_b11_perchannel          99.9 |  59.8  44.7  53.4  63.9  71.5  70.5  63.9 |  60.1  70.8 |  24.6  19.3 |  50.1 /  45.7 /  44.1
+   reve_f01_75_final_mean              96.9 |  46.6  47.9  53.0  56.3  60.9  49.9  56.6 |  48.6  60.0 |  31.4  28.3 |  37.2 /  32.4 /  25.9
+   reve_f01_75_final_perchannel       100.0 |  56.3  41.1  44.7  59.9  63.3  62.6  59.8 |  56.6  64.1 |  26.5  23.5 |  44.6 /  43.4 /  34.2
+   reve_f01_99_b10_mean                94.4 |  46.4  44.0  51.2  51.3  55.8  48.0  50.7 |  48.7  57.4 |  29.3  27.7 |  37.9 /  33.0 /  32.2
+   reve_f01_99_b10_perchannel          99.5 |  57.1  45.0  53.3  62.3  69.9  68.4  62.3 |  57.6  69.6 |  25.2  20.1 |  48.9 /  44.2 /  41.0
+   reve_f01_99_b11_mean                96.1 |  46.8  44.9  52.7  52.1  58.8  50.6  51.7 |  48.1  59.2 |  29.2  26.4 |  36.6 /  32.6 /  30.3
+   reve_f01_99_b11_perchannel          99.9 |  59.2  44.4  53.2  63.9  71.0  70.2  63.7 |  59.4  70.5 |  24.8  19.4 |  50.0 /  44.6 /  43.4
+   reve_f01_99_final_mean              96.9 |  46.8  48.4  52.7  56.3  60.7  49.7  56.4 |  48.5  59.8 |  31.4  28.4 |  37.0 /  32.2 /  25.8
+   reve_f01_99_final_perchannel       100.0 |  56.3  40.9  44.8  60.1  63.4  62.5  60.1 |  56.5  64.1 |  26.5  23.4 |  44.9 /  43.5 /  34.5
+   reve_f05_75_b10_mean                94.7 |  54.5  48.9  57.2  57.0  61.4  50.3  56.4 |  55.3  61.1 |  24.8  26.4 |  44.0 /  43.5 /  45.6
+   reve_f05_75_b10_perchannel          99.7 |  65.7  50.3  61.6  67.9  75.0  73.3  67.9 |  65.1  73.5 |  21.4  17.2 |  58.2 /  56.8 /  59.2
+   reve_f05_75_b11_mean                95.3 |  55.2  48.9  58.0  57.7  63.5  52.9  57.1 |  54.9  61.8 |  24.3  25.4 |  43.8 /  42.7 /  43.8
+   reve_f05_75_b11_perchannel         100.0 |  66.8  50.4  60.3  69.3  75.8  74.4  69.0 |  65.7  74.0 |  20.9  17.0 |  58.1 /  57.7 /  59.0
+   reve_f05_75_final_mean              98.8 |  57.9  52.0  57.4  61.2  64.3  51.2  60.8 |  58.0  62.4 |  24.5  26.6 |  49.9 /  42.0 /  34.9
+   reve_f05_75_final_perchannel       100.0 |  67.5  47.8  53.8  70.1  71.9  69.8  70.3 |  67.4  71.7 |  21.4  19.5 |  60.0 /  54.3 /  52.8
+   reve_f05_99_b10_mean                94.5 |  53.9  48.0  56.0  55.8  60.5  50.1  55.1 |  54.8  60.8 |  25.4  26.2 |  42.8 /  44.1 /  44.2
+   reve_f05_99_b10_perchannel          99.7 |  64.5  49.8  60.6  66.7  74.3  73.1  66.8 |  63.9  72.7 |  22.0  17.4 |  57.2 /  55.4 /  57.8
+   reve_f05_99_b11_mean                95.2 |  54.8  48.4  57.2  57.1  63.1  53.0  56.8 |  54.2  61.4 |  24.6  25.2 |  43.2 /  42.6 /  42.9
+   reve_f05_99_b11_perchannel         100.0 |  66.0  49.8  59.6  68.5  75.3  74.3  68.2 |  64.9  73.4 |  21.3  16.8 |  57.8 /  57.2 /  57.8
+   reve_f05_99_final_mean              98.8 |  57.3  51.9  57.7  61.0  64.4  50.8  60.2 |  57.5  62.5 |  24.3  26.7 |  49.2 /  40.9 /  35.3
+   reve_f05_99_final_perchannel       100.0 |  67.0  48.1  53.8  69.7  71.9  70.2  69.8 |  66.9  71.7 |  21.6  19.4 |  59.1 /  54.3 /  53.1
+   ubm_base_pretrained_mean            99.2 |  60.9  60.3  71.1  67.5  77.0  68.9  67.6 |  59.1  76.1 |  23.7  19.7 |  51.9 /  44.9 /  45.7
+   ubm_base_pretrained_perchannel      99.9 |  71.1  56.8  64.9  75.1  79.7  79.7  75.2 |  68.7  77.7 |  19.8  15.5 |  61.9 /  57.6 /  56.9
+   ubm_base_random_mean                59.2 |  34.3  36.7  35.7  38.6  36.8  23.9  38.4 |  37.0  39.0 |  34.7  41.7 |  28.0 /  26.1 /  21.5
+   ubm_base_random_perchannel          69.6 |  36.7  39.0  38.6  41.6  43.7  36.0  41.6 |  38.9  46.1 |  33.8  34.2 |  31.3 /  28.0 /  22.3
+   ubm_tiny_pretrained_mean            96.6 |  46.9  50.1  57.7  55.5  62.6  50.1  54.4 |  48.4  60.6 |  29.6  27.7 |  41.2 /  33.8 /  27.0
+   ubm_tiny_pretrained_perchannel     100.0 |  62.0  51.4  57.1  68.4  72.9  73.1  68.6 |  61.6  71.8 |  23.2  18.2 |  56.4 /  50.1 /  48.6
+   fusion (all cross-visit, rank-1): [plain] UBM 71.1 phase 75.0 50/50 82.3 | [pca_m20] UBM 79.7 phase 76.7 50/50 87.4 | [nap_fwd_m20] UBM 80.0 phase 78.8 50/50 87.6
+
+################ SECONDARY (eyes open): the same eight tests, not part of the confirmatory family
+   H1 within-recording minus cross-visit (UBM per-electrode, plain); needs >= 15 points                      +26.7 [ +20.4,  +33.4] p=0.0001 (n=39)  Holm p=0.0008  -> CONFIRMED
+   H2 cross-visit-fitted matcher minus within-recording-fitted matcher (UBM per-electrode)                    +7.9 [  +3.8,  +12.0] p=0.0006 (n=39)  Holm p=0.0018  -> CONFIRMED
+   H3 about 7 months minus about 21 months, same 24 people (UBM per-electrode, plain)                         +3.0 [  -9.0,  +14.4] p=0.6335 (n=24)  Holm p=1.0000  -> NOT CONFIRMED
+   H4 top-20 variance directions removed minus plain (UBM per-electrode)                                      +6.5 [  +3.4,   +9.9] p=0.0003 (n=39)  Holm p=0.0012  -> CONFIRMED
+   H5 20 directions from visits 1-2 of other people removed minus plain, later visits (UBM per-electrode)     +8.9 [  +5.8,  +12.4] p=0.0001 (n=37)  Holm p=0.0008  -> CONFIRMED
+   H6 pretrained minus random-weights twin (UBM per-electrode, top-20 removed); needs > 20 points            +47.0 [ +41.3,  +52.5] p=0.0001 (n=39)  Holm p=0.0008  -> CONFIRMED
+   H7 50/50 fusion of UBM + phase coupling beats BOTH (smaller gain shown, larger p used)                     +8.5 [  +5.5,  +11.7] p=0.0001 (n=39)  Holm p=0.0008  -> CONFIRMED
+   H8 REVE block-11 output minus final output (per-electrode, plain, filter f05_75)                           -0.3 [  -4.2,   +3.2] p=0.8527 (n=39)  Holm p=1.0000  -> NOT CONFIRMED
+   H7 detail: fusion vs UBM alone   +8.5 [  +5.5,  +11.7] p=0.0001 (n=39); fusion vs phase coupling alone  +12.0 [  +8.1,  +16.5] p=0.0001 (n=39)
+
+-- EO: secondary tests
+   H2b the same gain for the random-weights twin (predicted: smaller)                                         -1.9 [  -4.4,   +0.5] p=0.1301 (n=39)
+   H2c difference of those two gains (pretrained minus random)                                                +9.8 [  +5.0,  +14.7] p=0.0004 (n=39)
+   H2d within-recording-fitted matcher minus plain (UBM per-electrode; predicted: not above zero)            -13.3 [ -18.2,   -8.5] p=0.0001 (n=39)
+   H2e the same with exact full-space whitening (no PCA bottleneck)                                           +4.6 [  +3.0,   +6.4] p=0.0001 (n=39)
+   H2f full-space: cross-visit-fitted minus within-recording-fitted                                           +3.9 [  +2.4,   +5.5] p=0.0001 (n=39)
+   H3b phase coupling: about 7 months minus about 21 months                                                   +4.4 [  -7.5,  +15.9] p=0.4715 (n=24)
+   H3c UBM: about 7 months minus about 14 months                                                             +10.0 [  +1.5,  +18.3] p=0.0338 (n=24)
+   H3d UBM: about 14 months minus about 21 months                                                             -7.1 [ -21.7,   +7.4] p=0.3636 (n=24)
+   H5b UBM averaged: earlier-visit directions minus top-variance directions, later visits                     +5.0 [  +1.4,   +8.4] p=0.0095 (n=37)
+   H5c UBM per-electrode: earlier-visit directions minus top-variance directions, later visits                +2.2 [  -0.3,   +4.8] p=0.1056 (n=37)
+   H6b UBM per-electrode minus phase coupling (both top-20 removed; predicted inside -10..+10)                +3.5 [  -2.9,  +10.1] p=0.2924 (n=39)
+   H6c UBM per-electrode minus phase coupling (both plain)                                                    -0.8 [  -8.0,   +7.0] p=0.8438 (n=39)
+   H8b REVE block-10 output (the layer tested before) minus final output                                      -2.3 [  -6.9,   +1.7] p=0.3012 (n=39)
+   equal error rate, UBM per-electrode, all cross-visit pairs: plain  19.0%, top-20 removed  15.3%; later visits: plain  20.0%, earlier-visit directions removed  15.2%
+   H1 companions: median within-recording accuracy over nine per-electrode methods (incl. random twin) 98.5%; range 92.3-100.0%; rank agreement within-recording vs cross-visit over the eight non-random methods: +0.29 (p=0.490)
+
+-- EO: every fingerprint, Design A (gallery about 10). within-recording | all cross-visit: plain, within-fitted PCA+W, cross-fitted PCA+W, full-space within / cross, top-20 removed, within-20 removed | later visits: plain, earlier-visit dirs removed | EER plain / top-20 removed | Design C (same 24 people, gallery 12): about 7 / 14 / 21 months plain
+   band_power_car                      92.3 |  63.5  68.7  71.1  74.9  78.0  74.8  74.5 |  62.7  79.1 |  23.1  17.7 |  60.7 /  54.9 /  48.7
+   band_power_orig                     88.7 |  49.7  56.8  57.2  61.3  61.9  57.8  59.8 |  47.7  60.5 |  28.2  28.5 |  44.6 /  39.0 /  40.2
+   cbramod_f01_75_mean                 88.4 |  42.5  47.7  50.4  51.4  52.6  38.5  50.9 |  40.7  49.5 |  31.5  32.4 |  35.1 /  26.5 /  31.0
+   cbramod_f01_75_perchannel           98.6 |  53.4  49.2  50.7  59.8  64.3  61.3  60.2 |  53.4  63.7 |  26.9  22.5 |  45.7 /  39.4 /  38.1
+   cbramod_pretrained_mean             92.3 |  52.5  52.9  54.4  57.7  56.7  41.6  56.5 |  52.0  52.4 |  26.8  30.4 |  47.2 /  41.6 /  32.8
+   cbramod_pretrained_perchannel       98.5 |  61.5  56.2  58.0  68.1  72.4  69.4  68.4 |  63.0  73.1 |  23.9  19.7 |  58.8 /  51.1 /  49.3
+   coh_complex_car                     92.5 |  74.0  63.8  66.3  78.0  79.1  76.2  77.7 |  72.6  78.4 |  19.0  17.6 |  67.5 /  65.9 /  63.1
+   coh_complex_orig                    91.1 |  58.5  53.7  58.8  66.6  71.2  66.5  66.5 |  58.8  69.7 |  24.5  21.1 |  53.0 /  51.3 /  44.3
+   connectivity_car                    99.1 |  70.0  62.1  65.6  75.3  78.3  77.5  75.4 |  70.4  79.4 |  21.8  16.5 |  65.9 /  59.5 /  57.6
+   connectivity_orig                   99.1 |  52.7  55.6  65.1  67.8  76.0  70.1  68.8 |  51.9  75.2 |  30.3  20.8 |  42.2 /  40.7 /  35.5
+   labram_pretrained_mean              92.1 |  43.8  47.0  50.0  50.5  54.2  43.8  50.9 |  41.5  50.2 |  34.9  31.4 |  35.9 /  31.6 /  30.8
+   labram_pretrained_perchannel        98.0 |  50.3  42.8  49.1  55.0  64.8  62.4  55.2 |  48.7  64.3 |  31.8  22.1 |  46.1 /  40.1 /  40.4
+   labram_random_mean                  54.7 |  29.8  30.8  26.7  30.5  26.9  18.8  30.2 |  30.6  25.2 |  35.9  44.7 |  23.9 /  22.9 /  19.9
+   labram_random_perchannel            74.0 |  34.8  37.2  34.1  41.3  40.1  33.0  41.6 |  36.2  40.0 |  34.2  36.2 |  28.9 /  26.1 /  24.3
+   reve_f01_75_b10_mean                94.9 |  50.0  48.2  53.5  54.7  59.3  49.5  54.1 |  49.2  58.1 |  29.1  26.4 |  41.0 /  31.8 /  35.5
+   reve_f01_75_b10_perchannel          99.2 |  60.1  54.5  54.5  66.2  72.5  70.9  66.2 |  60.3  72.5 |  24.7  19.2 |  53.1 /  43.0 /  42.3
+   reve_f01_75_b11_mean                96.1 |  49.5  49.7  55.7  55.1  62.6  52.6  54.6 |  48.9  61.4 |  29.6  24.8 |  40.0 /  30.0 /  35.9
+   reve_f01_75_b11_perchannel          99.7 |  62.7  54.1  55.7  68.1  74.4  72.6  67.9 |  62.9  74.6 |  23.7  18.8 |  54.4 /  43.7 /  44.9
+   reve_f01_75_final_mean              97.4 |  48.9  52.6  53.8  59.2  60.9  49.0  58.9 |  48.2  58.6 |  30.1  27.3 |  39.5 /  31.4 /  33.3
+   reve_f01_75_final_perchannel        99.9 |  59.7  48.2  47.2  65.1  68.6  67.5  65.1 |  61.4  70.1 |  24.9  21.1 |  49.9 /  43.9 /  42.3
+   reve_f01_99_b10_mean                94.7 |  49.7  47.6  53.2  54.1  59.1  49.2  53.6 |  48.9  57.8 |  29.3  26.1 |  40.7 /  32.4 /  34.1
+   reve_f01_99_b10_perchannel          99.2 |  59.9  53.6  54.0  66.1  72.3  70.4  66.0 |  60.2  72.3 |  24.8  19.2 |  53.3 /  43.2 /  41.2
+   reve_f01_99_b11_mean                96.1 |  49.5  48.6  56.1  54.5  62.2  52.8  54.3 |  48.6  61.2 |  29.7  24.7 |  40.1 /  30.1 /  34.9
+   reve_f01_99_b11_perchannel          99.6 |  62.3  53.2  55.7  67.7  74.3  72.5  67.8 |  62.7  74.7 |  23.7  18.7 |  54.6 /  44.3 /  44.1
+   reve_f01_99_final_mean              97.4 |  48.5  52.1  53.8  58.7  60.9  48.9  58.5 |  47.9  58.5 |  30.1  27.0 |  39.7 /  31.2 /  32.8
+   reve_f01_99_final_perchannel        99.9 |  59.8  48.2  47.2  65.1  68.6  67.7  64.9 |  61.4  69.9 |  24.8  21.0 |  50.3 /  44.5 /  42.4
+   reve_f05_75_b10_mean                95.0 |  57.6  53.9  56.4  60.6  62.5  51.4  60.4 |  55.8  61.1 |  26.1  25.4 |  49.8 /  42.6 /  49.4
+   reve_f05_75_b10_perchannel          99.2 |  67.4  56.1  59.0  71.6  76.8  74.0  71.5 |  67.5  76.5 |  21.7  17.4 |  62.6 /  54.0 /  55.5
+   reve_f05_75_b11_mean                96.7 |  56.3  52.9  57.8  60.3  64.5  53.3  59.9 |  54.9  62.7 |  25.9  24.8 |  48.9 /  41.4 /  46.5
+   reve_f05_75_b11_perchannel          99.7 |  69.4  55.7  59.3  72.8  77.5  75.4  72.8 |  69.3  77.5 |  20.8  17.2 |  64.1 /  55.4 /  57.0
+   reve_f05_75_final_mean              98.7 |  57.7  56.3  57.2  62.3  63.7  49.5  62.1 |  57.3  62.2 |  25.4  27.0 |  49.4 /  41.0 /  48.0
+   reve_f05_75_final_perchannel       100.0 |  69.8  52.6  54.6  72.5  75.0  73.3  72.4 |  71.2  76.2 |  21.1  18.8 |  62.6 /  53.7 /  55.0
+   reve_f05_99_b10_mean                95.0 |  56.5  52.9  56.5  60.0  61.9  51.6  59.8 |  54.5  60.0 |  26.4  25.2 |  48.7 /  41.7 /  47.9
+   reve_f05_99_b10_perchannel          99.1 |  66.9  55.6  58.3  70.7  76.0  73.2  70.6 |  66.8  75.9 |  21.9  17.7 |  62.8 /  53.8 /  55.3
+   reve_f05_99_b11_mean                96.7 |  56.3  53.1  57.8  60.0  64.1  53.2  59.7 |  54.7  62.4 |  26.3  25.0 |  49.1 /  41.5 /  47.3
+   reve_f05_99_b11_perchannel          99.7 |  68.6  55.4  58.9  72.2  76.9  74.6  71.9 |  68.7  76.9 |  20.9  17.3 |  64.0 /  54.8 /  56.9
+   reve_f05_99_final_mean              98.6 |  57.4  55.2  57.7  61.8  63.6  49.0  61.5 |  56.5  62.5 |  25.3  27.0 |  49.5 /  41.2 /  47.9
+   reve_f05_99_final_perchannel       100.0 |  69.5  53.0  55.0  72.2  74.8  73.3  72.1 |  70.9  76.0 |  21.0  18.7 |  63.1 /  53.9 /  55.3
+   ubm_base_pretrained_mean            99.0 |  64.2  62.3  70.2  69.1  77.0  70.9  69.1 |  62.6  75.6 |  22.4  19.0 |  56.7 /  47.8 /  58.4
+   ubm_base_pretrained_perchannel     100.0 |  73.3  60.0  67.9  77.9  81.8  79.8  78.0 |  72.6  81.5 |  19.0  15.3 |  66.8 /  56.7 /  63.8
+   ubm_base_random_mean                52.2 |  31.0  33.8  31.5  36.0  32.9  23.0  36.2 |  29.3  30.4 |  36.8  41.3 |  21.3 /  19.4 /  22.8
+   ubm_base_random_perchannel          66.5 |  34.4  36.9  34.9  40.5  40.3  32.7  40.8 |  32.9  39.2 |  35.6  34.7 |  24.0 /  21.6 /  23.7
+   ubm_tiny_pretrained_mean            96.0 |  50.4  50.8  56.7  56.7  61.9  48.5  55.3 |  49.0  58.1 |  30.0  27.7 |  43.3 /  36.7 /  42.6
+   ubm_tiny_pretrained_perchannel     100.0 |  63.5  53.6  58.8  68.8  74.1  72.7  68.9 |  63.2  73.5 |  23.2  19.5 |  57.0 /  48.5 /  53.5
+   fusion (all cross-visit, rank-1): [plain] UBM 73.3 phase 74.0 50/50 84.8 | [pca_m20] UBM 79.8 phase 76.2 50/50 88.3 | [nap_fwd_m20] UBM 82.2 phase 79.3 50/50 89.2

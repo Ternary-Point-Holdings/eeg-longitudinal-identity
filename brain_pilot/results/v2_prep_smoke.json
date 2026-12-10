@@ -1,0 +1,66 @@
+[
+ {
+  "job": "dortmund|sub-001",
+  "status": "ok",
+  "n_ch": 64,
+  "windows_per_half": {
+   "1pre|EC": 10,
+   "1pre|EO": 10,
+   "1post|EC": 11,
+   "1post|EO": 10,
+   "2pre|EC": 10,
+   "2pre|EO": 10,
+   "2post|EC": 10,
+   "2post|EO": 10
+  },
+  "amp_std_max": 63.48549270629883,
+  "seconds": 49
+ },
+ {
+  "job": "dortmund|sub-005",
+  "status": "ok",
+  "n_ch": 64,
+  "windows_per_half": {
+   "1pre|EC": 10,
+   "1pre|EO": 11,
+   "1post|EC": 10,
+   "1post|EO": 10,
+   "2pre|EC": 10,
+   "2pre|EO": 10,
+   "2post|EC": 10,
+   "2post|EO": 10
+  },
+  "amp_std_max": 1249.9775390625,
+  "seconds": 58
+ },
+ {
+  "job": "swu|sub-01",
+  "status": "ok",
+  "n_ch": 61,
+  "windows_per_half": {
+   "1|EC": 10,
+   "1|EO": 10,
+   "2|EC": 10,
+   "2|EO": 10,
+   "3|EC": 10,
+   "3|EO": 10
+  },
+  "amp_std_max": 14.401825904846191,
+  "seconds": 39
+ },
+ {
+  "job": "swu|sub-02",
+  "status": "ok",
+  "n_ch": 61,
+  "windows_per_half": {
+   "1|EC": 10,
+   "1|EO": 10,
+   "2|EC": 10,
+   "2|EO": 10,
+   "3|EC": 10,
+   "3|EO": 10
+  },
+  "amp_std_max": 31.31133270263672,
+  "seconds": 54
+ }
+]

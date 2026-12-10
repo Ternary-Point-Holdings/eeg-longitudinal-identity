@@ -1,0 +1,130 @@
+[
+ {
+  "job": "classical|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "band_power_orig": 290,
+   "connectivity_orig": 9918,
+   "coh_complex_orig": 6612,
+   "band_power_car": 290,
+   "connectivity_car": 9918,
+   "coh_complex_car": 6612
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 7
+ },
+ {
+  "job": "ubm_tiny|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "ubm_tiny_pretrained_perchannel": 11136,
+   "ubm_tiny_pretrained_mean": 192
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 27
+ },
+ {
+  "job": "ubm_base|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "ubm_base_pretrained_perchannel": 44544,
+   "ubm_base_pretrained_mean": 768,
+   "ubm_base_random_perchannel": 44544,
+   "ubm_base_random_mean": 768
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 38
+ },
+ {
+  "job": "labram|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "labram_pretrained_perchannel": 11600,
+   "labram_pretrained_mean": 200,
+   "labram_random_perchannel": 11600,
+   "labram_random_mean": 200
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 40
+ },
+ {
+  "job": "cbramod|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "cbramod_pretrained_perchannel": 11600,
+   "cbramod_pretrained_mean": 200,
+   "cbramod_f01_75_perchannel": 11600,
+   "cbramod_f01_75_mean": 200
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 43
+ },
+ {
+  "job": "reve|2",
+  "status": "ok",
+  "non_finite": [],
+  "dims": {
+   "reve_f01_75_final_perchannel": 29696,
+   "reve_f01_75_final_mean": 512,
+   "reve_f01_75_b10_perchannel": 29696,
+   "reve_f01_75_b10_mean": 512,
+   "reve_f01_75_b11_perchannel": 29696,
+   "reve_f01_75_b11_mean": 512,
+   "reve_f05_75_final_perchannel": 29696,
+   "reve_f05_75_final_mean": 512,
+   "reve_f05_75_b10_perchannel": 29696,
+   "reve_f05_75_b10_mean": 512,
+   "reve_f05_75_b11_perchannel": 29696,
+   "reve_f05_75_b11_mean": 512,
+   "reve_f01_99_final_perchannel": 29696,
+   "reve_f01_99_final_mean": 512,
+   "reve_f01_99_b10_perchannel": 29696,
+   "reve_f01_99_b10_mean": 512,
+   "reve_f01_99_b11_perchannel": 29696,
+   "reve_f01_99_b11_mean": 512,
+   "reve_f05_99_final_perchannel": 29696,
+   "reve_f05_99_final_mean": 512,
+   "reve_f05_99_b10_perchannel": 29696,
+   "reve_f05_99_b10_mean": 512,
+   "reve_f05_99_b11_perchannel": 29696,
+   "reve_f05_99_b11_mean": 512
+  },
+  "n": 2,
+  "visits": [
+   4,
+   1
+  ],
+  "amp_mean": 25.955429077148438,
+  "seconds": 50
+ }
+]

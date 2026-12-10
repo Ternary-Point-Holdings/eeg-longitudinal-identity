@@ -1,0 +1,1032 @@
+[
+ {
+  "job": "dortmund|ubm_tiny",
+  "status": "ok",
+  "block_list": "model.encoder.layers",
+  "n_blocks": 12,
+  "batch_independence_rel_diff": 0.002261631190776825,
+  "layouts": {
+   "0": [
+    "cmajor_back4",
+    0.874
+   ],
+   "1": [
+    "cmajor_back4",
+    0.833
+   ],
+   "2": [
+    "cmajor_back4",
+    0.762
+   ],
+   "3": [
+    "cmajor_back4",
+    0.563
+   ],
+   "4": [
+    "cmajor_back4",
+    0.416
+   ],
+   "5": [
+    "cmajor_back4",
+    0.372
+   ],
+   "6": [
+    "cmajor_back4",
+    0.336
+   ],
+   "7": [
+    "cmajor_back4",
+    0.398
+   ],
+   "8": [
+    "cmajor_back4",
+    0.398
+   ],
+   "9": [
+    "cmajor_back4",
+    0.42
+   ],
+   "10": [
+    "cmajor_back4",
+    0.444
+   ],
+   "11": [
+    "cmajor_back4",
+    0.413
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    1028,
+    192
+   ],
+   "1": [
+    2,
+    1028,
+    192
+   ],
+   "2": [
+    2,
+    1028,
+    192
+   ],
+   "3": [
+    2,
+    1028,
+    192
+   ],
+   "4": [
+    2,
+    1028,
+    192
+   ],
+   "5": [
+    2,
+    1028,
+    192
+   ],
+   "6": [
+    2,
+    1028,
+    192
+   ],
+   "7": [
+    2,
+    1028,
+    192
+   ],
+   "8": [
+    2,
+    1028,
+    192
+   ],
+   "9": [
+    2,
+    1028,
+    192
+   ],
+   "10": [
+    2,
+    1028,
+    192
+   ],
+   "11": [
+    2,
+    1028,
+    192
+   ]
+  },
+  "names": [
+   "ubm_tiny_L01_mean",
+   "ubm_tiny_L02_mean",
+   "ubm_tiny_L03_mean",
+   "ubm_tiny_L03_perchannel",
+   "ubm_tiny_L04_mean",
+   "ubm_tiny_L05_mean",
+   "ubm_tiny_L06_mean",
+   "ubm_tiny_L06_perchannel",
+   "ubm_tiny_L07_mean",
+   "ubm_tiny_L08_mean",
+   "ubm_tiny_L09_mean",
+   "ubm_tiny_L09_perchannel",
+   "ubm_tiny_L10_mean",
+   "ubm_tiny_L11_mean",
+   "ubm_tiny_L12_mean",
+   "ubm_tiny_L12_perchannel"
+  ],
+  "seconds": 74
+ },
+ {
+  "job": "dortmund|ubm_base",
+  "status": "ok",
+  "block_list": "model.encoder.layers",
+  "n_blocks": 12,
+  "batch_independence_rel_diff": 0.0017788187833502889,
+  "layouts": {
+   "0": [
+    "cmajor_back4",
+    0.894
+   ],
+   "1": [
+    "cmajor_back4",
+    0.813
+   ],
+   "2": [
+    "cmajor_back4",
+    0.688
+   ],
+   "3": [
+    "cmajor_back4",
+    0.586
+   ],
+   "4": [
+    "cmajor_back4",
+    0.534
+   ],
+   "5": [
+    "cmajor_back4",
+    0.481
+   ],
+   "6": [
+    "cmajor_back4",
+    0.419
+   ],
+   "7": [
+    "cmajor_back4",
+    0.405
+   ],
+   "8": [
+    "cmajor_back4",
+    0.417
+   ],
+   "9": [
+    "cmajor_back4",
+    0.413
+   ],
+   "10": [
+    "cmajor_back4",
+    0.449
+   ],
+   "11": [
+    "cmajor_back4",
+    0.456
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    1028,
+    768
+   ],
+   "1": [
+    2,
+    1028,
+    768
+   ],
+   "2": [
+    2,
+    1028,
+    768
+   ],
+   "3": [
+    2,
+    1028,
+    768
+   ],
+   "4": [
+    2,
+    1028,
+    768
+   ],
+   "5": [
+    2,
+    1028,
+    768
+   ],
+   "6": [
+    2,
+    1028,
+    768
+   ],
+   "7": [
+    2,
+    1028,
+    768
+   ],
+   "8": [
+    2,
+    1028,
+    768
+   ],
+   "9": [
+    2,
+    1028,
+    768
+   ],
+   "10": [
+    2,
+    1028,
+    768
+   ],
+   "11": [
+    2,
+    1028,
+    768
+   ]
+  },
+  "names": [
+   "ubm_base_L01_mean",
+   "ubm_base_L02_mean",
+   "ubm_base_L03_mean",
+   "ubm_base_L03_perchannel",
+   "ubm_base_L04_mean",
+   "ubm_base_L05_mean",
+   "ubm_base_L06_mean",
+   "ubm_base_L06_perchannel",
+   "ubm_base_L07_mean",
+   "ubm_base_L08_mean",
+   "ubm_base_L09_mean",
+   "ubm_base_L09_perchannel",
+   "ubm_base_L10_mean",
+   "ubm_base_L11_mean",
+   "ubm_base_L12_mean",
+   "ubm_base_L12_perchannel"
+  ],
+  "seconds": 190
+ },
+ {
+  "job": "dortmund|reve",
+  "status": "ok",
+  "block_list": "transformer.layers",
+  "n_blocks": 22,
+  "layer_meaning": "L(k) = residual stream entering block k (L01 = embeddings)",
+  "batch_independence_rel_diff": 6.59365696265013e-07,
+  "layouts": {
+   "0": [
+    "cmajor_front0",
+    1.0
+   ],
+   "1": [
+    "cmajor_front0",
+    0.942
+   ],
+   "2": [
+    "cmajor_front0",
+    0.808
+   ],
+   "3": [
+    "cmajor_front0",
+    0.712
+   ],
+   "4": [
+    "cmajor_front0",
+    0.661
+   ],
+   "5": [
+    "cmajor_front0",
+    0.637
+   ],
+   "6": [
+    "cmajor_front0",
+    0.601
+   ],
+   "7": [
+    "cmajor_front0",
+    0.571
+   ],
+   "8": [
+    "cmajor_front0",
+    0.551
+   ],
+   "9": [
+    "cmajor_front0",
+    0.515
+   ],
+   "10": [
+    "cmajor_front0",
+    0.518
+   ],
+   "11": [
+    "cmajor_front0",
+    0.513
+   ],
+   "12": [
+    "cmajor_front0",
+    0.509
+   ],
+   "13": [
+    "cmajor_front0",
+    0.511
+   ],
+   "14": [
+    "cmajor_front0",
+    0.511
+   ],
+   "15": [
+    "cmajor_front0",
+    0.487
+   ],
+   "16": [
+    "cmajor_front0",
+    0.475
+   ],
+   "17": [
+    "cmajor_front0",
+    0.45
+   ],
+   "18": [
+    "cmajor_front0",
+    0.423
+   ],
+   "19": [
+    "cmajor_front0",
+    0.422
+   ],
+   "20": [
+    "cmajor_front0",
+    0.416
+   ],
+   "21": [
+    "cmajor_front0",
+    0.411
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    512,
+    512
+   ],
+   "1": [
+    2,
+    512,
+    512
+   ],
+   "2": [
+    2,
+    512,
+    512
+   ],
+   "3": [
+    2,
+    512,
+    512
+   ],
+   "4": [
+    2,
+    512,
+    512
+   ],
+   "5": [
+    2,
+    512,
+    512
+   ],
+   "6": [
+    2,
+    512,
+    512
+   ],
+   "7": [
+    2,
+    512,
+    512
+   ],
+   "8": [
+    2,
+    512,
+    512
+   ],
+   "9": [
+    2,
+    512,
+    512
+   ],
+   "10": [
+    2,
+    512,
+    512
+   ],
+   "11": [
+    2,
+    512,
+    512
+   ],
+   "12": [
+    2,
+    512,
+    512
+   ],
+   "13": [
+    2,
+    512,
+    512
+   ],
+   "14": [
+    2,
+    512,
+    512
+   ],
+   "15": [
+    2,
+    512,
+    512
+   ],
+   "16": [
+    2,
+    512,
+    512
+   ],
+   "17": [
+    2,
+    512,
+    512
+   ],
+   "18": [
+    2,
+    512,
+    512
+   ],
+   "19": [
+    2,
+    512,
+    512
+   ],
+   "20": [
+    2,
+    512,
+    512
+   ],
+   "21": [
+    2,
+    512,
+    512
+   ]
+  },
+  "names": [
+   "reve_L01_mean",
+   "reve_L02_mean",
+   "reve_L03_mean",
+   "reve_L04_mean",
+   "reve_L05_mean",
+   "reve_L05_perchannel",
+   "reve_L06_mean",
+   "reve_L07_mean",
+   "reve_L08_mean",
+   "reve_L09_mean",
+   "reve_L10_mean",
+   "reve_L11_mean",
+   "reve_L11_perchannel",
+   "reve_L12_mean",
+   "reve_L13_mean",
+   "reve_L14_mean",
+   "reve_L15_mean",
+   "reve_L16_mean",
+   "reve_L16_perchannel",
+   "reve_L17_mean",
+   "reve_L18_mean",
+   "reve_L19_mean",
+   "reve_L20_mean",
+   "reve_L21_mean",
+   "reve_L22_mean",
+   "reve_L22_perchannel"
+  ],
+  "seconds": 167
+ },
+ {
+  "job": "swu|ubm_tiny",
+  "status": "ok",
+  "block_list": "model.encoder.layers",
+  "n_blocks": 12,
+  "batch_independence_rel_diff": 0.00223801052197814,
+  "layouts": {
+   "0": [
+    "cmajor_back4",
+    0.89
+   ],
+   "1": [
+    "cmajor_back4",
+    0.852
+   ],
+   "2": [
+    "cmajor_back4",
+    0.767
+   ],
+   "3": [
+    "cmajor_back4",
+    0.561
+   ],
+   "4": [
+    "cmajor_back4",
+    0.454
+   ],
+   "5": [
+    "cmajor_back4",
+    0.403
+   ],
+   "6": [
+    "cmajor_back4",
+    0.371
+   ],
+   "7": [
+    "cmajor_back4",
+    0.4
+   ],
+   "8": [
+    "cmajor_back4",
+    0.391
+   ],
+   "9": [
+    "cmajor_back4",
+    0.393
+   ],
+   "10": [
+    "cmajor_back4",
+    0.43
+   ],
+   "11": [
+    "cmajor_back4",
+    0.415
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    980,
+    192
+   ],
+   "1": [
+    2,
+    980,
+    192
+   ],
+   "2": [
+    2,
+    980,
+    192
+   ],
+   "3": [
+    2,
+    980,
+    192
+   ],
+   "4": [
+    2,
+    980,
+    192
+   ],
+   "5": [
+    2,
+    980,
+    192
+   ],
+   "6": [
+    2,
+    980,
+    192
+   ],
+   "7": [
+    2,
+    980,
+    192
+   ],
+   "8": [
+    2,
+    980,
+    192
+   ],
+   "9": [
+    2,
+    980,
+    192
+   ],
+   "10": [
+    2,
+    980,
+    192
+   ],
+   "11": [
+    2,
+    980,
+    192
+   ]
+  },
+  "names": [
+   "ubm_tiny_L01_mean",
+   "ubm_tiny_L02_mean",
+   "ubm_tiny_L03_mean",
+   "ubm_tiny_L03_perchannel",
+   "ubm_tiny_L04_mean",
+   "ubm_tiny_L05_mean",
+   "ubm_tiny_L06_mean",
+   "ubm_tiny_L06_perchannel",
+   "ubm_tiny_L07_mean",
+   "ubm_tiny_L08_mean",
+   "ubm_tiny_L09_mean",
+   "ubm_tiny_L09_perchannel",
+   "ubm_tiny_L10_mean",
+   "ubm_tiny_L11_mean",
+   "ubm_tiny_L12_mean",
+   "ubm_tiny_L12_perchannel"
+  ],
+  "seconds": 33
+ },
+ {
+  "job": "swu|ubm_base",
+  "status": "ok",
+  "block_list": "model.encoder.layers",
+  "n_blocks": 12,
+  "batch_independence_rel_diff": 0.0015338885132223368,
+  "layouts": {
+   "0": [
+    "cmajor_back4",
+    0.901
+   ],
+   "1": [
+    "cmajor_back4",
+    0.818
+   ],
+   "2": [
+    "cmajor_back4",
+    0.65
+   ],
+   "3": [
+    "cmajor_back4",
+    0.569
+   ],
+   "4": [
+    "cmajor_back4",
+    0.504
+   ],
+   "5": [
+    "cmajor_back4",
+    0.459
+   ],
+   "6": [
+    "cmajor_back4",
+    0.404
+   ],
+   "7": [
+    "cmajor_back4",
+    0.403
+   ],
+   "8": [
+    "cmajor_back4",
+    0.409
+   ],
+   "9": [
+    "cmajor_back4",
+    0.402
+   ],
+   "10": [
+    "cmajor_back4",
+    0.416
+   ],
+   "11": [
+    "cmajor_back4",
+    0.417
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    980,
+    768
+   ],
+   "1": [
+    2,
+    980,
+    768
+   ],
+   "2": [
+    2,
+    980,
+    768
+   ],
+   "3": [
+    2,
+    980,
+    768
+   ],
+   "4": [
+    2,
+    980,
+    768
+   ],
+   "5": [
+    2,
+    980,
+    768
+   ],
+   "6": [
+    2,
+    980,
+    768
+   ],
+   "7": [
+    2,
+    980,
+    768
+   ],
+   "8": [
+    2,
+    980,
+    768
+   ],
+   "9": [
+    2,
+    980,
+    768
+   ],
+   "10": [
+    2,
+    980,
+    768
+   ],
+   "11": [
+    2,
+    980,
+    768
+   ]
+  },
+  "names": [
+   "ubm_base_L01_mean",
+   "ubm_base_L02_mean",
+   "ubm_base_L03_mean",
+   "ubm_base_L03_perchannel",
+   "ubm_base_L04_mean",
+   "ubm_base_L05_mean",
+   "ubm_base_L06_mean",
+   "ubm_base_L06_perchannel",
+   "ubm_base_L07_mean",
+   "ubm_base_L08_mean",
+   "ubm_base_L09_mean",
+   "ubm_base_L09_perchannel",
+   "ubm_base_L10_mean",
+   "ubm_base_L11_mean",
+   "ubm_base_L12_mean",
+   "ubm_base_L12_perchannel"
+  ],
+  "seconds": 56
+ },
+ {
+  "job": "swu|reve",
+  "status": "ok",
+  "block_list": "transformer.layers",
+  "n_blocks": 22,
+  "layer_meaning": "L(k) = residual stream entering block k (L01 = embeddings)",
+  "batch_independence_rel_diff": 6.624480306527403e-07,
+  "layouts": {
+   "0": [
+    "cmajor_front0",
+    1.0
+   ],
+   "1": [
+    "cmajor_front0",
+    0.929
+   ],
+   "2": [
+    "cmajor_front0",
+    0.77
+   ],
+   "3": [
+    "cmajor_front0",
+    0.644
+   ],
+   "4": [
+    "cmajor_front0",
+    0.593
+   ],
+   "5": [
+    "cmajor_front0",
+    0.572
+   ],
+   "6": [
+    "cmajor_front0",
+    0.535
+   ],
+   "7": [
+    "cmajor_front0",
+    0.527
+   ],
+   "8": [
+    "cmajor_front0",
+    0.543
+   ],
+   "9": [
+    "cmajor_front0",
+    0.534
+   ],
+   "10": [
+    "cmajor_front0",
+    0.534
+   ],
+   "11": [
+    "cmajor_front0",
+    0.521
+   ],
+   "12": [
+    "cmajor_front0",
+    0.527
+   ],
+   "13": [
+    "cmajor_front0",
+    0.529
+   ],
+   "14": [
+    "cmajor_front0",
+    0.528
+   ],
+   "15": [
+    "cmajor_front0",
+    0.501
+   ],
+   "16": [
+    "cmajor_front0",
+    0.472
+   ],
+   "17": [
+    "cmajor_front0",
+    0.44
+   ],
+   "18": [
+    "cmajor_front0",
+    0.403
+   ],
+   "19": [
+    "cmajor_front0",
+    0.397
+   ],
+   "20": [
+    "cmajor_front0",
+    0.386
+   ],
+   "21": [
+    "cmajor_front0",
+    0.388
+   ]
+  },
+  "shapes": {
+   "0": [
+    2,
+    488,
+    512
+   ],
+   "1": [
+    2,
+    488,
+    512
+   ],
+   "2": [
+    2,
+    488,
+    512
+   ],
+   "3": [
+    2,
+    488,
+    512
+   ],
+   "4": [
+    2,
+    488,
+    512
+   ],
+   "5": [
+    2,
+    488,
+    512
+   ],
+   "6": [
+    2,
+    488,
+    512
+   ],
+   "7": [
+    2,
+    488,
+    512
+   ],
+   "8": [
+    2,
+    488,
+    512
+   ],
+   "9": [
+    2,
+    488,
+    512
+   ],
+   "10": [
+    2,
+    488,
+    512
+   ],
+   "11": [
+    2,
+    488,
+    512
+   ],
+   "12": [
+    2,
+    488,
+    512
+   ],
+   "13": [
+    2,
+    488,
+    512
+   ],
+   "14": [
+    2,
+    488,
+    512
+   ],
+   "15": [
+    2,
+    488,
+    512
+   ],
+   "16": [
+    2,
+    488,
+    512
+   ],
+   "17": [
+    2,
+    488,
+    512
+   ],
+   "18": [
+    2,
+    488,
+    512
+   ],
+   "19": [
+    2,
+    488,
+    512
+   ],
+   "20": [
+    2,
+    488,
+    512
+   ],
+   "21": [
+    2,
+    488,
+    512
+   ]
+  },
+  "names": [
+   "reve_L01_mean",
+   "reve_L02_mean",
+   "reve_L03_mean",
+   "reve_L04_mean",
+   "reve_L05_mean",
+   "reve_L05_perchannel",
+   "reve_L06_mean",
+   "reve_L07_mean",
+   "reve_L08_mean",
+   "reve_L09_mean",
+   "reve_L10_mean",
+   "reve_L11_mean",
+   "reve_L11_perchannel",
+   "reve_L12_mean",
+   "reve_L13_mean",
+   "reve_L14_mean",
+   "reve_L15_mean",
+   "reve_L16_mean",
+   "reve_L16_perchannel",
+   "reve_L17_mean",
+   "reve_L18_mean",
+   "reve_L19_mean",
+   "reve_L20_mean",
+   "reve_L21_mean",
+   "reve_L22_mean",
+   "reve_L22_perchannel"
+  ],
+  "seconds": 30
+ }
+]

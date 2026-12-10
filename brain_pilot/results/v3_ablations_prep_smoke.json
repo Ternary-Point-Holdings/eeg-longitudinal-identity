@@ -1,0 +1,22 @@
+[
+ {
+  "job": "swu|sub-01",
+  "status": "ok",
+  "seconds": 38
+ },
+ {
+  "job": "swu|sub-02",
+  "status": "ok",
+  "seconds": 31
+ },
+ {
+  "job": "dortmund|sub-001",
+  "status": "ok",
+  "seconds": 43
+ },
+ {
+  "job": "dortmund|sub-005",
+  "status": "ok",
+  "seconds": 39
+ }
+]

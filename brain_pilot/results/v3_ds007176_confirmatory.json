@@ -1,0 +1,173 @@
+{
+ "reve_filter": "f05_75",
+ "reve_filter_scores": {
+  "f01_75": 47.85216346153845,
+  "f05_75": 61.05709134615385,
+  "f01_99": 46.9208733974359,
+  "f05_99": 60.0625
+ },
+ "EC": [
+  {
+   "test": "H1 within-recording minus cross-visit (UBM per-electrode, plain); needs >= 15 points",
+   "diff": 28.83512820512821,
+   "lo": 22.079576923076928,
+   "hi": 35.747032051282055,
+   "p": 9.999000099990002e-05,
+   "n": 39,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H2 cross-visit-fitted matcher minus within-recording-fitted matcher (UBM per-electrode)",
+   "diff": 8.07717948717949,
+   "lo": 3.31896794871795,
+   "hi": 13.200076923076923,
+   "p": 0.0025997400259974,
+   "n": 39,
+   "holm_p": 0.0077992200779922,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H3 about 7 months minus about 21 months, same 24 people (UBM per-electrode, plain)",
+   "diff": 4.9825,
+   "lo": -7.490666666666664,
+   "hi": 17.344343749999993,
+   "p": 0.44825517448255175,
+   "n": 24,
+   "holm_p": 0.8965103489651035,
+   "verdict": "NOT CONFIRMED"
+  },
+  {
+   "test": "H4 top-20 variance directions removed minus plain (UBM per-electrode)",
+   "diff": 8.585641025641026,
+   "lo": 4.96948076923077,
+   "hi": 12.387839743589742,
+   "p": 0.00019998000199980003,
+   "n": 39,
+   "holm_p": 0.000999900009999,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H5 20 directions from visits 1-2 of other people removed minus plain, later visits (UBM per-electrode)",
+   "diff": 8.945405405405404,
+   "lo": 5.710695945945944,
+   "hi": 12.423047297297298,
+   "p": 9.999000099990002e-05,
+   "n": 37,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H6 pretrained minus random-weights twin (UBM per-electrode, top-20 removed); needs > 20 points",
+   "diff": 43.667692307692306,
+   "lo": 37.30403205128204,
+   "hi": 49.83501923076922,
+   "p": 9.999000099990002e-05,
+   "n": 39,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H7 50/50 fusion of UBM + phase coupling beats BOTH (smaller gain shown, larger p used)",
+   "diff": 7.755641025641026,
+   "lo": 4.0806538461538455,
+   "hi": 11.60851923076923,
+   "p": 0.00019998000199980003,
+   "n": 39,
+   "holm_p": 0.000999900009999,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H8 REVE block-11 output minus final output (per-electrode, plain, filter f05_75)",
+   "diff": -0.6917948717948712,
+   "lo": -4.385903846153845,
+   "hi": 2.909762820512819,
+   "p": 0.7168283171682832,
+   "n": 39,
+   "holm_p": 0.8965103489651035,
+   "verdict": "NOT CONFIRMED"
+  }
+ ],
+ "EO": [
+  {
+   "test": "H1 within-recording minus cross-visit (UBM per-electrode, plain); needs >= 15 points",
+   "diff": 26.74820512820513,
+   "lo": 20.39430769230769,
+   "hi": 33.38757692307693,
+   "p": 9.999000099990002e-05,
+   "n": 39,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H2 cross-visit-fitted matcher minus within-recording-fitted matcher (UBM per-electrode)",
+   "diff": 7.907435897435897,
+   "lo": 3.8393269230769236,
+   "hi": 12.028096153846153,
+   "p": 0.0005999400059994001,
+   "n": 39,
+   "holm_p": 0.0017998200179982003,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H3 about 7 months minus about 21 months, same 24 people (UBM per-electrode, plain)",
+   "diff": 2.9779166666666685,
+   "lo": -8.982124999999998,
+   "hi": 14.410593749999999,
+   "p": 0.6335366463353664,
+   "n": 24,
+   "holm_p": 1.0,
+   "verdict": "NOT CONFIRMED"
+  },
+  {
+   "test": "H4 top-20 variance directions removed minus plain (UBM per-electrode)",
+   "diff": 6.515897435897434,
+   "lo": 3.358173076923076,
+   "hi": 9.884884615384614,
+   "p": 0.00029997000299970003,
+   "n": 39,
+   "holm_p": 0.0011998800119988001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H5 20 directions from visits 1-2 of other people removed minus plain, later visits (UBM per-electrode)",
+   "diff": 8.896486486486486,
+   "lo": 5.804844594594595,
+   "hi": 12.413918918918917,
+   "p": 9.999000099990002e-05,
+   "n": 37,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H6 pretrained minus random-weights twin (UBM per-electrode, top-20 removed); needs > 20 points",
+   "diff": 47.02538461538462,
+   "lo": 41.34428205128204,
+   "hi": 52.454544871794866,
+   "p": 9.999000099990002e-05,
+   "n": 39,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H7 50/50 fusion of UBM + phase coupling beats BOTH (smaller gain shown, larger p used)",
+   "diff": 8.505641025641024,
+   "lo": 5.477147435897435,
+   "hi": 11.732858974358972,
+   "p": 9.999000099990002e-05,
+   "n": 39,
+   "holm_p": 0.0007999200079992001,
+   "verdict": "CONFIRMED"
+  },
+  {
+   "test": "H8 REVE block-11 output minus final output (per-electrode, plain, filter f05_75)",
+   "diff": -0.34974358974359004,
+   "lo": -4.2059358974359,
+   "hi": 3.184897435897436,
+   "p": 0.8527147285271472,
+   "n": 39,
+   "holm_p": 1.0,
+   "verdict": "NOT CONFIRMED"
+  }
+ ]
+}

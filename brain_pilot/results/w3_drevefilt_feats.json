@@ -1,0 +1,13 @@
+[
+ {
+  "job": "drevefilt|reve",
+  "status": "ok",
+  "names": [
+   "reve_pretrained_offfilt_car_mean",
+   "reve_pretrained_offfilt_car_perchannel",
+   "reve_pretrained_offfilt_mean",
+   "reve_pretrained_offfilt_perchannel"
+  ],
+  "seconds": 430
+ }
+]

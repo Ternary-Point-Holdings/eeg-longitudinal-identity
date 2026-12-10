@@ -1,0 +1,50 @@
+
+== Dortmund EC: REVE across visits (%), columns: same recording | plain | within|wccn | same_day|wccn | cross_visit|wccn | drift_m20 | probe in-recording, one recording -> later visit
+  perchannel ours (0.1-75 Hz)                98.9 |  49.6 |  32.5 |  37.0 |  51.8 |  58.0 | 100.0  35.5
+  perchannel published (0.5-99.5 Hz)         99.6 |  59.4 |  32.3 |  45.0 |  60.9 |  67.0 | 100.0  38.3
+  perchannel published + average reference   99.6 |  59.3 |  30.7 |  43.3 |  60.8 |  66.3 | 100.0  38.1
+  mean       ours (0.1-75 Hz)                91.3 |  39.0 |  47.7 |  50.8 |  59.8 |  47.5 |  96.2  28.4
+  mean       published (0.5-99.5 Hz)         97.7 |  48.4 |  49.2 |  56.8 |  64.5 |  52.7 |  98.6  31.6
+  mean       published + average reference   97.7 |  50.6 |  44.5 |  59.3 |  70.1 |  52.1 |  99.5  33.3
+  reference  ubm_base_pretrained_perchannel  99.8 |  75.1 |  69.8 |  79.9 |  84.3 |  87.5
+  reference  labram_pretrained_perchannel    99.2 |  67.9 |  68.0 |  74.8 |  76.8 |  80.8
+  reference  cbramod_pretrained_perchannel   97.5 |  59.2 |  66.5 |  68.5 |  70.3 |  73.6
+  reference  coh_complex_car                 97.6 |  77.6 |  80.1 |  83.2 |  84.2 |  88.4
+  -- paired tests (points, 95% interval, Holm p over 12)
+     per-electrode, published filter vs ours [plain]                                                +9.8 [  +7.8,  +11.8] p=0.0012
+     per-electrode, published filter vs ours [within|wccn]                                          -0.2 [  -2.1,   +1.6] p=1.0000
+     per-electrode, published filter vs ours [same_day|wccn]                                        +8.0 [  +6.0,  +10.0] p=0.0012
+     per-electrode, published filter vs ours [cross_visit|wccn]                                     +9.1 [  +7.3,  +11.0] p=0.0012
+     per-electrode, published filter vs ours [drift_m20]                                            +8.9 [  +7.2,  +10.8] p=0.0012
+     averaged, published filter vs ours [plain]                                                     +9.4 [  +7.0,  +11.9] p=0.0012
+     averaged, published filter vs ours [cross_visit|wccn]                                          +4.7 [  +2.9,   +6.5] p=0.0012
+     per-electrode published filter: average reference vs not [plain]                               -0.1 [  -1.1,   +1.0] p=1.0000
+     REVE per-electrode (published filter) vs Meta base per-electrode [plain]                      -15.7 [ -18.9,  -12.8] p=0.0012
+     REVE per-electrode (published filter) vs Meta base per-electrode [20 directions removed]      -20.5 [ -23.8,  -17.3] p=0.0012
+     REVE per-electrode (published filter) vs CBraMod per-electrode [plain]                         +0.2 [  -3.9,   +4.2] p=1.0000
+     REVE per-electrode (published filter) vs LaBraM per-electrode [plain]                          -8.5 [ -12.0,   -5.1] p=0.0012
+
+== Dortmund EO: REVE across visits (%), columns: same recording | plain | within|wccn | same_day|wccn | cross_visit|wccn | drift_m20 | probe in-recording, one recording -> later visit
+  perchannel ours (0.1-75 Hz)                98.4 |  51.0 |  33.9 |  36.9 |  50.9 |  57.1 |  98.6  35.0
+  perchannel published (0.5-99.5 Hz)         98.9 |  58.2 |  36.7 |  42.2 |  57.3 |  64.0 |  98.6  37.6
+  perchannel published + average reference   99.0 |  57.4 |  33.6 |  39.9 |  55.7 |  62.4 |  98.1  36.5
+  mean       ours (0.1-75 Hz)                91.5 |  37.0 |  41.9 |  47.0 |  55.3 |  43.6 |  94.7  24.9
+  mean       published (0.5-99.5 Hz)         96.0 |  44.9 |  45.8 |  51.6 |  58.8 |  48.3 |  97.1  29.1
+  mean       published + average reference   95.9 |  43.4 |  43.0 |  53.3 |  63.6 |  47.5 |  97.6  32.8
+  reference  ubm_base_pretrained_perchannel  99.8 |  68.2 |  65.8 |  72.6 |  78.8 |  83.4
+  reference  labram_pretrained_perchannel    98.7 |  57.1 |  61.9 |  65.4 |  70.2 |  75.1
+  reference  cbramod_pretrained_perchannel   95.3 |  45.4 |  56.1 |  57.3 |  59.8 |  65.2
+  reference  coh_complex_car                 94.2 |  64.4 |  70.6 |  70.6 |  71.2 |  78.3
+  -- paired tests (points, 95% interval, Holm p over 12)
+     per-electrode, published filter vs ours [plain]                                                +7.1 [  +5.2,   +9.3] p=0.0012
+     per-electrode, published filter vs ours [within|wccn]                                          +2.9 [  +1.0,   +4.8] p=0.0081
+     per-electrode, published filter vs ours [same_day|wccn]                                        +5.3 [  +3.6,   +7.1] p=0.0012
+     per-electrode, published filter vs ours [cross_visit|wccn]                                     +6.4 [  +4.5,   +8.3] p=0.0012
+     per-electrode, published filter vs ours [drift_m20]                                            +6.9 [  +5.5,   +8.4] p=0.0012
+     averaged, published filter vs ours [plain]                                                     +7.9 [  +5.7,  +10.1] p=0.0012
+     averaged, published filter vs ours [cross_visit|wccn]                                          +3.5 [  +1.8,   +5.2] p=0.0012
+     per-electrode published filter: average reference vs not [plain]                               -0.7 [  -1.8,   +0.3] p=0.3608
+     REVE per-electrode (published filter) vs Meta base per-electrode [plain]                      -10.1 [ -13.3,   -6.9] p=0.0012
+     REVE per-electrode (published filter) vs Meta base per-electrode [20 directions removed]      -19.5 [ -22.8,  -16.2] p=0.0012
+     REVE per-electrode (published filter) vs CBraMod per-electrode [plain]                        +12.8 [  +9.0,  +16.7] p=0.0012
+     REVE per-electrode (published filter) vs LaBraM per-electrode [plain]                          +1.1 [  -2.3,   +4.3] p=0.5333

@@ -1,0 +1,581 @@
+
+################ dortmund: 208 people, gallery 52, PCA components 100
+
+== dortmund EC: ACROSS VISITS. rank-1 / rank-5 / equal error rate (EER, lower is better) / ROC-AUC / true accepts at 1% false accepts
+                                     within-rec r1 EER | plain: r1 r5 EER AUC TAR | 20 same-day dirs removed: r1 r5 EER AUC TAR | cross-state r1 (Dortmund)
+band_power_car                        92.2   6.7 |  60.5  79.2  16.7  90.9  39.3 |  81.2  93.8   8.1  97.4  75.2 |  48.2  73.4
+connectivity_car                      99.2   1.1 |  74.7  90.2  10.5  96.0  62.1 |  85.0  95.2   7.0  97.8  80.6 |  64.5  78.6
+coh_complex_car                       97.6   2.3 |  77.6  91.3   9.7  96.6  67.6 |  88.4  95.8   6.0  98.2  84.5 |  69.3  82.2
+ubm_tiny_pretrained_perchannel        99.8   0.4 |  68.2  88.5  13.8  94.0  45.9 |  81.4  95.1   7.6  97.9  74.1 |  53.9  73.8
+ubm_tiny_pretrained_mean              94.7   4.1 |  52.5  77.2  18.4  89.9  38.5 |  60.0  83.8  13.1  94.3  53.3 |  32.9  50.9
+ubm_small_pretrained_perchannel       99.9   0.4 |  67.3  88.1  14.7  93.1  43.3 |  81.1  95.3   7.4  97.9  73.4 |  50.0  73.1
+ubm_small_pretrained_mean             97.0   2.6 |  56.4  79.7  17.3  90.5  41.0 |  73.9  91.7   9.3  96.7  67.6 |  34.7  62.2
+ubm_base_pretrained_perchannel        99.8   0.3 |  75.1  91.8  12.2  95.0  52.3 |  87.5  97.3   5.8  98.7  80.0 |  58.1  80.5
+ubm_base_pretrained_mean              98.4   2.0 |  66.5  86.3  14.0  93.2  51.0 |  82.4  95.1   7.3  97.9  74.8 |  43.0  71.0
+labram_pretrained_perchannel          99.2   1.0 |  67.9  87.9  12.0  95.0  52.2 |  80.8  95.8   6.9  98.1  71.9 |  52.8  71.4
+labram_pretrained_mean                94.7   3.6 |  54.5  77.8  16.4  91.6  44.9 |  58.7  83.4  13.2  94.1  52.0 |  37.8  46.9
+cbramod_pretrained_perchannel         97.5   2.3 |  59.2  81.4  14.9  92.4  41.2 |  73.6  91.5   9.6  96.6  64.0 |  42.9  63.1
+cbramod_pretrained_mean               79.7   8.3 |  41.2  68.3  20.3  87.5  31.3 |  45.3  74.7  16.9  91.2  34.5 |  25.6  34.9
+reve_pretrained_offfilt_perchannel    99.6   0.6 |  59.4  84.3  16.6  91.5  35.1 |  67.0  88.3  11.7  95.5  59.3 |  46.8  58.7
+reve_pretrained_offfilt_mean          97.7   2.5 |  48.4  75.0  19.4  87.9  29.7 |  52.7  79.2  15.3  92.5  45.0 |  29.7  42.3
+reve_pretrained_perchannel            98.9   1.1 |  49.6  77.2  19.6  88.9  32.8 |  58.0  83.0  14.1  93.7  50.6 |  35.4  48.3
+ubm_base_random_perchannel            60.6  15.0 |  27.6  55.0  26.0  81.3   8.0 |  41.6  71.7  18.1  90.1  31.7 |  21.5  34.5
+ubm_base_random_mean                  37.7  19.5 |  22.0  49.7  27.4  79.5   7.3 |  23.3  52.9  25.0  82.9  19.6 |  17.4  21.0
+
+-- dortmund EC: matchers, rank-1 (EER). PCA+whitening as in version 2 [within / same-day / cross-visit]; EXACT full-space whitening, shrinkage 0.1 [within / same-day / cross-visit]; hard projection of 20 directions [same-day=NAP / within-recording / cross-visit / top-variance / random]
+band_power_car                       plain  60.5( 16.7) | PCA+W  80.0(  8.9)  82.2(  7.9)  80.5(  8.8) | full-space  82.6(  8.7)  84.1(  7.5)  82.9(  8.2) | proj  81.2(  8.1)  80.1(  9.1)  80.9(  8.3)  74.4( 10.3)  60.5( 16.8)
+connectivity_car                     plain  74.7( 10.5) | PCA+W  70.8( 12.4)  76.2(  9.3)  83.6(  6.7) | full-space  80.9(  9.5)  84.5(  7.0)  87.8(  6.0) | proj  85.0(  7.0)  81.7(  8.9)  86.1(  6.6)  80.3(  8.7)  74.6( 10.5)
+coh_complex_car                      plain  77.6(  9.7) | PCA+W  80.1(  8.5)  83.0(  7.1)  84.2(  6.7) | full-space  86.3(  6.8)  88.7(  6.0)  89.2(  5.5) | proj  88.4(  6.0)  86.5(  6.9)  87.7(  6.1)  84.9(  6.9)  77.6(  9.7)
+ubm_tiny_pretrained_perchannel       plain  68.2( 13.8) | PCA+W  62.5( 14.2)  71.4( 10.2)  77.9(  8.4) | full-space  76.2( 10.4)  81.2(  7.9)  83.5(  7.0) | proj  81.4(  7.6)  76.7( 10.4)  81.9(  7.5)  75.9( 10.0)  68.2( 13.8)
+ubm_tiny_pretrained_mean             plain  52.5( 18.4) | PCA+W  72.2( 11.3)  72.5(  9.5)  73.0(  9.3) | full-space  74.0( 10.9)  74.7(  9.1)  75.1(  9.0) | proj  60.0( 13.1)  65.5( 12.7)  60.0( 12.7)  33.6( 23.3)  52.1( 18.5)
+ubm_small_pretrained_perchannel      plain  67.3( 14.7) | PCA+W  59.2( 15.3)  70.2(  9.9)  77.2(  8.5) | full-space  75.8( 12.0)  81.6(  7.6)  84.0(  7.3) | proj  81.1(  7.4)  75.6( 11.8)  82.2(  7.7)  74.8( 10.2)  67.3( 14.7)
+ubm_small_pretrained_mean            plain  56.4( 17.3) | PCA+W  73.8( 11.5)  78.2(  7.7)  79.3(  7.9) | full-space  76.8( 10.9)  81.3(  7.1)  81.8(  7.6) | proj  73.9(  9.3)  72.4( 11.5)  75.1(  9.3)  58.9( 15.1)  56.3( 17.3)
+ubm_base_pretrained_perchannel       plain  75.1( 12.2) | PCA+W  69.8( 11.7)  80.1(  7.2)  84.3(  6.7) | full-space  82.7(  9.5)  87.9(  5.6)  88.5(  6.1) | proj  87.5(  5.8)  83.0(  9.3)  87.4(  6.4)  81.9(  8.3)  75.1( 12.2)
+ubm_base_pretrained_mean             plain  66.5( 14.0) | PCA+W  79.3(  9.7)  84.5(  6.2)  84.9(  6.7) | full-space  81.2(  9.4)  86.7(  5.8)  86.1(  6.8) | proj  82.4(  7.3)  78.6(  9.6)  82.6(  7.8)  70.3( 12.0)  66.5( 14.0)
+labram_pretrained_perchannel         plain  67.9( 12.0) | PCA+W  68.0( 10.8)  74.9(  8.2)  77.0(  8.0) | full-space  77.3(  8.4)  81.6(  6.7)  82.0(  7.0) | proj  80.8(  6.9)  76.9(  8.3)  81.3(  7.2)  75.7(  8.8)  67.9( 12.0)
+labram_pretrained_mean               plain  54.5( 16.4) | PCA+W  67.4( 11.6)  69.9(  9.5)  71.1(  9.6) | full-space  68.1( 11.5)  70.6(  9.5)  71.7(  9.8) | proj  58.7( 13.2)  60.9( 13.6)  61.0( 13.0)  40.6( 20.7)  54.4( 16.5)
+cbramod_pretrained_perchannel        plain  59.2( 14.9) | PCA+W  66.5( 11.6)  68.5( 10.5)  70.4( 10.3) | full-space  71.9( 10.4)  75.5(  8.8)  75.4(  9.2) | proj  73.6(  9.6)  70.2( 11.0)  74.0(  9.7)  67.7( 12.3)  59.2( 14.9)
+cbramod_pretrained_mean              plain  41.2( 20.3) | PCA+W  59.1( 13.5)  57.7( 13.2)  57.6( 13.1) | full-space  59.5( 13.4)  58.1( 13.1)  57.7( 13.2) | proj  45.3( 16.9)  53.3( 14.7)  45.6( 17.1)  23.8( 27.8)  41.0( 20.4)
+reve_pretrained_offfilt_perchannel   plain  59.4( 16.6) | PCA+W  32.3( 28.0)  45.2( 18.7)  60.8( 13.2) | full-space  60.6( 17.7)  66.6( 11.8)  75.2( 11.0) | proj  67.0( 11.7)  62.3( 17.1)  72.2( 12.1)  64.5( 14.6)  59.4( 16.6)
+reve_pretrained_offfilt_mean         plain  48.4( 19.4) | PCA+W  49.2( 22.6)  56.8( 14.2)  64.2( 13.1) | full-space  51.6( 21.8)  60.0( 13.4)  66.5( 12.9) | proj  52.7( 15.3)  52.6( 20.3)  58.9( 14.8)  33.1( 24.9)  48.4( 19.4)
+reve_pretrained_perchannel           plain  49.6( 19.6) | PCA+W  32.5( 27.3)  37.3( 21.9)  51.5( 17.0) | full-space  53.9( 18.8)  58.4( 14.0)  67.8( 12.9) | proj  58.0( 14.1)  55.1( 18.5)  64.1( 14.5)  56.8( 17.3)  49.6( 19.6)
+ubm_base_random_perchannel           plain  27.6( 26.0) | PCA+W  41.7( 18.1)  40.1( 17.9)  40.2( 18.1) | full-space  41.9( 18.6)  44.0( 17.3)  42.7( 17.6) | proj  41.6( 18.1)  40.9( 18.9)  40.9( 18.1)  28.0( 26.9)  27.6( 26.0)
+ubm_base_random_mean                 plain  22.0( 27.4) | PCA+W  32.7( 19.9)  28.5( 21.4)  28.5( 21.8) | full-space  32.2( 20.3)  28.8( 22.0)  28.8( 22.4) | proj  23.3( 25.0)  29.1( 21.3)  23.9( 24.8)   9.7( 39.6)  21.9( 27.4)
+
+-- dortmund EC: full-space whitening, rank-1 by shrinkage. r = shrink towards the mean non-zero eigenvalue, d = towards the mean over all dimensions; oas = automatic; cv = chosen on held-out training people
+   ubm_base_pretrained_perchannel       within      r0.01: 82.5 r0.05: 82.7 r0.1: 82.7 r0.25: 82.7 d0.01: 82.6 d0.05: 82.6 d0.1: 82.6 d0.25: 82.6 oas: 82.6 cv: 82.7  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       same_day    r0.01: 87.6 r0.05: 87.8 r0.1: 87.9 r0.25: 87.8 d0.01: 87.6 d0.05: 87.6 d0.1: 87.6 d0.25: 87.6 oas: 87.6 cv: 87.9  cv picks: r0.1x34, r0.01x4, d0.01x2
+   ubm_base_pretrained_perchannel       cross_visit r0.01: 88.6 r0.05: 88.6 r0.1: 88.5 r0.25: 87.9 d0.01: 88.6 d0.05: 88.6 d0.1: 88.6 d0.25: 88.6 oas: 88.6 cv: 88.5  cv picks: r0.1x23, d0.01x2, r0.25x6, r0.01x8, r0.05x1
+   ubm_base_pretrained_mean             within      r0.01: 80.2 r0.05: 81.1 r0.1: 81.2 r0.25: 80.8 d0.01: 79.7 d0.05: 80.3 d0.1: 80.8 d0.25: 81.2 oas: 80.9 cv: 81.1  cv picks: r0.1x38, d0.01x1, r0.01x1
+   ubm_base_pretrained_mean             same_day    r0.01: 86.7 r0.05: 87.2 r0.1: 86.7 r0.25: 85.5 d0.01: 85.6 d0.05: 86.8 d0.1: 87.2 d0.25: 87.1 oas: 86.5 cv: 86.8  cv picks: r0.05x7, r0.01x14, r0.1x15, d0.01x2, d0.25x1, r0.25x1
+   ubm_base_pretrained_mean             cross_visit r0.01: 85.2 r0.05: 86.0 r0.1: 86.1 r0.25: 85.4 d0.01: 84.4 d0.05: 85.2 d0.1: 85.7 d0.25: 86.0 oas: 85.5 cv: 85.7  cv picks: r0.25x5, r0.05x6, r0.1x17, d0.1x1, d0.05x1, r0.01x5, d0.01x2, d0.25x3
+   coh_complex_car                      within      r0.01: 85.0 r0.05: 85.8 r0.1: 86.3 r0.25: 87.0 d0.01: 84.7 d0.05: 84.7 d0.1: 84.8 d0.25: 84.9 oas: 84.8 cv: 86.3  cv picks: r0.1x40
+   coh_complex_car                      same_day    r0.01: 87.2 r0.05: 88.1 r0.1: 88.7 r0.25: 89.0 d0.01: 86.9 d0.05: 86.9 d0.1: 87.0 d0.25: 87.1 oas: 86.9 cv: 88.2  cv picks: r0.1x29, r0.01x10, d0.01x1
+   coh_complex_car                      cross_visit r0.01: 89.0 r0.05: 89.2 r0.1: 89.2 r0.25: 88.8 d0.01: 88.8 d0.05: 88.8 d0.1: 88.8 d0.25: 88.9 oas: 88.8 cv: 89.0  cv picks: r0.1x20, r0.01x11, r0.25x7, d0.01x1, r0.05x1
+   labram_pretrained_mean               within      r0.01: 65.9 r0.05: 68.0 r0.1: 68.1 r0.25: 67.7 d0.01: 65.4 d0.05: 67.8 d0.1: 68.2 d0.25: 67.8 oas: 68.2 cv: 67.9  cv picks: r0.1x34, r0.01x3, r0.05x1, r0.25x2
+   labram_pretrained_mean               same_day    r0.01: 67.3 r0.05: 70.1 r0.1: 70.6 r0.25: 70.2 d0.01: 66.5 d0.05: 69.8 d0.1: 70.5 d0.25: 70.4 oas: 70.1 cv: 70.1  cv picks: r0.25x10, r0.1x18, r0.01x3, d0.05x4, r0.05x3, d0.25x2
+   labram_pretrained_mean               cross_visit r0.01: 68.7 r0.05: 71.5 r0.1: 71.7 r0.25: 71.3 d0.01: 68.0 d0.05: 71.3 d0.1: 71.8 d0.25: 71.5 oas: 71.6 cv: 71.3  cv picks: r0.1x9, r0.05x6, d0.05x8, d0.25x8, d0.1x1, r0.01x2, r0.25x6
+   reve_pretrained_offfilt_perchannel   within      r0.01: 60.2 r0.05: 60.4 r0.1: 60.6 r0.25: 61.3 d0.01: 60.1 d0.05: 60.1 d0.1: 60.1 d0.25: 60.1 oas: 60.1 cv: 60.6  cv picks: r0.1x40
+   reve_pretrained_offfilt_perchannel   same_day    r0.01: 66.2 r0.05: 66.4 r0.1: 66.6 r0.25: 67.1 d0.01: 66.2 d0.05: 66.2 d0.1: 66.2 d0.25: 66.2 oas: 66.2 cv: 66.5  cv picks: r0.1x37, r0.01x3
+   reve_pretrained_offfilt_perchannel   cross_visit r0.01: 75.7 r0.05: 75.5 r0.1: 75.2 r0.25: 74.3 d0.01: 75.7 d0.05: 75.7 d0.1: 75.7 d0.25: 75.7 oas: 75.7 cv: 75.4  cv picks: r0.01x17, d0.01x5, r0.1x17, r0.25x1
+
+-- dortmund EC: geometry of the 20-dimensional subspaces (overlap = mean squared cosine of principal angles, 0..1; chance for random subspaces is about 20/D)
+   ubm_base_pretrained_perchannel       same-day~cross-visit 0.39 | same-day~within 0.33 | same-day~top-variance 0.47 | cross-visit~top-variance 0.46 | within~top-variance 0.28 | same-day~random 0.000 || share of held-out people's cross-visit change captured: same-day 22.2% within 15.7% cross-visit 22.7% top-variance 23.1% random  0.0%
+   ubm_base_pretrained_mean             same-day~cross-visit 0.73 | same-day~within 0.56 | same-day~top-variance 0.73 | cross-visit~top-variance 0.76 | within~top-variance 0.52 | same-day~random 0.026 || share of held-out people's cross-visit change captured: same-day 74.3% within 63.0% cross-visit 75.3% top-variance 75.4% random  2.6%
+   coh_complex_car                      same-day~cross-visit 0.56 | same-day~within 0.57 | same-day~top-variance 0.60 | cross-visit~top-variance 0.59 | within~top-variance 0.49 | same-day~random 0.003 || share of held-out people's cross-visit change captured: same-day 28.8% within 26.6% cross-visit 28.9% top-variance 29.4% random  0.3%
+   band_power_car                       same-day~cross-visit 0.60 | same-day~within 0.55 | same-day~top-variance 0.63 | cross-visit~top-variance 0.63 | within~top-variance 0.52 | same-day~random 0.063 || share of held-out people's cross-visit change captured: same-day 81.4% within 79.2% cross-visit 81.9% top-variance 82.4% random  6.2%
+   labram_pretrained_perchannel         same-day~cross-visit 0.40 | same-day~within 0.28 | same-day~top-variance 0.45 | cross-visit~top-variance 0.44 | within~top-variance 0.24 | same-day~random 0.002 || share of held-out people's cross-visit change captured: same-day 21.4% within 15.0% cross-visit 21.6% top-variance 23.1% random  0.2%
+   labram_pretrained_mean               same-day~cross-visit 0.80 | same-day~within 0.71 | same-day~top-variance 0.80 | cross-visit~top-variance 0.80 | within~top-variance 0.66 | same-day~random 0.100 || share of held-out people's cross-visit change captured: same-day 81.5% within 75.5% cross-visit 81.7% top-variance 81.7% random 10.1%
+   reve_pretrained_offfilt_perchannel   same-day~cross-visit 0.26 | same-day~within 0.24 | same-day~top-variance 0.36 | cross-visit~top-variance 0.44 | within~top-variance 0.13 | same-day~random 0.001 || share of held-out people's cross-visit change captured: same-day 11.6% within  6.7% cross-visit 16.2% top-variance 14.1% random  0.1%
+   reve_pretrained_offfilt_mean         same-day~cross-visit 0.63 | same-day~within 0.49 | same-day~top-variance 0.59 | cross-visit~top-variance 0.66 | within~top-variance 0.27 | same-day~random 0.039 || share of held-out people's cross-visit change captured: same-day 57.6% within 36.9% cross-visit 62.9% top-variance 59.9% random  3.9%
+
+-- dortmund EC: paired tests over people (points)
+   UBM per-electrode: full-space within-recording matcher vs plain                                        +7.6 [  +6.0,   +9.3] p=0.0001
+   UBM per-electrode: PCA+whitening within-recording matcher vs plain                                     -5.3 [  -7.9,   -2.9] p=0.0001
+   UBM per-electrode: full-space same-day vs within-recording matcher                                     +5.1 [  +3.8,   +6.5] p=0.0001
+   UBM per-electrode: full-space cross-visit vs same-day matcher                                          +0.6 [  -0.5,   +1.8] p=0.3272
+   UBM per-electrode: full-space same-day matcher vs 20 same-day dirs removed                             +0.4 [  -0.2,   +1.0] p=0.2091
+   UBM per-electrode: full-space same-day matcher vs PCA+whitening same-day                               +7.8 [  +6.1,   +9.5] p=0.0001
+   UBM averaged: full-space same-day matcher vs PCA+whitening same-day                                    +2.2 [  +1.7,   +2.8] p=0.0001
+   UBM averaged: full-space same-day matcher vs 20 same-day dirs removed                                  +4.3 [  +3.5,   +5.3] p=0.0001
+   phase coupling: full-space within-recording matcher vs plain                                           +8.7 [  +6.6,  +10.8] p=0.0001
+   UBM per-electrode vs phase coupling (both full-space same-day matcher)                                 -0.8 [  -3.0,   +1.5] p=0.5033
+   UBM per-electrode vs phase coupling, false rejects at the EER threshold (20 dirs; negative = UBM better)   -0.2 [  -1.7,   +1.5] p=0.8597
+
+-- dortmund EC: score fusion of UBM per-electrode + phase coupling (+ band power). rank-1 / rank-5 / EER; then paired gain of the 50/50 fusion over each single method
+   [plain             ] UBM  75.1/ 91.8/12.2 | phase  77.6/ 91.3/ 9.7 | 50/50  87.2/ 96.4/ 6.6 | weight picked on training people  87.2/ 96.4/ 6.6 (mean weight on UBM 0.50) | three-way  86.3/ 95.7/ 7.0
+        50/50 vs UBM:  +12.0 [  +9.9,  +14.2] p=0.0001 | vs phase coupling:   +9.6 [  +7.6,  +11.6] p=0.0001 | three-way vs 50/50:   -0.8 [  -2.0,   +0.3] p=0.1385
+   [drift_m20         ] UBM  87.5/ 97.3/ 5.8 | phase  88.4/ 95.8/ 6.0 | 50/50  93.7/ 98.2/ 3.7 | weight picked on training people  93.8/ 98.2/ 3.7 (mean weight on UBM 0.51) | three-way  94.4/ 98.4/ 3.6
+        50/50 vs UBM:   +6.3 [  +4.7,   +7.8] p=0.0001 | vs phase coupling:   +5.3 [  +4.0,   +6.8] p=0.0001 | three-way vs 50/50:   +0.6 [  +0.1,   +1.2] p=0.0272
+   [pca_m20           ] UBM  81.9/ 94.5/ 8.3 | phase  84.9/ 94.6/ 6.9 | 50/50  91.1/ 97.4/ 4.8 | weight picked on training people  91.1/ 97.4/ 4.8 (mean weight on UBM 0.50) | three-way  92.0/ 97.8/ 4.3
+        50/50 vs UBM:   +9.2 [  +7.3,  +11.2] p=0.0001 | vs phase coupling:   +6.2 [  +4.8,   +7.8] p=0.0001 | three-way vs 50/50:   +0.9 [  +0.1,   +1.7] p=0.0391
+   [same_day|amb_r0.1 ] UBM  87.9/ 97.4/ 5.6 | phase  88.7/ 95.9/ 6.0 | 50/50  93.4/ 98.1/ 3.9 | weight picked on training people  93.4/ 98.1/ 3.9 (mean weight on UBM 0.50) | three-way  94.3/ 98.2/ 3.7
+        50/50 vs UBM:   +5.5 [  +4.1,   +7.0] p=0.0001 | vs phase coupling:   +4.8 [  +3.5,   +6.2] p=0.0001 | three-way vs 50/50:   +0.8 [  +0.2,   +1.5] p=0.0079
+
+== dortmund EO: ACROSS VISITS. rank-1 / rank-5 / equal error rate (EER, lower is better) / ROC-AUC / true accepts at 1% false accepts
+                                     within-rec r1 EER | plain: r1 r5 EER AUC TAR | 20 same-day dirs removed: r1 r5 EER AUC TAR | cross-state r1 (Dortmund)
+band_power_car                        87.7   8.6 |  48.3  70.9  19.9  88.5  28.8 |  72.9  89.0  10.8  95.6  66.2 |  36.4  67.0
+connectivity_car                      98.4   2.8 |  56.6  77.9  17.8  90.2  31.9 |  77.5  92.0   9.5  96.5  72.7 |  47.0  71.5
+coh_complex_car                       94.2   3.4 |  64.4  84.8  13.3  94.1  54.1 |  78.3  92.2   8.9  96.7  73.7 |  56.3  72.7
+ubm_tiny_pretrained_perchannel        99.6   0.6 |  63.5  85.9  15.0  93.3  44.6 |  78.5  94.6   7.9  97.7  69.9 |  50.5  70.7
+ubm_tiny_pretrained_mean              92.6   4.8 |  46.8  72.6  19.8  88.8  34.7 |  52.0  80.2  14.5  93.5  44.2 |  30.3  43.1
+ubm_small_pretrained_perchannel       99.7   0.6 |  62.8  84.9  16.3  92.0  42.2 |  78.1  93.8   8.3  97.4  69.0 |  47.5  70.1
+ubm_small_pretrained_mean             95.2   4.1 |  50.3  75.2  19.9  88.6  37.4 |  69.7  90.6   9.8  96.6  61.6 |  31.6  59.8
+ubm_base_pretrained_perchannel        99.8   0.6 |  68.2  88.2  14.4  93.5  48.6 |  83.4  96.1   6.5  98.1  74.9 |  52.1  77.0
+ubm_base_pretrained_mean              96.2   3.1 |  58.6  80.6  17.4  90.8  44.6 |  77.0  93.2   8.7  97.2  68.6 |  37.2  67.2
+labram_pretrained_perchannel          98.7   1.3 |  57.1  80.2  15.8  91.7  38.4 |  75.1  92.7   9.0  97.0  65.6 |  45.5  67.7
+labram_pretrained_mean                87.9   6.3 |  40.2  65.7  22.1  86.1  30.2 |  50.0  77.0  16.2  91.8  43.4 |  28.2  43.1
+cbramod_pretrained_perchannel         95.3   3.8 |  45.4  69.3  20.4  87.4  27.5 |  65.2  87.4  11.7  95.1  53.8 |  32.4  55.9
+cbramod_pretrained_mean               73.1  10.8 |  28.9  54.8  25.5  81.5  18.9 |  36.8  66.6  20.0  88.5  30.2 |  18.8  30.1
+reve_pretrained_offfilt_perchannel    98.9   1.2 |  58.2  83.7  16.1  91.7  37.4 |  64.0  87.2  12.2  95.1  56.9 |  48.5  57.6
+reve_pretrained_offfilt_mean          96.0   3.6 |  44.9  72.8  21.2  87.4  29.0 |  48.3  76.0  16.6  91.5  40.9 |  29.4  40.5
+reve_pretrained_perchannel            98.4   1.5 |  51.0  78.3  18.2  89.9  36.2 |  57.1  83.0  13.8  93.7  49.6 |  39.4  50.0
+ubm_base_random_perchannel            52.6  18.6 |  19.1  43.2  31.0  75.2   8.2 |  32.0  62.5  21.6  86.4  26.0 |  15.7  28.5
+ubm_base_random_mean                  31.0  23.9 |  15.2  38.4  33.0  73.1   7.6 |  16.7  42.2  30.3  77.1  14.3 |  12.9  15.2
+
+-- dortmund EO: matchers, rank-1 (EER). PCA+whitening as in version 2 [within / same-day / cross-visit]; EXACT full-space whitening, shrinkage 0.1 [within / same-day / cross-visit]; hard projection of 20 directions [same-day=NAP / within-recording / cross-visit / top-variance / random]
+band_power_car                       plain  48.3( 19.9) | PCA+W  70.3( 11.7)  74.9( 10.4)  75.5( 10.1) | full-space  73.7( 10.8)  77.4(  9.3)  78.0(  9.2) | proj  72.9( 10.8)  73.1( 10.9)  75.1( 10.2)  67.7( 13.0)  48.3( 19.9)
+connectivity_car                     plain  56.6( 17.8) | PCA+W  65.1( 12.4)  67.1( 12.0)  75.9(  9.2) | full-space  75.4( 10.2)  78.2(  9.2)  82.5(  7.9) | proj  77.5(  9.5)  75.3( 10.5)  79.3(  8.8)  75.4( 10.5)  56.7( 17.8)
+coh_complex_car                      plain  64.4( 13.3) | PCA+W  70.6( 10.8)  70.8( 10.9)  71.3( 10.4) | full-space  79.1(  9.3)  80.8(  8.6)  81.2(  8.3) | proj  78.3(  8.9)  76.6(  9.8)  78.5(  9.0)  73.9( 10.2)  64.4( 13.3)
+ubm_tiny_pretrained_perchannel       plain  63.5( 15.0) | PCA+W  57.2( 15.5)  64.0( 11.2)  72.2(  9.9) | full-space  74.4( 10.6)  78.6(  7.9)  81.5(  7.9) | proj  78.5(  7.9)  74.5( 10.6)  79.8(  8.4)  73.6(  9.9)  63.5( 15.0)
+ubm_tiny_pretrained_mean             plain  46.8( 19.8) | PCA+W  67.1( 12.7)  67.3( 10.2)  67.8( 11.0) | full-space  68.9( 12.3)  69.8(  9.7)  70.1( 10.6) | proj  52.0( 14.5)  56.4( 15.2)  51.3( 15.0)  28.0( 25.2)  46.6( 19.9)
+ubm_small_pretrained_perchannel      plain  62.8( 16.3) | PCA+W  57.7( 16.1)  64.3( 11.4)  70.7( 10.7) | full-space  74.6( 12.2)  78.7(  8.0)  81.0(  8.7) | proj  78.1(  8.3)  74.0( 12.0)  79.6(  9.1)  72.5( 10.9)  62.8( 16.3)
+ubm_small_pretrained_mean            plain  50.3( 19.9) | PCA+W  69.8( 13.8)  73.8(  8.5)  74.3( 10.0) | full-space  72.9( 13.2)  77.3(  8.0)  77.6(  9.4) | proj  69.7(  9.8)  66.9( 14.0)  69.7( 11.0)  52.9( 16.3)  50.3( 19.8)
+ubm_base_pretrained_perchannel       plain  68.2( 14.4) | PCA+W  65.8( 14.1)  72.6(  9.2)  78.7(  8.5) | full-space  80.3( 10.3)  83.9(  6.3)  85.9(  7.0) | proj  83.4(  6.5)  80.2( 10.2)  84.8(  7.4)  79.4(  8.4)  68.2( 14.4)
+ubm_base_pretrained_mean             plain  58.6( 17.4) | PCA+W  73.1( 12.5)  79.2(  7.7)  80.4(  8.1) | full-space  76.2( 11.7)  82.2(  7.2)  82.9(  7.7) | proj  77.0(  8.7)  72.6( 12.9)  78.7(  8.7)  64.4( 13.2)  58.6( 17.4)
+labram_pretrained_perchannel         plain  57.1( 15.8) | PCA+W  61.9( 13.5)  65.5( 11.5)  70.4( 10.9) | full-space  72.2( 10.5)  75.2(  9.0)  76.8(  8.8) | proj  75.1(  9.0)  72.0( 10.5)  76.8(  8.9)  70.0( 11.2)  57.1( 15.8)
+labram_pretrained_mean               plain  40.2( 22.1) | PCA+W  59.7( 14.1)  60.5( 12.5)  61.8( 12.5) | full-space  60.3( 14.0)  61.3( 12.3)  62.5( 12.5) | proj  50.0( 16.2)  55.5( 15.2)  50.2( 16.1)  28.8( 25.8)  40.0( 22.1)
+cbramod_pretrained_perchannel        plain  45.4( 20.4) | PCA+W  56.1( 13.9)  57.3( 13.6)  59.8( 13.5) | full-space  64.0( 12.5)  67.5( 10.9)  67.5( 11.3) | proj  65.2( 11.7)  61.8( 13.1)  65.7( 11.9)  56.5( 14.3)  45.4( 20.4)
+cbramod_pretrained_mean              plain  28.9( 25.5) | PCA+W  47.3( 16.8)  46.5( 16.5)  46.0( 16.9) | full-space  47.9( 16.7)  46.8( 16.3)  46.1( 16.9) | proj  36.8( 20.0)  42.2( 18.2)  34.5( 20.9)  17.3( 31.7)  28.8( 25.4)
+reve_pretrained_offfilt_perchannel   plain  58.2( 16.1) | PCA+W  36.7( 24.8)  42.7( 19.4)  57.0( 15.0) | full-space  60.4( 15.9)  63.7( 12.3)  71.7( 11.9) | proj  64.0( 12.2)  61.3( 16.0)  68.8( 12.7)  64.4( 13.8)  58.1( 16.1)
+reve_pretrained_offfilt_mean         plain  44.9( 21.2) | PCA+W  45.8( 21.9)  51.9( 15.5)  58.6( 15.1) | full-space  49.2( 21.2)  54.9( 14.7)  61.2( 14.8) | proj  48.3( 16.6)  48.5( 21.7)  53.0( 17.0)  33.7( 23.7)  44.8( 21.2)
+reve_pretrained_perchannel           plain  51.0( 18.2) | PCA+W  33.9( 25.7)  37.1( 21.8)  50.5( 17.0) | full-space  54.8( 16.7)  57.5( 13.8)  65.8( 13.2) | proj  57.1( 13.8)  55.3( 16.6)  62.9( 14.1)  57.1( 15.6)  51.0( 18.2)
+ubm_base_random_perchannel           plain  19.1( 31.0) | PCA+W  33.4( 21.2)  30.0( 22.2)  30.0( 22.1) | full-space  33.9( 20.9)  34.1( 20.6)  34.0( 20.7) | proj  32.0( 21.6)  32.3( 21.7)  32.4( 21.8)  19.5( 29.6)  19.1( 31.0)
+ubm_base_random_mean                 plain  15.2( 33.0) | PCA+W  24.6( 24.2)  20.9( 26.1)  21.2( 26.6) | full-space  24.6( 24.3)  20.9( 26.3)  21.3( 26.6) | proj  16.7( 30.3)  21.3( 26.5)  17.3( 30.0)   5.9( 42.0)  15.1( 32.9)
+
+-- dortmund EO: full-space whitening, rank-1 by shrinkage. r = shrink towards the mean non-zero eigenvalue, d = towards the mean over all dimensions; oas = automatic; cv = chosen on held-out training people
+   ubm_base_pretrained_perchannel       within      r0.01: 80.1 r0.05: 80.3 r0.1: 80.3 r0.25: 80.1 d0.01: 80.1 d0.05: 80.1 d0.1: 80.1 d0.25: 80.1 oas: 80.1 cv: 80.3  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       same_day    r0.01: 83.7 r0.05: 83.9 r0.1: 83.9 r0.25: 83.8 d0.01: 83.6 d0.05: 83.6 d0.1: 83.6 d0.25: 83.6 oas: 83.6 cv: 83.9  cv picks: r0.1x36, r0.01x4
+   ubm_base_pretrained_perchannel       cross_visit r0.01: 86.0 r0.05: 86.0 r0.1: 85.9 r0.25: 85.1 d0.01: 85.9 d0.05: 85.9 d0.1: 85.9 d0.25: 85.9 oas: 85.9 cv: 85.8  cv picks: r0.01x17, r0.1x19, d0.01x2, r0.25x2
+   ubm_base_pretrained_mean             within      r0.01: 74.4 r0.05: 75.8 r0.1: 76.2 r0.25: 75.6 d0.01: 73.4 d0.05: 74.5 d0.1: 75.1 d0.25: 76.0 oas: 74.9 cv: 76.0  cv picks: r0.1x35, r0.01x3, r0.05x1, r0.25x1
+   ubm_base_pretrained_mean             same_day    r0.01: 82.3 r0.05: 82.7 r0.1: 82.2 r0.25: 80.4 d0.01: 81.0 d0.05: 82.3 d0.1: 82.7 d0.25: 82.6 oas: 82.0 cv: 82.2  cv picks: r0.1x7, r0.01x19, d0.01x2, d0.1x5, r0.05x4, r0.25x2, d0.25x1
+   ubm_base_pretrained_mean             cross_visit r0.01: 81.5 r0.05: 82.9 r0.1: 82.9 r0.25: 81.9 d0.01: 79.9 d0.05: 81.5 d0.1: 82.2 d0.25: 83.0 oas: 82.0 cv: 82.4  cv picks: r0.01x4, d0.1x4, r0.25x6, r0.1x19, d0.01x2, r0.05x3, d0.25x2
+   coh_complex_car                      within      r0.01: 78.7 r0.05: 79.1 r0.1: 79.1 r0.25: 78.3 d0.01: 78.5 d0.05: 78.5 d0.1: 78.5 d0.25: 78.6 oas: 78.5 cv: 79.0  cv picks: r0.1x28, r0.01x11, d0.01x1
+   coh_complex_car                      same_day    r0.01: 80.2 r0.05: 80.6 r0.1: 80.8 r0.25: 80.3 d0.01: 80.0 d0.05: 80.0 d0.1: 80.1 d0.25: 80.2 oas: 80.1 cv: 80.6  cv picks: r0.01x21, r0.1x15, r0.25x2, d0.01x2
+   coh_complex_car                      cross_visit r0.01: 81.3 r0.05: 81.4 r0.1: 81.2 r0.25: 80.3 d0.01: 81.2 d0.05: 81.2 d0.1: 81.2 d0.25: 81.2 oas: 81.2 cv: 81.2  cv picks: r0.1x18, r0.25x4, r0.05x2, r0.01x13, d0.01x3
+   labram_pretrained_mean               within      r0.01: 57.6 r0.05: 60.3 r0.1: 60.3 r0.25: 59.7 d0.01: 56.8 d0.05: 60.2 d0.1: 60.4 d0.25: 60.0 oas: 60.4 cv: 59.7  cv picks: r0.01x7, r0.1x27, r0.25x2, r0.05x4
+   labram_pretrained_mean               same_day    r0.01: 57.8 r0.05: 61.1 r0.1: 61.3 r0.25: 60.9 d0.01: 56.9 d0.05: 60.9 d0.1: 61.3 d0.25: 61.1 oas: 61.0 cv: 60.6  cv picks: r0.1x16, r0.25x5, r0.01x6, r0.05x7, d0.05x2, d0.1x1, d0.25x3
+   labram_pretrained_mean               cross_visit r0.01: 58.3 r0.05: 61.9 r0.1: 62.5 r0.25: 62.5 d0.01: 57.3 d0.05: 61.5 d0.1: 62.4 d0.25: 62.7 oas: 61.8 cv: 62.5  cv picks: r0.1x12, r0.25x17, d0.25x7, r0.05x2, d0.1x1, d0.05x1
+   reve_pretrained_offfilt_perchannel   within      r0.01: 59.8 r0.05: 60.1 r0.1: 60.4 r0.25: 61.1 d0.01: 59.8 d0.05: 59.8 d0.1: 59.8 d0.25: 59.8 oas: 59.8 cv: 60.4  cv picks: r0.1x39, d0.01x1
+   reve_pretrained_offfilt_perchannel   same_day    r0.01: 63.1 r0.05: 63.4 r0.1: 63.7 r0.25: 64.1 d0.01: 63.0 d0.05: 63.0 d0.1: 63.0 d0.25: 63.0 oas: 63.0 cv: 63.6  cv picks: r0.1x37, r0.01x2, d0.01x1
+   reve_pretrained_offfilt_perchannel   cross_visit r0.01: 71.9 r0.05: 71.8 r0.1: 71.7 r0.25: 70.9 d0.01: 72.0 d0.05: 72.0 d0.1: 72.0 d0.25: 72.0 oas: 72.0 cv: 71.7  cv picks: r0.25x6, r0.1x20, r0.01x8, d0.01x4, r0.05x2
+
+-- dortmund EO: geometry of the 20-dimensional subspaces (overlap = mean squared cosine of principal angles, 0..1; chance for random subspaces is about 20/D)
+   ubm_base_pretrained_perchannel       same-day~cross-visit 0.40 | same-day~within 0.36 | same-day~top-variance 0.47 | cross-visit~top-variance 0.50 | within~top-variance 0.30 | same-day~random 0.000 || share of held-out people's cross-visit change captured: same-day 24.4% within 19.4% cross-visit 25.6% top-variance 26.3% random  0.0%
+   ubm_base_pretrained_mean             same-day~cross-visit 0.75 | same-day~within 0.61 | same-day~top-variance 0.74 | cross-visit~top-variance 0.77 | within~top-variance 0.58 | same-day~random 0.026 || share of held-out people's cross-visit change captured: same-day 76.0% within 66.0% cross-visit 77.2% top-variance 77.5% random  2.6%
+   coh_complex_car                      same-day~cross-visit 0.57 | same-day~within 0.56 | same-day~top-variance 0.53 | cross-visit~top-variance 0.56 | within~top-variance 0.53 | same-day~random 0.003 || share of held-out people's cross-visit change captured: same-day 26.4% within 24.2% cross-visit 25.9% top-variance 25.5% random  0.2%
+   band_power_car                       same-day~cross-visit 0.62 | same-day~within 0.60 | same-day~top-variance 0.64 | cross-visit~top-variance 0.67 | within~top-variance 0.55 | same-day~random 0.063 || share of held-out people's cross-visit change captured: same-day 87.9% within 87.3% cross-visit 87.9% top-variance 88.2% random  6.3%
+   labram_pretrained_perchannel         same-day~cross-visit 0.40 | same-day~within 0.30 | same-day~top-variance 0.44 | cross-visit~top-variance 0.46 | within~top-variance 0.25 | same-day~random 0.002 || share of held-out people's cross-visit change captured: same-day 24.2% within 18.5% cross-visit 25.2% top-variance 26.3% random  0.2%
+   labram_pretrained_mean               same-day~cross-visit 0.79 | same-day~within 0.73 | same-day~top-variance 0.78 | cross-visit~top-variance 0.79 | within~top-variance 0.68 | same-day~random 0.100 || share of held-out people's cross-visit change captured: same-day 84.0% within 79.9% cross-visit 84.6% top-variance 84.6% random 10.0%
+   reve_pretrained_offfilt_perchannel   same-day~cross-visit 0.29 | same-day~within 0.30 | same-day~top-variance 0.37 | cross-visit~top-variance 0.46 | within~top-variance 0.20 | same-day~random 0.001 || share of held-out people's cross-visit change captured: same-day 13.6% within 11.0% cross-visit 17.8% top-variance 16.3% random  0.1%
+   reve_pretrained_offfilt_mean         same-day~cross-visit 0.65 | same-day~within 0.54 | same-day~top-variance 0.63 | cross-visit~top-variance 0.73 | within~top-variance 0.36 | same-day~random 0.039 || share of held-out people's cross-visit change captured: same-day 61.5% within 47.1% cross-visit 66.1% top-variance 65.9% random  3.9%
+
+-- dortmund EO: paired tests over people (points)
+   UBM per-electrode: full-space within-recording matcher vs plain                                       +12.1 [ +10.1,  +14.1] p=0.0001
+   UBM per-electrode: PCA+whitening within-recording matcher vs plain                                     -2.4 [  -5.0,   +0.2] p=0.0666
+   UBM per-electrode: full-space same-day vs within-recording matcher                                     +3.6 [  +2.1,   +5.2] p=0.0001
+   UBM per-electrode: full-space cross-visit vs same-day matcher                                          +1.9 [  +0.6,   +3.3] p=0.0044
+   UBM per-electrode: full-space same-day matcher vs 20 same-day dirs removed                             +0.5 [  -0.1,   +1.2] p=0.1079
+   UBM per-electrode: full-space same-day matcher vs PCA+whitening same-day                              +11.3 [  +9.3,  +13.4] p=0.0001
+   UBM averaged: full-space same-day matcher vs PCA+whitening same-day                                    +3.0 [  +2.4,   +3.7] p=0.0001
+   UBM averaged: full-space same-day matcher vs 20 same-day dirs removed                                  +5.2 [  +4.2,   +6.2] p=0.0001
+   phase coupling: full-space within-recording matcher vs plain                                          +14.7 [ +12.9,  +16.5] p=0.0001
+   UBM per-electrode vs phase coupling (both full-space same-day matcher)                                 +3.2 [  +0.5,   +5.8] p=0.0205
+   UBM per-electrode vs phase coupling, false rejects at the EER threshold (20 dirs; negative = UBM better)   -2.4 [  -4.5,   -0.3] p=0.0248
+
+-- dortmund EO: score fusion of UBM per-electrode + phase coupling (+ band power). rank-1 / rank-5 / EER; then paired gain of the 50/50 fusion over each single method
+   [plain             ] UBM  68.2/ 88.2/14.4 | phase  64.4/ 84.8/13.3 | 50/50  78.8/ 92.8/ 9.7 | weight picked on training people  78.4/ 92.6/10.0 (mean weight on UBM 0.56) | three-way  78.7/ 91.9/ 9.6
+        50/50 vs UBM:  +10.5 [  +8.1,  +13.1] p=0.0001 | vs phase coupling:  +14.3 [ +12.3,  +16.3] p=0.0001 | three-way vs 50/50:   -0.1 [  -1.1,   +1.0] p=0.8732
+   [drift_m20         ] UBM  83.4/ 96.1/ 6.5 | phase  78.3/ 92.2/ 8.9 | 50/50  89.7/ 97.4/ 5.2 | weight picked on training people  89.5/ 97.4/ 5.2 (mean weight on UBM 0.53) | three-way  89.9/ 96.9/ 5.6
+        50/50 vs UBM:   +6.2 [  +4.5,   +8.0] p=0.0001 | vs phase coupling:  +11.3 [  +9.4,  +13.3] p=0.0001 | three-way vs 50/50:   +0.2 [  -0.3,   +0.8] p=0.4045
+   [pca_m20           ] UBM  79.4/ 94.2/ 8.4 | phase  73.9/ 89.1/10.2 | 50/50  87.5/ 96.5/ 6.0 | weight picked on training people  87.5/ 96.5/ 6.0 (mean weight on UBM 0.50) | three-way  87.8/ 95.9/ 6.1
+        50/50 vs UBM:   +8.1 [  +6.2,  +10.2] p=0.0001 | vs phase coupling:  +13.6 [ +11.6,  +15.6] p=0.0001 | three-way vs 50/50:   +0.3 [  -0.4,   +1.1] p=0.4191
+   [same_day|amb_r0.1 ] UBM  83.9/ 96.4/ 6.3 | phase  80.8/ 92.9/ 8.6 | 50/50  89.7/ 97.4/ 5.4 | weight picked on training people  89.6/ 97.5/ 5.3 (mean weight on UBM 0.54) | three-way  89.9/ 97.0/ 5.5
+        50/50 vs UBM:   +5.7 [  +4.2,   +7.4] p=0.0001 | vs phase coupling:   +8.9 [  +7.3,  +10.7] p=0.0001 | three-way vs 50/50:   +0.2 [  -0.4,   +0.8] p=0.5671
+
+################ swu: 60 people, gallery 15, PCA components 43
+
+== swu EC: ACROSS VISITS. rank-1 / rank-5 / equal error rate (EER, lower is better) / ROC-AUC / true accepts at 1% false accepts
+                                     within-rec r1 EER | plain: r1 r5 EER AUC TAR | 20 same-day dirs removed: r1 r5 EER AUC TAR | cross-state r1 (Dortmund)
+band_power_car                        90.7   8.4 |  55.2  84.3  23.4  84.9  29.8 |  68.8  92.4  16.7  91.2  41.5
+connectivity_car                      99.9   0.7 |  66.0  91.9  17.4  91.6  43.3 |  74.0  93.3  14.1  93.4  53.8
+coh_complex_car                       96.9   2.7 |  75.9  95.6  13.5  94.2  55.4 |  80.2  95.0  12.3  94.5  63.9
+ubm_tiny_pretrained_perchannel       100.0   0.0 |  64.6  92.4  15.6  92.1  39.0 |  73.9  94.2  13.0  93.7  51.6
+ubm_tiny_pretrained_mean              96.6   4.9 |  45.8  80.0  25.4  83.6  24.7 |  60.7  90.1  18.6  89.8  36.2
+ubm_small_pretrained_perchannel      100.0   0.0 |  65.1  92.5  15.9  91.7  37.1 |  72.5  94.3  13.8  93.6  48.5
+ubm_small_pretrained_mean             97.3   4.2 |  46.8  83.2  23.0  85.2  25.4 |  66.8  91.8  16.4  91.5  40.9
+ubm_base_pretrained_perchannel       100.0   0.0 |  71.1  93.9  14.0  93.4  45.1 |  77.5  95.6  12.0  95.0  55.8
+ubm_base_pretrained_mean              97.3   3.3 |  58.2  88.1  19.5  88.9  35.6 |  74.8  95.6  13.1  94.4  50.9
+labram_pretrained_perchannel         100.0   0.1 |  64.8  92.6  15.2  92.1  37.6 |  73.9  94.6  13.1  93.9  45.9
+labram_pretrained_mean                95.8   4.7 |  51.7  83.9  22.5  86.5  28.2 |  63.4  90.9  17.3  90.7  38.2
+cbramod_pretrained_perchannel         99.2   1.9 |  47.3  83.8  23.1  85.2  20.2 |  61.1  92.4  16.9  90.9  33.0
+cbramod_pretrained_mean               83.4  10.9 |  34.3  70.1  30.2  76.3   9.6 |  48.8  85.2  23.0  85.4  24.3
+reve_pretrained_offfilt_perchannel   100.0   0.0 |  60.7  90.8  18.0  90.1  33.5 |  62.6  91.3  17.6  91.0  40.7
+reve_pretrained_offfilt_mean          98.8   2.5 |  45.1  84.7  22.5  85.1  21.6 |  54.7  87.0  20.2  88.1  28.3
+reve_pretrained_perchannel            99.8   0.0 |  46.1  85.5  23.0  85.7  21.3 |  52.4  89.1  20.1  88.7  29.0
+ubm_base_random_perchannel            69.5  15.6 |  30.3  66.7  32.6  72.4   5.2 |  40.3  80.9  25.0  82.3  14.4
+ubm_base_random_mean                  45.6  23.6 |  25.8  63.4  34.6  71.0   4.8 |  28.9  74.1  29.1  78.3  10.8
+
+-- swu EC: matchers, rank-1 (EER). PCA+whitening as in version 2 [within / same-day / cross-visit]; EXACT full-space whitening, shrinkage 0.1 [within / same-day / cross-visit]; hard projection of 20 directions [same-day=NAP / within-recording / cross-visit / top-variance / random]
+band_power_car                       plain  55.2( 23.4) | PCA+W  61.8( 17.7)  63.8( 18.8)  67.1( 16.8) | full-space  68.3( 16.1)  69.4( 17.2)  72.9( 15.1) | proj  68.8( 16.7)  68.1( 15.6)  73.3( 14.8)  68.2( 16.7)  55.0( 23.6)
+connectivity_car                     plain  66.0( 17.4) | PCA+W  52.7( 19.9)  58.2( 18.0)  65.8( 16.9) | full-space  70.9( 14.5)  73.5( 14.4)  79.5( 12.5) | proj  74.0( 14.1)  71.0( 14.4)  79.5( 12.7)  76.3( 13.1)  66.0( 17.4)
+coh_complex_car                      plain  75.9( 13.5) | PCA+W  65.8( 14.3)  67.2( 15.7)  73.1( 13.2) | full-space  81.3( 11.5)  80.0( 12.4)  84.3( 10.5) | proj  80.2( 12.3)  82.1( 11.3)  83.7( 10.7)  78.9( 12.2)  75.8( 13.4)
+ubm_tiny_pretrained_perchannel       plain  64.6( 15.6) | PCA+W  46.1( 23.1)  53.4( 21.2)  57.6( 19.1) | full-space  70.1( 13.6)  73.3( 13.1)  75.6( 11.9) | proj  73.9( 13.0)  70.9( 13.5)  75.8( 12.2)  72.6( 13.4)  64.6( 15.6)
+ubm_tiny_pretrained_mean             plain  45.8( 25.4) | PCA+W  49.9( 21.9)  59.4( 19.3)  60.3( 18.3) | full-space  56.5( 19.6)  63.6( 18.0)  65.6( 16.8) | proj  60.7( 18.6)  55.1( 20.9)  59.9( 19.0)  46.8( 23.0)  45.7( 25.3)
+ubm_small_pretrained_perchannel      plain  65.1( 15.9) | PCA+W  44.4( 23.3)  50.9( 21.4)  55.1( 20.7) | full-space  69.1( 13.6)  72.6( 13.6)  74.6( 12.6) | proj  72.5( 13.8)  69.1( 13.3)  75.1( 12.6)  71.0( 14.2)  65.1( 15.9)
+ubm_small_pretrained_mean            plain  46.8( 23.0) | PCA+W  51.6( 19.8)  61.5( 18.5)  64.0( 17.8) | full-space  58.2( 17.7)  67.8( 16.3)  70.1( 15.5) | proj  66.8( 16.4)  57.7( 18.3)  68.7( 16.1)  58.9( 20.2)  46.6( 23.2)
+ubm_base_pretrained_perchannel       plain  71.1( 14.0) | PCA+W  48.6( 21.4)  59.3( 18.5)  65.4( 17.1) | full-space  76.4( 11.1)  77.5( 12.2)  80.5( 10.8) | proj  77.5( 12.0)  76.1( 11.0)  80.0( 10.9)  76.1( 11.8)  71.1( 14.0)
+ubm_base_pretrained_mean             plain  58.2( 19.5) | PCA+W  57.0( 19.1)  69.8( 14.6)  72.9( 14.6) | full-space  64.8( 15.8)  74.7( 13.4)  76.9( 13.4) | proj  74.8( 13.1)  64.0( 16.2)  76.8( 13.3)  66.1( 17.7)  58.2( 19.5)
+labram_pretrained_perchannel         plain  64.8( 15.2) | PCA+W  53.3( 20.2)  57.1( 19.7)  60.2( 18.7) | full-space  72.3( 13.4)  73.8( 13.3)  75.5( 12.9) | proj  73.9( 13.1)  72.7( 13.2)  75.5( 13.1)  73.6( 13.4)  64.8( 15.2)
+labram_pretrained_mean               plain  51.7( 22.5) | PCA+W  55.8( 19.3)  63.4( 17.9)  63.3( 17.4) | full-space  58.4( 18.1)  65.3( 17.2)  64.8( 16.9) | proj  63.4( 17.3)  54.5( 19.6)  59.8( 18.2)  45.7( 25.2)  51.7( 22.5)
+cbramod_pretrained_perchannel        plain  47.3( 23.1) | PCA+W  48.0( 22.8)  48.1( 22.8)  51.1( 22.5) | full-space  56.5( 18.6)  60.7( 17.1)  63.1( 16.4) | proj  61.1( 16.9)  56.5( 18.5)  63.8( 16.0)  59.8( 16.0)  47.4( 23.1)
+cbramod_pretrained_mean              plain  34.3( 30.2) | PCA+W  45.2( 24.5)  48.8( 22.2)  53.0( 21.2) | full-space  48.3( 23.3)  50.7( 22.1)  53.8( 21.2) | proj  48.8( 23.0)  47.6( 23.9)  50.5( 22.3)  37.4( 29.3)  34.2( 30.2)
+reve_pretrained_offfilt_perchannel   plain  60.7( 18.0) | PCA+W  34.5( 29.0)  37.0( 26.7)  43.1( 25.9) | full-space  61.3( 18.0)  62.5( 17.8)  65.9( 15.8) | proj  62.6( 17.6)  61.2( 17.9)  65.7( 15.9)  63.7( 17.4)  60.8( 18.0)
+reve_pretrained_offfilt_mean         plain  45.1( 22.5) | PCA+W  42.9( 25.7)  48.3( 22.3)  51.1( 21.1) | full-space  53.2( 21.8)  56.1( 19.7)  57.2( 18.9) | proj  54.7( 20.2)  51.8( 22.2)  55.3( 20.1)  46.2( 23.9)  45.3( 22.6)
+reve_pretrained_perchannel           plain  46.1( 23.0) | PCA+W  24.7( 35.0)  28.9( 31.9)  35.0( 28.1) | full-space  48.5( 22.7)  53.0( 20.1)  57.0( 18.4) | proj  52.4( 20.1)  48.1( 22.3)  56.7( 18.7)  54.2( 18.7)  46.2( 23.0)
+ubm_base_random_perchannel           plain  30.3( 32.6) | PCA+W  33.1( 29.8)  33.0( 28.0)  33.9( 27.8) | full-space  40.0( 26.5)  40.6( 25.1)  43.3( 24.3) | proj  40.3( 25.0)  39.5( 26.5)  42.7( 24.1)  36.8( 28.9)  30.3( 32.6)
+ubm_base_random_mean                 plain  25.8( 34.6) | PCA+W  30.1( 29.5)  30.3( 28.5)  27.9( 29.7) | full-space  30.4( 29.0)  30.3( 28.5)  29.4( 29.5) | proj  28.9( 29.1)  29.4( 29.6)  26.9( 31.1)  16.4( 41.0)  25.9( 34.5)
+
+-- swu EC: full-space whitening, rank-1 by shrinkage. r = shrink towards the mean non-zero eigenvalue, d = towards the mean over all dimensions; oas = automatic; cv = chosen on held-out training people
+   ubm_base_pretrained_perchannel       within      r0.01: 76.4 r0.05: 76.4 r0.1: 76.4 r0.25: 76.3 d0.01: 76.3 d0.05: 76.3 d0.1: 76.3 d0.25: 76.3 oas: 76.3 cv: 76.4  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       same_day    r0.01: 77.7 r0.05: 77.6 r0.1: 77.5 r0.25: 77.1 d0.01: 77.7 d0.05: 77.7 d0.1: 77.7 d0.25: 77.7 oas: 77.7 cv: 77.5  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       cross_visit r0.01: 80.6 r0.05: 80.6 r0.1: 80.5 r0.25: 79.8 d0.01: 80.7 d0.05: 80.7 d0.1: 80.7 d0.25: 80.7 oas: 80.7 cv: 80.5  cv picks: r0.1x30, r0.25x3, r0.01x7
+   ubm_base_pretrained_mean             within      r0.01: 64.9 r0.05: 64.9 r0.1: 64.8 r0.25: 64.0 d0.01: 64.8 d0.05: 64.9 d0.1: 64.9 d0.25: 64.9 oas: 64.9 cv: 64.8  cv picks: r0.1x40
+   ubm_base_pretrained_mean             same_day    r0.01: 75.4 r0.05: 75.2 r0.1: 74.7 r0.25: 73.1 d0.01: 75.4 d0.05: 75.4 d0.1: 75.4 d0.25: 75.4 oas: 75.4 cv: 74.7  cv picks: r0.1x35, r0.25x3, r0.01x2
+   ubm_base_pretrained_mean             cross_visit r0.01: 76.5 r0.05: 76.8 r0.1: 76.9 r0.25: 75.4 d0.01: 76.3 d0.05: 76.4 d0.1: 76.5 d0.25: 76.6 oas: 76.6 cv: 76.7  cv picks: r0.1x22, r0.01x9, r0.25x6, d0.01x1, r0.05x1, d0.05x1
+   coh_complex_car                      within      r0.01: 80.4 r0.05: 80.8 r0.1: 81.3 r0.25: 81.8 d0.01: 80.3 d0.05: 80.3 d0.1: 80.3 d0.25: 80.3 oas: 80.4 cv: 81.3  cv picks: r0.1x40
+   coh_complex_car                      same_day    r0.01: 79.6 r0.05: 80.0 r0.1: 80.0 r0.25: 80.6 d0.01: 79.5 d0.05: 79.5 d0.1: 79.5 d0.25: 79.5 oas: 79.5 cv: 80.1  cv picks: r0.1x39, r0.25x1
+   coh_complex_car                      cross_visit r0.01: 84.2 r0.05: 84.3 r0.1: 84.3 r0.25: 84.0 d0.01: 84.2 d0.05: 84.2 d0.1: 84.2 d0.25: 84.2 oas: 84.2 cv: 84.1  cv picks: r0.25x6, r0.01x5, r0.1x28, r0.05x1
+   labram_pretrained_mean               within      r0.01: 56.3 r0.05: 57.8 r0.1: 58.4 r0.25: 59.0 d0.01: 55.5 d0.05: 56.5 d0.1: 57.0 d0.25: 58.2 oas: 58.1 cv: 58.1  cv picks: r0.1x36, r0.01x2, r0.25x2
+   labram_pretrained_mean               same_day    r0.01: 63.1 r0.05: 64.7 r0.1: 65.3 r0.25: 64.8 d0.01: 62.3 d0.05: 63.3 d0.1: 64.0 d0.25: 64.8 oas: 64.8 cv: 65.3  cv picks: r0.1x28, r0.05x2, d0.01x2, r0.25x6, r0.01x2
+   labram_pretrained_mean               cross_visit r0.01: 62.0 r0.05: 64.1 r0.1: 64.8 r0.25: 65.4 d0.01: 61.0 d0.05: 62.1 d0.1: 63.1 d0.25: 64.2 oas: 64.3 cv: 64.2  cv picks: r0.25x7, r0.1x20, r0.01x8, d0.05x1, r0.05x3, d0.1x1
+   reve_pretrained_offfilt_perchannel   within      r0.01: 61.1 r0.05: 61.2 r0.1: 61.3 r0.25: 61.4 d0.01: 61.0 d0.05: 61.0 d0.1: 61.0 d0.25: 61.0 oas: 61.0 cv: 61.3  cv picks: r0.1x40
+   reve_pretrained_offfilt_perchannel   same_day    r0.01: 62.3 r0.05: 62.3 r0.1: 62.5 r0.25: 62.7 d0.01: 62.2 d0.05: 62.2 d0.1: 62.2 d0.25: 62.2 oas: 62.2 cv: 62.5  cv picks: r0.1x40
+   reve_pretrained_offfilt_perchannel   cross_visit r0.01: 66.1 r0.05: 66.0 r0.1: 65.9 r0.25: 65.5 d0.01: 66.1 d0.05: 66.1 d0.1: 66.1 d0.25: 66.1 oas: 66.1 cv: 65.9  cv picks: d0.01x3, r0.1x28, r0.01x8, r0.25x1
+
+-- swu EC: geometry of the 20-dimensional subspaces (overlap = mean squared cosine of principal angles, 0..1; chance for random subspaces is about 20/D)
+   ubm_base_pretrained_perchannel       same-day~cross-visit 0.23 | same-day~within 0.20 | same-day~top-variance 0.23 | cross-visit~top-variance 0.36 | within~top-variance 0.17 | same-day~random 0.000 || share of held-out people's cross-visit change captured: same-day 17.0% within 15.1% cross-visit 20.1% top-variance 21.3% random  0.0%
+   ubm_base_pretrained_mean             same-day~cross-visit 0.54 | same-day~within 0.49 | same-day~top-variance 0.52 | cross-visit~top-variance 0.62 | within~top-variance 0.44 | same-day~random 0.026 || share of held-out people's cross-visit change captured: same-day 70.0% within 61.1% cross-visit 74.5% top-variance 74.7% random  2.6%
+   coh_complex_car                      same-day~cross-visit 0.35 | same-day~within 0.39 | same-day~top-variance 0.35 | cross-visit~top-variance 0.42 | within~top-variance 0.35 | same-day~random 0.003 || share of held-out people's cross-visit change captured: same-day 31.9% within 31.4% cross-visit 32.5% top-variance 35.8% random  0.3%
+   band_power_car                       same-day~cross-visit 0.46 | same-day~within 0.45 | same-day~top-variance 0.46 | cross-visit~top-variance 0.54 | within~top-variance 0.43 | same-day~random 0.066 || share of held-out people's cross-visit change captured: same-day 66.3% within 66.6% cross-visit 68.8% top-variance 69.4% random  6.4%
+   labram_pretrained_perchannel         same-day~cross-visit 0.22 | same-day~within 0.18 | same-day~top-variance 0.22 | cross-visit~top-variance 0.36 | within~top-variance 0.14 | same-day~random 0.002 || share of held-out people's cross-visit change captured: same-day 15.3% within 12.6% cross-visit 18.6% top-variance 21.2% random  0.2%
+   labram_pretrained_mean               same-day~cross-visit 0.62 | same-day~within 0.57 | same-day~top-variance 0.61 | cross-visit~top-variance 0.66 | within~top-variance 0.56 | same-day~random 0.101 || share of held-out people's cross-visit change captured: same-day 76.0% within 71.4% cross-visit 78.6% top-variance 80.0% random  9.9%
+   reve_pretrained_offfilt_perchannel   same-day~cross-visit 0.18 | same-day~within 0.18 | same-day~top-variance 0.18 | cross-visit~top-variance 0.33 | within~top-variance 0.10 | same-day~random 0.001 || share of held-out people's cross-visit change captured: same-day  8.9% within  6.7% cross-visit 10.5% top-variance 10.7% random  0.1%
+   reve_pretrained_offfilt_mean         same-day~cross-visit 0.50 | same-day~within 0.46 | same-day~top-variance 0.45 | cross-visit~top-variance 0.57 | within~top-variance 0.34 | same-day~random 0.038 || share of held-out people's cross-visit change captured: same-day 50.3% within 39.0% cross-visit 57.3% top-variance 58.6% random  3.8%
+
+-- swu EC: paired tests over people (points)
+   UBM per-electrode: full-space within-recording matcher vs plain                                        +5.3 [  +2.5,   +8.2] p=0.0006
+   UBM per-electrode: PCA+whitening within-recording matcher vs plain                                    -22.5 [ -28.6,  -16.3] p=0.0001
+   UBM per-electrode: full-space same-day vs within-recording matcher                                     +1.2 [  -1.4,   +3.6] p=0.3777
+   UBM per-electrode: full-space cross-visit vs same-day matcher                                          +3.0 [  +0.1,   +6.1] p=0.0561
+   UBM per-electrode: full-space same-day matcher vs 20 same-day dirs removed                             -0.0 [  -0.6,   +0.6] p=0.9677
+   UBM per-electrode: full-space same-day matcher vs PCA+whitening same-day                              +18.2 [ +13.7,  +23.0] p=0.0001
+   UBM averaged: full-space same-day matcher vs PCA+whitening same-day                                    +4.9 [  +3.2,   +6.6] p=0.0001
+   UBM averaged: full-space same-day matcher vs 20 same-day dirs removed                                  -0.1 [  -1.5,   +1.3] p=0.9304
+   phase coupling: full-space within-recording matcher vs plain                                           +5.5 [  +2.6,   +8.8] p=0.0002
+   UBM per-electrode vs phase coupling (both full-space same-day matcher)                                 -2.5 [  -9.4,   +4.2] p=0.4757
+   UBM per-electrode vs phase coupling, false rejects at the EER threshold (20 dirs; negative = UBM better)   -0.4 [  -6.9,   +6.0] p=0.9230
+
+-- swu EC: score fusion of UBM per-electrode + phase coupling (+ band power). rank-1 / rank-5 / EER; then paired gain of the 50/50 fusion over each single method
+   [plain             ] UBM  71.1/ 93.9/14.0 | phase  75.9/ 95.6/13.5 | 50/50  83.6/ 97.0/ 9.4 | weight picked on training people  83.5/ 97.1/ 9.5 (mean weight on UBM 0.49) | three-way  81.8/ 97.0/11.0
+        50/50 vs UBM:  +12.6 [  +8.5,  +16.8] p=0.0001 | vs phase coupling:   +7.8 [  +3.9,  +12.0] p=0.0003 | three-way vs 50/50:   -1.8 [  -3.7,   -0.0] p=0.0663
+   [drift_m20         ] UBM  77.5/ 95.6/12.0 | phase  80.2/ 95.0/12.3 | 50/50  86.3/ 97.6/ 9.1 | weight picked on training people  85.8/ 97.4/ 9.4 (mean weight on UBM 0.48) | three-way  85.8/ 97.1/ 9.2
+        50/50 vs UBM:   +8.7 [  +4.7,  +12.9] p=0.0001 | vs phase coupling:   +6.0 [  +2.8,   +9.5] p=0.0009 | three-way vs 50/50:   -0.5 [  -1.5,   +0.5] p=0.3764
+   [pca_m20           ] UBM  76.1/ 96.0/11.8 | phase  78.9/ 96.1/12.2 | 50/50  87.2/ 97.8/ 8.8 | weight picked on training people  87.2/ 98.0/ 8.6 (mean weight on UBM 0.49) | three-way  86.9/ 97.5/ 8.9
+        50/50 vs UBM:  +11.1 [  +7.7,  +14.9] p=0.0001 | vs phase coupling:   +8.3 [  +5.0,  +11.7] p=0.0001 | three-way vs 50/50:   -0.3 [  -2.0,   +1.4] p=0.7439
+   [same_day|amb_r0.1 ] UBM  77.5/ 95.6/12.2 | phase  80.0/ 94.8/12.4 | 50/50  86.1/ 97.7/ 9.2 | weight picked on training people  85.4/ 97.4/ 9.6 (mean weight on UBM 0.48) | three-way  85.8/ 97.1/ 9.1
+        50/50 vs UBM:   +8.6 [  +4.6,  +12.9] p=0.0001 | vs phase coupling:   +6.1 [  +2.7,   +9.6] p=0.0008 | three-way vs 50/50:   -0.3 [  -1.2,   +0.8] p=0.6359
+
+== swu EO: ACROSS VISITS. rank-1 / rank-5 / equal error rate (EER, lower is better) / ROC-AUC / true accepts at 1% false accepts
+                                     within-rec r1 EER | plain: r1 r5 EER AUC TAR | 20 same-day dirs removed: r1 r5 EER AUC TAR | cross-state r1 (Dortmund)
+band_power_car                        94.9   5.9 |  51.4  84.9  22.7  85.2  19.9 |  66.6  91.9  16.8  91.6  42.7
+connectivity_car                      99.9   0.6 |  43.0  74.1  28.6  79.7  22.5 |  60.7  88.6  18.6  89.8  34.6
+coh_complex_car                       97.2   3.3 |  52.2  83.9  22.5  85.9  27.3 |  60.0  88.2  19.8  88.9  36.5
+ubm_tiny_pretrained_perchannel       100.0   0.0 |  58.2  90.8  17.7  90.5  30.6 |  66.4  93.8  15.2  92.8  43.3
+ubm_tiny_pretrained_mean              97.6   3.6 |  40.1  75.4  28.4  80.4  16.5 |  45.7  85.4  22.4  86.2  21.4
+ubm_small_pretrained_perchannel      100.0   0.0 |  59.6  91.6  18.5  90.5  34.1 |  65.8  94.8  14.9  93.1  43.9
+ubm_small_pretrained_mean             99.2   1.5 |  43.6  79.0  26.7  82.5  17.5 |  56.0  90.6  18.5  89.6  29.7
+ubm_base_pretrained_perchannel       100.0   0.0 |  66.3  94.5  15.7  92.8  41.0 |  73.4  96.5  12.2  94.9  52.3
+ubm_base_pretrained_mean              99.4   1.2 |  50.0  87.0  22.3  87.4  26.0 |  66.2  94.3  14.8  92.8  38.6
+labram_pretrained_perchannel         100.0   0.2 |  53.8  86.5  20.7  87.2  24.6 |  65.6  92.4  16.0  92.2  40.5
+labram_pretrained_mean                95.8   4.0 |  37.5  74.5  28.2  78.8  16.0 |  53.3  88.0  20.4  88.5  30.4
+cbramod_pretrained_perchannel         99.7   2.0 |  36.4  72.4  29.0  77.1   9.3 |  47.8  84.1  22.8  86.0  22.3
+cbramod_pretrained_mean               88.1   9.3 |  27.6  60.0  37.2  69.0   6.0 |  41.7  81.1  24.7  83.6  18.8
+reve_pretrained_offfilt_perchannel   100.0   0.0 |  60.5  92.3  18.3  90.8  35.8 |  63.4  92.1  16.9  91.5  43.7
+reve_pretrained_offfilt_mean          99.1   1.8 |  43.8  84.4  23.7  84.7  19.6 |  49.8  83.8  22.7  85.5  25.4
+reve_pretrained_perchannel            99.8   0.0 |  48.3  82.3  23.2  84.9  18.2 |  52.2  86.1  20.9  87.7  28.6
+ubm_base_random_perchannel            66.3  20.5 |  22.5  55.8  38.6  63.5   2.0 |  30.5  70.2  30.4  76.2   9.3
+ubm_base_random_mean                  40.8  26.5 |  18.8  53.1  39.8  62.6   1.6 |  21.6  60.9  35.4  70.6   8.7
+
+-- swu EO: matchers, rank-1 (EER). PCA+whitening as in version 2 [within / same-day / cross-visit]; EXACT full-space whitening, shrinkage 0.1 [within / same-day / cross-visit]; hard projection of 20 directions [same-day=NAP / within-recording / cross-visit / top-variance / random]
+band_power_car                       plain  51.4( 22.7) | PCA+W  53.8( 22.0)  61.4( 17.0)  60.9( 17.5) | full-space  60.5( 19.4)  67.5( 15.9)  67.0( 16.1) | proj  66.6( 16.8)  59.6( 19.9)  65.2( 17.0)  58.2( 21.3)  51.1( 22.6)
+connectivity_car                     plain  43.0( 28.6) | PCA+W  34.7( 29.6)  39.1( 27.2)  47.2( 24.6) | full-space  50.5( 24.8)  60.1( 18.5)  63.1( 18.3) | proj  60.7( 18.6)  50.5( 24.5)  63.1( 18.3)  62.3( 19.0)  43.0( 28.6)
+coh_complex_car                      plain  52.2( 22.5) | PCA+W  33.2( 30.4)  35.7( 27.4)  43.9( 24.6) | full-space  55.8( 21.0)  60.9( 19.4)  62.3( 18.5) | proj  60.0( 19.8)  55.5( 21.3)  61.2( 19.2)  60.2( 21.3)  52.3( 22.5)
+ubm_tiny_pretrained_perchannel       plain  58.2( 17.7) | PCA+W  42.9( 23.5)  44.5( 23.5)  50.2( 19.1) | full-space  65.5( 15.8)  66.2( 15.2)  71.0( 14.1) | proj  66.4( 15.2)  66.1( 15.6)  70.6( 14.0)  65.8( 16.4)  58.2( 17.7)
+ubm_tiny_pretrained_mean             plain  40.1( 28.4) | PCA+W  50.4( 22.8)  46.4( 21.9)  51.2( 21.2) | full-space  54.0( 21.4)  50.4( 20.4)  55.5( 19.7) | proj  45.7( 22.4)  51.5( 22.9)  50.7( 21.9)  33.8( 29.1)  40.0( 28.4)
+ubm_small_pretrained_perchannel      plain  59.6( 18.5) | PCA+W  41.3( 24.4)  42.0( 24.1)  49.6( 19.8) | full-space  65.4( 16.0)  66.4( 14.8)  71.5( 13.9) | proj  65.8( 14.9)  65.7( 16.0)  71.0( 13.7)  66.2( 16.0)  59.5( 18.5)
+ubm_small_pretrained_mean            plain  43.6( 26.7) | PCA+W  49.0( 23.6)  52.0( 19.8)  56.8( 18.2) | full-space  54.0( 21.4)  58.1( 17.8)  61.9( 16.8) | proj  56.0( 18.5)  52.3( 22.6)  59.0( 17.5)  47.7( 23.0)  43.3( 26.7)
+ubm_base_pretrained_perchannel       plain  66.3( 15.7) | PCA+W  47.1( 21.3)  50.1( 20.4)  60.0( 16.0) | full-space  71.6( 13.4)  73.6( 12.5)  78.4( 11.3) | proj  73.4( 12.2)  71.0( 13.8)  78.2( 11.3)  72.0( 14.3)  66.3( 15.7)
+ubm_base_pretrained_mean             plain  50.0( 22.3) | PCA+W  53.7( 20.9)  60.9( 16.0)  67.3( 15.2) | full-space  59.1( 18.4)  66.9( 14.4)  72.0( 12.8) | proj  66.2( 14.8)  57.4( 18.7)  71.7( 13.3)  57.7( 18.9)  50.1( 22.2)
+labram_pretrained_perchannel         plain  53.8( 20.7) | PCA+W  38.2( 25.4)  42.7( 24.8)  51.6( 19.7) | full-space  59.6( 18.2)  65.4( 15.9)  69.4( 13.7) | proj  65.6( 16.0)  59.9( 18.2)  69.9( 13.6)  65.6( 16.3)  53.8( 20.7)
+labram_pretrained_mean               plain  37.5( 28.2) | PCA+W  47.2( 25.0)  53.3( 20.5)  58.8( 17.7) | full-space  50.1( 23.3)  55.7( 19.5)  61.3( 17.2) | proj  53.3( 20.4)  48.1( 24.5)  57.2( 18.5)  41.0( 27.7)  37.4( 28.1)
+cbramod_pretrained_perchannel        plain  36.4( 29.0) | PCA+W  32.2( 27.9)  36.9( 27.1)  38.9( 24.9) | full-space  41.5( 24.8)  47.4( 22.8)  51.0( 20.6) | proj  47.8( 22.8)  42.3( 24.9)  51.2( 20.1)  45.0( 24.4)  36.4( 29.0)
+cbramod_pretrained_mean              plain  27.6( 37.2) | PCA+W  37.5( 28.7)  39.5( 25.3)  44.2( 22.7) | full-space  38.2( 28.5)  41.3( 24.6)  44.6( 22.4) | proj  41.7( 24.7)  38.7( 27.3)  42.0( 23.8)  24.5( 33.5)  27.6( 37.0)
+reve_pretrained_offfilt_perchannel   plain  60.5( 18.3) | PCA+W  31.6( 28.9)  31.3( 28.2)  38.7( 24.3) | full-space  61.7( 17.5)  63.5( 16.8)  67.2( 15.3) | proj  63.4( 16.9)  61.6( 17.3)  66.7( 15.6)  62.6( 17.3)  60.5( 18.2)
+reve_pretrained_offfilt_mean         plain  43.8( 23.7) | PCA+W  39.1( 25.4)  44.2( 24.5)  45.7( 22.8) | full-space  48.2( 21.2)  51.5( 21.8)  52.1( 20.0) | proj  49.8( 22.7)  47.2( 22.2)  49.7( 21.2)  39.6( 24.8)  43.7( 23.7)
+reve_pretrained_perchannel           plain  48.3( 23.2) | PCA+W  24.3( 34.1)  24.6( 33.8)  31.6( 28.1) | full-space  51.5( 22.2)  52.9( 20.9)  58.7( 18.9) | proj  52.2( 20.9)  51.5( 22.3)  58.5( 19.0)  53.8( 20.2)  48.2( 23.2)
+ubm_base_random_perchannel           plain  22.5( 38.6) | PCA+W  25.0( 33.5)  24.4( 33.8)  25.7( 32.5) | full-space  29.1( 32.7)  30.3( 30.4)  32.8( 28.9) | proj  30.5( 30.4)  29.1( 32.5)  32.6( 28.9)  28.6( 33.8)  22.5( 38.6)
+ubm_base_random_mean                 plain  18.8( 39.8) | PCA+W  24.1( 34.9)  21.8( 35.7)  22.0( 34.9) | full-space  23.1( 34.7)  22.6( 35.2)  22.2( 34.4) | proj  21.6( 35.4)  23.1( 34.7)  20.3( 36.5)  13.3( 44.3)  18.9( 39.8)
+
+-- swu EO: full-space whitening, rank-1 by shrinkage. r = shrink towards the mean non-zero eigenvalue, d = towards the mean over all dimensions; oas = automatic; cv = chosen on held-out training people
+   ubm_base_pretrained_perchannel       within      r0.01: 71.6 r0.05: 71.7 r0.1: 71.6 r0.25: 71.3 d0.01: 71.5 d0.05: 71.5 d0.1: 71.5 d0.25: 71.5 oas: 71.5 cv: 71.6  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       same_day    r0.01: 73.8 r0.05: 73.6 r0.1: 73.6 r0.25: 73.4 d0.01: 73.8 d0.05: 73.8 d0.1: 73.8 d0.25: 73.8 oas: 73.8 cv: 73.6  cv picks: r0.1x40
+   ubm_base_pretrained_perchannel       cross_visit r0.01: 78.5 r0.05: 78.5 r0.1: 78.4 r0.25: 77.8 d0.01: 78.5 d0.05: 78.5 d0.1: 78.5 d0.25: 78.5 oas: 78.5 cv: 78.3  cv picks: r0.1x28, r0.25x7, r0.01x5
+   ubm_base_pretrained_mean             within      r0.01: 59.7 r0.05: 59.5 r0.1: 59.1 r0.25: 58.2 d0.01: 59.7 d0.05: 59.7 d0.1: 59.7 d0.25: 59.7 oas: 59.6 cv: 59.1  cv picks: r0.1x40
+   ubm_base_pretrained_mean             same_day    r0.01: 66.9 r0.05: 67.2 r0.1: 66.9 r0.25: 65.3 d0.01: 66.6 d0.05: 66.7 d0.1: 66.9 d0.25: 67.1 oas: 67.0 cv: 67.0  cv picks: r0.1x30, r0.01x7, r0.25x3
+   ubm_base_pretrained_mean             cross_visit r0.01: 70.8 r0.05: 71.8 r0.1: 72.0 r0.25: 70.8 d0.01: 70.1 d0.05: 70.3 d0.1: 70.5 d0.25: 71.1 oas: 71.0 cv: 70.9  cv picks: r0.1x21, r0.01x9, r0.25x4, d0.01x4, d0.25x1, r0.05x1
+   coh_complex_car                      within      r0.01: 55.9 r0.05: 55.9 r0.1: 55.8 r0.25: 55.7 d0.01: 55.7 d0.05: 55.8 d0.1: 55.8 d0.25: 55.8 oas: 55.8 cv: 55.8  cv picks: r0.1x40
+   coh_complex_car                      same_day    r0.01: 60.9 r0.05: 61.0 r0.1: 60.9 r0.25: 60.1 d0.01: 60.8 d0.05: 60.8 d0.1: 60.8 d0.25: 60.8 oas: 60.8 cv: 60.9  cv picks: r0.1x30, r0.01x9, r0.25x1
+   coh_complex_car                      cross_visit r0.01: 62.7 r0.05: 62.5 r0.1: 62.3 r0.25: 61.3 d0.01: 62.8 d0.05: 62.7 d0.1: 62.7 d0.25: 62.7 oas: 62.7 cv: 62.4  cv picks: r0.1x30, r0.01x8, r0.05x1, r0.25x1
+   labram_pretrained_mean               within      r0.01: 47.1 r0.05: 48.5 r0.1: 50.1 r0.25: 49.9 d0.01: 46.5 d0.05: 47.2 d0.1: 47.9 d0.25: 49.0 oas: 49.8 cv: 50.0  cv picks: r0.1x37, r0.01x2, r0.25x1
+   labram_pretrained_mean               same_day    r0.01: 53.9 r0.05: 55.6 r0.1: 55.7 r0.25: 54.8 d0.01: 52.8 d0.05: 54.1 d0.1: 54.7 d0.25: 55.4 oas: 55.3 cv: 55.1  cv picks: r0.1x21, r0.25x15, d0.1x2, r0.01x2
+   labram_pretrained_mean               cross_visit r0.01: 56.5 r0.05: 60.3 r0.1: 61.3 r0.25: 60.3 d0.01: 54.6 d0.05: 56.9 d0.1: 58.5 d0.25: 60.8 oas: 60.2 cv: 60.7  cv picks: r0.1x23, d0.01x1, r0.25x7, r0.01x6, r0.05x2, d0.1x1
+   reve_pretrained_offfilt_perchannel   within      r0.01: 61.6 r0.05: 61.7 r0.1: 61.7 r0.25: 61.6 d0.01: 61.6 d0.05: 61.6 d0.1: 61.6 d0.25: 61.6 oas: 61.6 cv: 61.7  cv picks: r0.1x40
+   reve_pretrained_offfilt_perchannel   same_day    r0.01: 63.4 r0.05: 63.4 r0.1: 63.5 r0.25: 63.4 d0.01: 63.4 d0.05: 63.4 d0.1: 63.4 d0.25: 63.4 oas: 63.4 cv: 63.5  cv picks: r0.1x40
+   reve_pretrained_offfilt_perchannel   cross_visit r0.01: 67.6 r0.05: 67.3 r0.1: 67.2 r0.25: 66.5 d0.01: 67.6 d0.05: 67.6 d0.1: 67.6 d0.25: 67.6 oas: 67.6 cv: 67.0  cv picks: r0.1x32, r0.25x4, r0.01x4
+
+-- swu EO: geometry of the 20-dimensional subspaces (overlap = mean squared cosine of principal angles, 0..1; chance for random subspaces is about 20/D)
+   ubm_base_pretrained_perchannel       same-day~cross-visit 0.27 | same-day~within 0.16 | same-day~top-variance 0.29 | cross-visit~top-variance 0.38 | within~top-variance 0.14 | same-day~random 0.000 || share of held-out people's cross-visit change captured: same-day 18.9% within 11.8% cross-visit 20.3% top-variance 21.8% random  0.0%
+   ubm_base_pretrained_mean             same-day~cross-visit 0.57 | same-day~within 0.43 | same-day~top-variance 0.56 | cross-visit~top-variance 0.63 | within~top-variance 0.40 | same-day~random 0.026 || share of held-out people's cross-visit change captured: same-day 70.1% within 56.7% cross-visit 73.9% top-variance 74.1% random  2.6%
+   coh_complex_car                      same-day~cross-visit 0.36 | same-day~within 0.35 | same-day~top-variance 0.38 | cross-visit~top-variance 0.41 | within~top-variance 0.29 | same-day~random 0.003 || share of held-out people's cross-visit change captured: same-day 30.6% within 25.4% cross-visit 30.0% top-variance 32.9% random  0.3%
+   band_power_car                       same-day~cross-visit 0.50 | same-day~within 0.43 | same-day~top-variance 0.52 | cross-visit~top-variance 0.56 | within~top-variance 0.42 | same-day~random 0.066 || share of held-out people's cross-visit change captured: same-day 69.8% within 63.9% cross-visit 68.4% top-variance 70.6% random  6.4%
+   labram_pretrained_perchannel         same-day~cross-visit 0.25 | same-day~within 0.15 | same-day~top-variance 0.28 | cross-visit~top-variance 0.37 | within~top-variance 0.10 | same-day~random 0.002 || share of held-out people's cross-visit change captured: same-day 18.8% within 10.9% cross-visit 21.4% top-variance 23.5% random  0.2%
+   labram_pretrained_mean               same-day~cross-visit 0.65 | same-day~within 0.55 | same-day~top-variance 0.65 | cross-visit~top-variance 0.68 | within~top-variance 0.53 | same-day~random 0.099 || share of held-out people's cross-visit change captured: same-day 80.6% within 72.6% cross-visit 82.7% top-variance 83.2% random 10.0%
+   reve_pretrained_offfilt_perchannel   same-day~cross-visit 0.19 | same-day~within 0.12 | same-day~top-variance 0.24 | cross-visit~top-variance 0.34 | within~top-variance 0.06 | same-day~random 0.001 || share of held-out people's cross-visit change captured: same-day  8.7% within  5.0% cross-visit  9.8% top-variance 10.2% random  0.1%
+   reve_pretrained_offfilt_mean         same-day~cross-visit 0.49 | same-day~within 0.40 | same-day~top-variance 0.50 | cross-visit~top-variance 0.57 | within~top-variance 0.28 | same-day~random 0.039 || share of held-out people's cross-visit change captured: same-day 50.0% within 35.2% cross-visit 55.4% top-variance 57.0% random  3.8%
+
+-- swu EO: paired tests over people (points)
+   UBM per-electrode: full-space within-recording matcher vs plain                                        +5.4 [  +3.0,   +7.9] p=0.0002
+   UBM per-electrode: PCA+whitening within-recording matcher vs plain                                    -19.2 [ -26.0,  -12.7] p=0.0001
+   UBM per-electrode: full-space same-day vs within-recording matcher                                     +2.0 [  -1.1,   +5.1] p=0.2149
+   UBM per-electrode: full-space cross-visit vs same-day matcher                                          +4.7 [  +2.2,   +7.7] p=0.0003
+   UBM per-electrode: full-space same-day matcher vs 20 same-day dirs removed                             +0.3 [  -0.5,   +1.1] p=0.5100
+   UBM per-electrode: full-space same-day matcher vs PCA+whitening same-day                              +23.6 [ +18.6,  +28.8] p=0.0001
+   UBM averaged: full-space same-day matcher vs PCA+whitening same-day                                    +5.9 [  +4.6,   +7.4] p=0.0001
+   UBM averaged: full-space same-day matcher vs 20 same-day dirs removed                                  +0.7 [  -0.5,   +1.8] p=0.2679
+   phase coupling: full-space within-recording matcher vs plain                                           +3.6 [  +0.6,   +6.4] p=0.0193
+   UBM per-electrode vs phase coupling (both full-space same-day matcher)                                +12.7 [  +5.3,  +19.8] p=0.0006
+   UBM per-electrode vs phase coupling, false rejects at the EER threshold (20 dirs; negative = UBM better)   -7.6 [ -14.0,   -1.1] p=0.0267
+
+-- swu EO: score fusion of UBM per-electrode + phase coupling (+ band power). rank-1 / rank-5 / EER; then paired gain of the 50/50 fusion over each single method
+   [plain             ] UBM  66.3/ 94.5/15.7 | phase  52.2/ 83.9/22.5 | 50/50  70.1/ 94.7/14.1 | weight picked on training people  70.4/ 95.5/13.7 (mean weight on UBM 0.65) | three-way  71.6/ 95.1/12.9
+        50/50 vs UBM:   +3.9 [  -0.8,   +8.6] p=0.1136 | vs phase coupling:  +17.9 [ +13.7,  +22.3] p=0.0001 | three-way vs 50/50:   +1.5 [  -0.8,   +3.9] p=0.2104
+   [drift_m20         ] UBM  73.4/ 96.5/12.2 | phase  60.0/ 88.2/19.8 | 50/50  78.2/ 96.9/11.6 | weight picked on training people  78.3/ 97.4/11.5 (mean weight on UBM 0.68) | three-way  80.1/ 97.8/11.3
+        50/50 vs UBM:   +4.8 [  +0.9,   +8.9] p=0.0207 | vs phase coupling:  +18.2 [ +14.1,  +22.5] p=0.0001 | three-way vs 50/50:   +1.9 [  -0.0,   +3.6] p=0.0497
+   [pca_m20           ] UBM  72.0/ 95.8/14.3 | phase  60.2/ 86.4/21.3 | 50/50  76.7/ 95.6/12.5 | weight picked on training people  76.3/ 95.6/12.5 (mean weight on UBM 0.53) | three-way  76.2/ 95.2/13.6
+        50/50 vs UBM:   +4.7 [  +0.7,   +8.9] p=0.0293 | vs phase coupling:  +16.4 [ +12.6,  +20.4] p=0.0001 | three-way vs 50/50:   -0.4 [  -2.5,   +1.5] p=0.7001
+   [same_day|amb_r0.1 ] UBM  73.6/ 96.4/12.5 | phase  60.9/ 88.7/19.4 | 50/50  78.2/ 96.6/11.7 | weight picked on training people  78.5/ 97.1/11.4 (mean weight on UBM 0.72) | three-way  79.6/ 97.8/11.2
+        50/50 vs UBM:   +4.6 [  +0.7,   +8.8] p=0.0366 | vs phase coupling:  +17.3 [ +13.1,  +21.6] p=0.0001 | three-way vs 50/50:   +1.4 [  -0.5,   +3.1] p=0.1380
+
+################ Dortmund: are men recognised better than women, or is it the gallery? (130 women, 78 men)
+   columns: original galleries (52, about 32 women + 20 men) | sex-balanced galleries (same number of women and men) | same-sex galleries of equal size | EER women/men vs all impostors | EER women/men vs same-sex impostors
+   EC plain     band_power_car                       W  59.9 M  61.3 gap  +1.4 p=0.746 | W  62.9 M  63.2 gap  +0.3 p=0.944 | W  68.8 M  68.9 gap  +0.0 p=0.997 | 17.3/16.1 | 17.8/16.5
+   EC plain     connectivity_car                     W  71.4 M  80.1 gap  +8.8 p=0.025 | W  73.8 M  81.5 gap  +7.6 p=0.036 | W  80.2 M  84.6 gap  +4.4 p=0.186 | 11.2/ 8.3 | 11.4/ 9.1
+   EC plain     coh_complex_car                      W  78.4 M  76.3 gap  -2.1 p=0.565 | W  80.2 M  77.7 gap  -2.5 p=0.479 | W  84.3 M  81.2 gap  -3.1 p=0.298 |  9.3/10.3 |  9.3/11.0
+   EC plain     ubm_base_pretrained_perchannel       W  73.6 M  77.6 gap  +4.0 p=0.291 | W  76.8 M  79.1 gap  +2.3 p=0.520 | W  82.5 M  82.5 gap  -0.0 p=0.994 | 13.0/11.0 | 13.8/11.7
+   EC plain     labram_pretrained_perchannel         W  68.3 M  67.1 gap  -1.2 p=0.786 | W  71.3 M  69.0 gap  -2.3 p=0.564 | W  77.7 M  73.4 gap  -4.3 p=0.218 | 12.1/11.6 | 12.4/12.7
+   EC plain     cbramod_pretrained_perchannel        W  60.2 M  57.6 gap  -2.6 p=0.541 | W  63.4 M  60.1 gap  -3.3 p=0.440 | W  70.0 M  67.3 gap  -2.8 p=0.474 | 14.1/16.3 | 14.6/16.9
+   EC plain     reve_pretrained_offfilt_perchannel   W  53.5 M  69.1 gap +15.5 p=0.001 | W  58.2 M  70.6 gap +12.4 p=0.002 | W  65.5 M  73.6 gap  +8.1 p=0.043 | 18.3/13.0 | 19.1/14.9
+   EC drift_m20 band_power_car                       W  80.9 M  81.7 gap  +0.8 p=0.812 | W  82.8 M  83.2 gap  +0.4 p=0.898 | W  86.6 M  86.5 gap  -0.1 p=0.967 |  8.4/ 7.7 |  8.7/ 8.3
+   EC drift_m20 connectivity_car                     W  81.4 M  91.1 gap  +9.7 p=0.004 | W  83.3 M  91.9 gap  +8.6 p=0.007 | W  87.0 M  93.7 gap  +6.7 p=0.019 |  8.3/ 4.8 |  8.5/ 5.7
+   EC drift_m20 coh_complex_car                      W  87.1 M  90.5 gap  +3.4 p=0.238 | W  88.3 M  91.3 gap  +3.0 p=0.280 | W  91.1 M  92.8 gap  +1.7 p=0.486 |  6.7/ 4.9 |  6.8/ 5.4
+   EC drift_m20 ubm_base_pretrained_perchannel       W  86.0 M  90.0 gap  +4.1 p=0.158 | W  87.8 M  90.8 gap  +3.0 p=0.269 | W  91.3 M  92.5 gap  +1.1 p=0.607 |  6.0/ 5.2 |  6.3/ 6.0
+   EC drift_m20 labram_pretrained_perchannel         W  79.9 M  82.3 gap  +2.3 p=0.488 | W  82.4 M  83.8 gap  +1.4 p=0.656 | W  87.2 M  86.9 gap  -0.4 p=0.869 |  7.0/ 6.7 |  7.3/ 7.6
+   EC drift_m20 cbramod_pretrained_perchannel        W  74.5 M  72.0 gap  -2.5 p=0.524 | W  77.3 M  74.3 gap  -3.0 p=0.395 | W  82.4 M  79.5 gap  -2.9 p=0.350 |  9.4/10.1 |  9.8/10.8
+   EC drift_m20 reve_pretrained_offfilt_perchannel   W  59.4 M  79.5 gap +20.1 p=0.000 | W  64.2 M  80.6 gap +16.5 p=0.000 | W  70.0 M  83.3 gap +13.3 p=0.001 | 13.1/ 8.2 | 14.0/10.4
+   EO plain     band_power_car                       W  46.7 M  51.1 gap  +4.4 p=0.271 | W  49.7 M  53.6 gap  +3.9 p=0.347 | W  56.0 M  60.0 gap  +4.0 p=0.325 | 20.6/18.9 | 21.1/19.4
+   EO plain     connectivity_car                     W  50.2 M  67.4 gap +17.1 p=0.000 | W  53.3 M  68.9 gap +15.6 p=0.001 | W  61.6 M  72.6 gap +10.9 p=0.010 | 19.8/14.3 | 19.8/15.1
+   EO plain     coh_complex_car                      W  60.8 M  70.5 gap  +9.7 p=0.013 | W  63.9 M  72.3 gap  +8.5 p=0.029 | W  71.2 M  76.7 gap  +5.5 p=0.111 | 13.9/12.0 | 14.0/12.9
+   EO plain     ubm_base_pretrained_perchannel       W  64.3 M  74.9 gap +10.6 p=0.007 | W  67.5 M  76.3 gap  +8.8 p=0.021 | W  73.6 M  78.9 gap  +5.3 p=0.141 | 16.5/10.6 | 17.5/11.7
+   EO plain     labram_pretrained_perchannel         W  53.9 M  62.3 gap  +8.4 p=0.042 | W  57.3 M  64.6 gap  +7.3 p=0.085 | W  64.2 M  69.3 gap  +5.0 p=0.221 | 17.3/13.3 | 17.8/14.5
+   EO plain     cbramod_pretrained_perchannel        W  42.0 M  51.0 gap  +9.1 p=0.047 | W  45.5 M  53.6 gap  +8.1 p=0.060 | W  52.5 M  60.7 gap  +8.2 p=0.063 | 21.3/18.7 | 22.1/19.2
+   EO plain     reve_pretrained_offfilt_perchannel   W  50.3 M  71.2 gap +20.9 p=0.000 | W  55.2 M  72.7 gap +17.5 p=0.000 | W  62.5 M  75.3 gap +12.8 p=0.002 | 18.8/10.7 | 19.6/13.0
+   EO drift_m20 band_power_car                       W  70.9 M  76.2 gap  +5.2 p=0.194 | W  73.3 M  77.7 gap  +4.3 p=0.253 | W  78.0 M  81.8 gap  +3.8 p=0.261 | 11.3/ 9.7 | 11.8/10.5
+   EO drift_m20 connectivity_car                     W  70.3 M  89.5 gap +19.2 p=0.000 | W  73.4 M  90.3 gap +16.9 p=0.000 | W  78.3 M  92.0 gap +13.7 p=0.000 | 11.5/ 5.2 | 11.9/ 5.9
+   EO drift_m20 coh_complex_car                      W  74.9 M  84.1 gap  +9.3 p=0.011 | W  77.3 M  85.1 gap  +7.8 p=0.024 | W  82.2 M  87.5 gap  +5.3 p=0.069 |  9.6/ 7.2 |  9.9/ 8.0
+   EO drift_m20 ubm_base_pretrained_perchannel       W  79.9 M  89.3 gap  +9.4 p=0.004 | W  82.6 M  90.0 gap  +7.4 p=0.017 | W  86.7 M  91.2 gap  +4.5 p=0.094 |  7.0/ 5.5 |  7.5/ 6.4
+   EO drift_m20 labram_pretrained_perchannel         W  71.5 M  81.0 gap  +9.5 p=0.015 | W  74.6 M  82.4 gap  +7.8 p=0.027 | W  79.9 M  85.2 gap  +5.3 p=0.124 | 10.0/ 7.2 | 10.6/ 8.2
+   EO drift_m20 cbramod_pretrained_perchannel        W  61.7 M  71.0 gap  +9.4 p=0.022 | W  65.6 M  73.2 gap  +7.6 p=0.069 | W  71.7 M  78.4 gap  +6.7 p=0.069 | 12.4/10.4 | 13.2/10.8
+   EO drift_m20 reve_pretrained_offfilt_perchannel   W  54.0 M  80.5 gap +26.5 p=0.000 | W  58.5 M  81.8 gap +23.3 p=0.000 | W  64.7 M  84.7 gap +20.1 p=0.000 | 14.7/ 6.1 | 15.6/ 8.3
+
+################ Dortmund: loud people removed (179 people, gallery 44) vs everyone at the same gallery size (208 people, gallery 44). rank-1 (EER)
+   EC band_power_car                       plain: all52  60.5 all44  61.6(16.7) clean44  63.1(15.6) | drift_m20: all52  81.2 all44  82.2( 8.2) clean44  82.9( 8.2) | pca_m20: all52  74.4 all44  75.9(10.3) clean44  77.2( 9.0) | xdrift_m20: all52  80.9 all44  81.9( 8.3) clean44  84.0( 8.1) | same_day|amb_r0.1: all52  84.1 all44  85.0( 7.5) clean44  85.6( 7.5)
+   EC connectivity_car                     plain: all52  74.7 all44  76.1(10.5) clean44  77.4( 9.7) | drift_m20: all52  85.0 all44  86.0( 6.9) clean44  88.0( 6.1) | pca_m20: all52  80.3 all44  81.6( 8.5) clean44  83.4( 7.6) | xdrift_m20: all52  86.1 all44  86.9( 6.6) clean44  88.8( 5.8) | same_day|amb_r0.1: all52  84.5 all44  85.4( 7.0) clean44  87.4( 6.3)
+   EC coh_complex_car                      plain: all52  77.6 all44  78.8( 9.7) clean44  79.8( 9.0) | drift_m20: all52  88.4 all44  89.0( 5.9) clean44  90.4( 5.4) | pca_m20: all52  84.9 all44  85.8( 6.9) clean44  87.1( 6.3) | xdrift_m20: all52  87.7 all44  88.3( 6.1) clean44  90.2( 5.3) | same_day|amb_r0.1: all52  88.7 all44  89.3( 5.9) clean44  90.6( 5.1)
+   EC ubm_base_pretrained_perchannel       plain: all52  75.1 all44  76.6(12.0) clean44  76.0(12.4) | drift_m20: all52  87.5 all44  88.5( 5.7) clean44  88.5( 5.4) | pca_m20: all52  81.9 all44  83.1( 8.1) clean44  83.6( 7.8) | xdrift_m20: all52  87.4 all44  88.4( 6.3) clean44  88.4( 6.1) | same_day|amb_r0.1: all52  87.9 all44  89.0( 5.6) clean44  88.8( 5.2)
+   EC ubm_base_pretrained_mean             plain: all52  66.5 all44  67.9(13.7) clean44  67.4(14.7) | drift_m20: all52  82.4 all44  83.6( 7.3) clean44  83.5( 6.9) | pca_m20: all52  70.3 all44  71.8(11.6) clean44  71.9(11.8) | xdrift_m20: all52  82.6 all44  83.7( 7.6) clean44  84.1( 7.7) | same_day|amb_r0.1: all52  86.7 all44  87.7( 5.7) clean44  87.0( 5.9)
+   EC labram_pretrained_perchannel         plain: all52  67.9 all44  69.6(11.6) clean44  70.7(11.7) | drift_m20: all52  80.8 all44  82.3( 6.7) clean44  82.7( 6.6) | pca_m20: all52  75.7 all44  77.2( 8.7) clean44  78.3( 8.6) | xdrift_m20: all52  81.3 all44  82.6( 7.0) clean44  82.7( 7.0) | same_day|amb_r0.1: all52  81.6 all44  83.0( 6.5) clean44  83.0( 6.5)
+   EC cbramod_pretrained_perchannel        plain: all52  59.2 all44  61.0(14.4) clean44  61.6(14.4) | drift_m20: all52  73.6 all44  75.1( 9.4) clean44  76.0( 9.2) | pca_m20: all52  67.7 all44  69.3(12.0) clean44  70.2(11.7) | xdrift_m20: all52  74.0 all44  75.6( 9.5) clean44  75.8( 9.5) | same_day|amb_r0.1: all52  75.5 all44  76.9( 8.7) clean44  77.5( 8.5)
+   EC reve_pretrained_offfilt_perchannel   plain: all52  59.4 all44  61.5(16.5) clean44  62.4(16.5) | drift_m20: all52  67.0 all44  68.7(11.6) clean44  69.5(10.8) | pca_m20: all52  64.5 all44  66.2(14.5) clean44  66.8(14.1) | xdrift_m20: all52  72.2 all44  73.9(11.9) clean44  73.8(11.6) | same_day|amb_r0.1: all52  66.6 all44  68.3(11.6) clean44  69.4(10.7)
+   EO band_power_car                       plain: all52  48.3 all44  49.8(20.0) clean44  52.6(19.2) | drift_m20: all52  72.9 all44  74.1(10.7) clean44  78.8( 9.0) | pca_m20: all52  67.7 all44  69.2(12.9) clean44  73.4(11.0) | xdrift_m20: all52  75.1 all44  76.2( 9.9) clean44  79.9( 8.7) | same_day|amb_r0.1: all52  77.4 all44  78.4( 9.2) clean44  81.7( 8.0)
+   EO connectivity_car                     plain: all52  56.6 all44  58.4(17.8) clean44  60.6(16.6) | drift_m20: all52  77.5 all44  78.9( 9.3) clean44  81.3( 8.1) | pca_m20: all52  75.4 all44  76.9(10.3) clean44  78.7( 9.0) | xdrift_m20: all52  79.3 all44  80.8( 8.6) clean44  83.1( 7.5) | same_day|amb_r0.1: all52  78.2 all44  79.6( 8.9) clean44  81.7( 8.0)
+   EO coh_complex_car                      plain: all52  64.4 all44  66.0(13.1) clean44  68.7(11.5) | drift_m20: all52  78.3 all44  79.6( 8.8) clean44  81.5( 7.9) | pca_m20: all52  73.9 all44  75.2(10.2) clean44  76.6( 9.5) | xdrift_m20: all52  78.5 all44  79.7( 8.9) clean44  81.3( 8.0) | same_day|amb_r0.1: all52  80.8 all44  81.8( 8.5) clean44  83.5( 7.5)
+   EO ubm_base_pretrained_perchannel       plain: all52  68.2 all44  69.5(14.2) clean44  71.1(14.7) | drift_m20: all52  83.4 all44  84.9( 6.3) clean44  85.5( 6.1) | pca_m20: all52  79.4 all44  80.9( 8.2) clean44  82.3( 8.4) | xdrift_m20: all52  84.8 all44  86.0( 7.3) clean44  86.1( 7.3) | same_day|amb_r0.1: all52  83.9 all44  85.4( 6.1) clean44  86.1( 5.9)
+   EO ubm_base_pretrained_mean             plain: all52  58.6 all44  60.3(17.3) clean44  60.1(17.9) | drift_m20: all52  77.0 all44  78.5( 8.7) clean44  79.0( 8.1) | pca_m20: all52  64.4 all44  66.0(13.1) clean44  66.3(12.8) | xdrift_m20: all52  78.7 all44  80.3( 8.6) clean44  80.3( 8.3) | same_day|amb_r0.1: all52  82.2 all44  83.3( 7.2) clean44  83.4( 6.9)
+   EO labram_pretrained_perchannel         plain: all52  57.1 all44  58.7(15.7) clean44  60.0(15.6) | drift_m20: all52  75.1 all44  76.7( 8.9) clean44  76.5( 8.8) | pca_m20: all52  70.0 all44  71.7(11.1) clean44  72.5(10.7) | xdrift_m20: all52  76.8 all44  78.4( 8.8) clean44  78.5( 8.8) | same_day|amb_r0.1: all52  75.2 all44  76.7( 8.9) clean44  76.9( 8.7)
+   EO cbramod_pretrained_perchannel        plain: all52  45.4 all44  47.0(20.4) clean44  47.7(20.1) | drift_m20: all52  65.2 all44  67.1(11.7) clean44  67.9(11.0) | pca_m20: all52  56.5 all44  58.7(14.1) clean44  59.5(13.3) | xdrift_m20: all52  65.7 all44  67.7(11.8) clean44  68.3(11.4) | same_day|amb_r0.1: all52  67.5 all44  69.4(11.0) clean44  69.7(10.3)
+   EO reve_pretrained_offfilt_perchannel   plain: all52  58.2 all44  60.2(16.0) clean44  61.6(15.9) | drift_m20: all52  64.0 all44  66.0(12.2) clean44  68.1(11.3) | pca_m20: all52  64.4 all44  66.4(13.6) clean44  67.1(13.3) | xdrift_m20: all52  68.8 all44  70.6(12.6) clean44  71.3(12.5) | same_day|amb_r0.1: all52  63.7 all44  65.6(12.2) clean44  67.8(11.4)
+
+################ Dortmund forensics: people who match on the same day and not across visits
+
+   sub-005: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 2%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity -0.010 (cohort median +0.479), own rank 100 of 208, nearest: [['sub-425', 0.549], ['sub-230', 0.335], ['sub-365', 0.306]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.055 (cohort median +0.569), own rank 137 of 208, nearest: [['sub-436', 0.321], ['sub-112', 0.301], ['sub-142', 0.283]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.705 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-005', 0.705], ['sub-086', 0.569], ['sub-466', 0.462]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.165 (cohort median +0.413), own rank  20 of 208, nearest: [['sub-512', 0.349], ['sub-546', 0.325], ['sub-265', 0.297]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.213 (cohort median +0.551), own rank  58 of 208, nearest: [['sub-210', 0.449], ['sub-217', 0.396], ['sub-512', 0.388]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.951 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-005', 0.951], ['sub-260', 0.518], ['sub-496', 0.452]]
+      1pre EC: channel RMS min/median/max [5.9, 10.7, 21.1] uV, flat 0, loud 0 (loudest AF7), alpha peak 9.88 Hz, alpha share 0.626
+      1pre EO: channel RMS min/median/max [12.0, 21.8, 294.0] uV, flat 0, loud 2 (loudest Fp2), alpha peak 7.0 Hz, alpha share 0.097
+      2pre EC: channel RMS min/median/max [662.7, 861.2, 2415.9] uV, flat 0, loud 64 (loudest P7), alpha peak 7.0 Hz, alpha share 0.068
+      2pre EO: channel RMS min/median/max [1.1, 452.2, 1690.9] uV, flat 0, loud 53 (loudest P3), alpha peak 8.38 Hz, alpha share 0.093
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.463, 'same_day_visit1': 0.941, 'same_day_visit2': 0.383}, 'EO': {'visit1_vs_visit2': 0.508, 'same_day_visit1': 0.781, 'same_day_visit2': 0.983}}
+
+   sub-516: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 0%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.031 (cohort median +0.479), own rank  87 of 208, nearest: [['sub-235', 0.302], ['sub-502', 0.276], ['sub-394', 0.269]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity -0.040 (cohort median +0.569), own rank 197 of 208, nearest: [['sub-137', 0.555], ['sub-266', 0.517], ['sub-411', 0.483]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.498 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-516', 0.498], ['sub-033', 0.278], ['sub-105', 0.252]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity -0.031 (cohort median +0.413), own rank 126 of 208, nearest: [['sub-563', 0.275], ['sub-028', 0.269], ['sub-263', 0.264]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity -0.062 (cohort median +0.551), own rank 193 of 208, nearest: [['sub-341', 0.381], ['sub-417', 0.356], ['sub-425', 0.353]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.584 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-516', 0.584], ['sub-418', 0.303], ['sub-098', 0.264]]
+      1pre EC: channel RMS min/median/max [18.0, 22.2, 35.9] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.12 Hz, alpha share 0.695
+      1pre EO: channel RMS min/median/max [4.9, 16.1, 38.8] uV, flat 0, loud 0 (loudest AF7), alpha peak 9.12 Hz, alpha share 0.167
+      2pre EC: channel RMS min/median/max [3.7, 15.6, 43.1] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.5 Hz, alpha share 0.708
+      2pre EO: channel RMS min/median/max [3.6, 12.6, 120.4] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.0 Hz, alpha share 0.284
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.586, 'same_day_visit1': 0.623, 'same_day_visit2': 0.942}, 'EO': {'visit1_vs_visit2': 0.803, 'same_day_visit1': 0.939, 'same_day_visit2': 0.91}}
+
+   sub-476: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 29%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.282 (cohort median +0.479), own rank  15 of 208, nearest: [['sub-171', 0.388], ['sub-234', 0.381], ['sub-051', 0.35]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.219 (cohort median +0.569), own rank  50 of 208, nearest: [['sub-217', 0.485], ['sub-473', 0.417], ['sub-131', 0.416]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.692 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-476', 0.692], ['sub-272', 0.471], ['sub-332', 0.437]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.138 (cohort median +0.413), own rank  45 of 208, nearest: [['sub-248', 0.359], ['sub-555', 0.348], ['sub-510', 0.341]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.009 (cohort median +0.551), own rank 160 of 208, nearest: [['sub-565', 0.316], ['sub-575', 0.281], ['sub-509', 0.273]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.713 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-476', 0.713], ['sub-272', 0.376], ['sub-295', 0.361]]
+      1pre EC: channel RMS min/median/max [5.0, 11.5, 18.6] uV, flat 0, loud 0 (loudest PO8), alpha peak 10.62 Hz, alpha share 0.645
+      1pre EO: channel RMS min/median/max [4.9, 18.4, 63.1] uV, flat 0, loud 0 (loudest Fp2), alpha peak 10.5 Hz, alpha share 0.105
+      2pre EC: channel RMS min/median/max [2.9, 10.6, 19.2] uV, flat 0, loud 0 (loudest Fp2), alpha peak 9.12 Hz, alpha share 0.49
+      2pre EO: channel RMS min/median/max [3.6, 12.3, 57.5] uV, flat 0, loud 0 (loudest Fp2), alpha peak 10.12 Hz, alpha share 0.181
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.895, 'same_day_visit1': 0.779, 'same_day_visit2': 0.907}, 'EO': {'visit1_vs_visit2': 0.926, 'same_day_visit1': 0.982, 'same_day_visit2': 0.961}}
+
+   sub-047: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 31%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.311 (cohort median +0.479), own rank   9 of 208, nearest: [['sub-210', 0.54], ['sub-365', 0.437], ['sub-137', 0.393]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.143 (cohort median +0.569), own rank  38 of 208, nearest: [['sub-511', 0.298], ['sub-041', 0.262], ['sub-242', 0.252]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.387 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-047', 0.387], ['sub-086', 0.281], ['sub-591', 0.254]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.278 (cohort median +0.413), own rank   7 of 208, nearest: [['sub-210', 0.464], ['sub-305', 0.456], ['sub-222', 0.452]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.367 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-047', 0.367], ['sub-100', 0.223], ['sub-465', 0.186]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.481 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-047', 0.481], ['sub-591', 0.231], ['sub-329', 0.231]]
+      1pre EC: channel RMS min/median/max [5.9, 12.5, 30.8] uV, flat 0, loud 0 (loudest Fp1), alpha peak 9.88 Hz, alpha share 0.214
+      1pre EO: channel RMS min/median/max [5.1, 11.5, 37.1] uV, flat 0, loud 0 (loudest Fz), alpha peak 7.25 Hz, alpha share 0.081
+      2pre EC: channel RMS min/median/max [7.3, 24.7, 58.2] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.12 Hz, alpha share 0.441
+      2pre EO: channel RMS min/median/max [10.1, 31.1, 74.7] uV, flat 0, loud 0 (loudest TP8), alpha peak 7.0 Hz, alpha share 0.082
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.329, 'same_day_visit1': 0.774, 'same_day_visit2': 0.407}, 'EO': {'visit1_vs_visit2': 0.376, 'same_day_visit1': 0.926, 'same_day_visit2': 0.425}}
+
+   sub-142: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 31%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.338 (cohort median +0.479), own rank   4 of 208, nearest: [['sub-591', 0.37], ['sub-340', 0.358], ['sub-230', 0.338]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.381 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-142', 0.381], ['sub-480', 0.367], ['sub-075', 0.355]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.714 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-142', 0.714], ['sub-277', 0.405], ['sub-591', 0.365]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity -0.042 (cohort median +0.413), own rank 118 of 208, nearest: [['sub-222', 0.516], ['sub-210', 0.509], ['sub-503', 0.391]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.350 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-142', 0.35], ['sub-171', 0.311], ['sub-546', 0.298]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.312 (cohort median +0.675), own rank  13 of 208, nearest: [['sub-005', 0.426], ['sub-260', 0.408], ['sub-502', 0.393]]
+      1pre EC: channel RMS min/median/max [4.4, 10.1, 28.4] uV, flat 0, loud 0 (loudest Fp2), alpha peak 11.0 Hz, alpha share 0.242
+      1pre EO: channel RMS min/median/max [3.6, 8.6, 30.6] uV, flat 0, loud 0 (loudest Fp1), alpha peak 9.5 Hz, alpha share 0.148
+      2pre EC: channel RMS min/median/max [4.4, 14.3, 102.2] uV, flat 0, loud 0 (loudest Fp1), alpha peak 7.88 Hz, alpha share 0.125
+      2pre EO: channel RMS min/median/max [474.8, 604.3, 1593.2] uV, flat 0, loud 64 (loudest TP9), alpha peak 7.38 Hz, alpha share 0.07
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.903, 'same_day_visit1': 0.917, 'same_day_visit2': 0.931}, 'EO': {'visit1_vs_visit2': -0.004, 'same_day_visit1': 0.942, 'same_day_visit2': -0.001}}
+
+   sub-545: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 100%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.672 (cohort median +0.479), own rank   1 of 208, nearest: [['sub-545', 0.672], ['sub-352', 0.628], ['sub-171', 0.611]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.904 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-545', 0.904], ['sub-410', 0.728], ['sub-352', 0.724]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.955 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-545', 0.955], ['sub-410', 0.705], ['sub-352', 0.703]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.726 (cohort median +0.413), own rank   1 of 208, nearest: [['sub-545', 0.726], ['sub-352', 0.624], ['sub-353', 0.582]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.890 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-545', 0.89], ['sub-352', 0.709], ['sub-111', 0.668]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.927 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-545', 0.927], ['sub-410', 0.709], ['sub-295', 0.671]]
+      1pre EC: channel RMS min/median/max [5.5, 19.9, 64.5] uV, flat 0, loud 0 (loudest F8), alpha peak 7.38 Hz, alpha share 0.53
+      1pre EO: channel RMS min/median/max [5.9, 17.3, 52.3] uV, flat 0, loud 0 (loudest AF7), alpha peak 7.88 Hz, alpha share 0.415
+      2pre EC: channel RMS min/median/max [4.7, 17.0, 22.5] uV, flat 0, loud 0 (loudest PO8), alpha peak 7.38 Hz, alpha share 0.534
+      2pre EO: channel RMS min/median/max [4.3, 14.5, 26.0] uV, flat 0, loud 0 (loudest AF8), alpha peak 8.0 Hz, alpha share 0.495
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.859, 'same_day_visit1': 0.853, 'same_day_visit2': 0.972}, 'EO': {'visit1_vs_visit2': 0.926, 'same_day_visit1': 0.974, 'same_day_visit2': 0.957}}
+
+   sub-536: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 100%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.700 (cohort median +0.479), own rank   1 of 208, nearest: [['sub-536', 0.7], ['sub-171', 0.476], ['sub-295', 0.442]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.569 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-536', 0.569], ['sub-198', 0.522], ['sub-559', 0.489]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.754 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-536', 0.754], ['sub-295', 0.556], ['sub-332', 0.465]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.595 (cohort median +0.413), own rank   1 of 208, nearest: [['sub-536', 0.595], ['sub-352', 0.487], ['sub-308', 0.463]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.549 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-536', 0.549], ['sub-129', 0.538], ['sub-091', 0.519]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.748 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-536', 0.748], ['sub-497', 0.56], ['sub-105', 0.543]]
+      1pre EC: channel RMS min/median/max [4.9, 17.2, 54.0] uV, flat 0, loud 0 (loudest AF7), alpha peak 12.62 Hz, alpha share 0.419
+      1pre EO: channel RMS min/median/max [6.4, 18.0, 61.9] uV, flat 0, loud 0 (loudest FT10), alpha peak 11.75 Hz, alpha share 0.244
+      2pre EC: channel RMS min/median/max [7.8, 14.8, 49.0] uV, flat 0, loud 0 (loudest AF8), alpha peak 12.38 Hz, alpha share 0.534
+      2pre EO: channel RMS min/median/max [6.2, 11.6, 17.7] uV, flat 0, loud 0 (loudest Fp2), alpha peak 12.38 Hz, alpha share 0.195
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.751, 'same_day_visit1': 0.874, 'same_day_visit2': 0.793}, 'EO': {'visit1_vs_visit2': 0.824, 'same_day_visit1': 0.951, 'same_day_visit2': 0.215}}
+
+   sub-563: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 100%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.538 (cohort median +0.479), own rank   1 of 208, nearest: [['sub-563', 0.538], ['sub-545', 0.339], ['sub-475', 0.336]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.767 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-563', 0.767], ['sub-545', 0.565], ['sub-098', 0.565]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.765 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-563', 0.765], ['sub-098', 0.341], ['sub-111', 0.317]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.502 (cohort median +0.413), own rank   1 of 208, nearest: [['sub-563', 0.502], ['sub-050', 0.397], ['sub-241', 0.384]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.576 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-563', 0.576], ['sub-418', 0.537], ['sub-425', 0.505]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.746 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-563', 0.746], ['sub-418', 0.397], ['sub-602', 0.378]]
+      1pre EC: channel RMS min/median/max [4.2, 12.8, 30.2] uV, flat 0, loud 0 (loudest AF7), alpha peak 8.5 Hz, alpha share 0.758
+      1pre EO: channel RMS min/median/max [3.8, 11.2, 34.7] uV, flat 0, loud 0 (loudest AF7), alpha peak 9.12 Hz, alpha share 0.528
+      2pre EC: channel RMS min/median/max [3.4, 12.1, 34.0] uV, flat 0, loud 0 (loudest Fp1), alpha peak 8.38 Hz, alpha share 0.663
+      2pre EO: channel RMS min/median/max [3.2, 9.7, 31.0] uV, flat 0, loud 0 (loudest Fp1), alpha peak 8.62 Hz, alpha share 0.16
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.961, 'same_day_visit1': 0.969, 'same_day_visit2': 0.975}, 'EO': {'visit1_vs_visit2': 0.936, 'same_day_visit1': 0.922, 'same_day_visit2': 0.979}}
+
+   sub-555: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 100%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.627 (cohort median +0.479), own rank   1 of 208, nearest: [['sub-555', 0.627], ['sub-051', 0.504], ['sub-535', 0.445]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.721 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-555', 0.721], ['sub-131', 0.649], ['sub-217', 0.525]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.625 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-555', 0.625], ['sub-332', 0.588], ['sub-272', 0.514]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.669 (cohort median +0.413), own rank   1 of 208, nearest: [['sub-555', 0.669], ['sub-248', 0.533], ['sub-131', 0.425]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.737 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-555', 0.737], ['sub-135', 0.531], ['sub-131', 0.522]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.808 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-555', 0.808], ['sub-131', 0.529], ['sub-295', 0.511]]
+      1pre EC: channel RMS min/median/max [4.4, 11.8, 18.9] uV, flat 0, loud 0 (loudest Fp2), alpha peak 10.12 Hz, alpha share 0.676
+      1pre EO: channel RMS min/median/max [3.4, 10.7, 17.4] uV, flat 0, loud 0 (loudest Fp2), alpha peak 9.88 Hz, alpha share 0.333
+      2pre EC: channel RMS min/median/max [3.6, 11.8, 32.0] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.5 Hz, alpha share 0.601
+      2pre EO: channel RMS min/median/max [4.1, 12.2, 34.0] uV, flat 0, loud 0 (loudest AF7), alpha peak 10.25 Hz, alpha share 0.334
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.926, 'same_day_visit1': 0.87, 'same_day_visit2': 0.938}, 'EO': {'visit1_vs_visit2': 0.965, 'same_day_visit1': 0.93, 'same_day_visit2': 0.935}}
+
+   sub-591: cross-visit score (UBM, 20 dirs removed, mean of eyes closed/open) 100%
+      EC|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.643 (cohort median +0.479), own rank   1 of 208, nearest: [['sub-591', 0.643], ['sub-546', 0.439], ['sub-415', 0.433]]
+      EC|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.708 (cohort median +0.569), own rank   1 of 208, nearest: [['sub-591', 0.708], ['sub-455', 0.514], ['sub-415', 0.486]]
+      EC|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.824 (cohort median +0.652), own rank   1 of 208, nearest: [['sub-591', 0.824], ['sub-415', 0.464], ['sub-426', 0.421]]
+      EO|ubm_base_pretrained_perchannel|visit2_before_tasks -> visit1_before_tasks own similarity +0.605 (cohort median +0.413), own rank   1 of 208, nearest: [['sub-591', 0.605], ['sub-060', 0.463], ['sub-005', 0.454]]
+      EO|ubm_base_pretrained_perchannel|visit2_after_tasks -> visit1_after_tasks  own similarity +0.686 (cohort median +0.551), own rank   1 of 208, nearest: [['sub-591', 0.686], ['sub-496', 0.579], ['sub-005', 0.541]]
+      EO|ubm_base_pretrained_perchannel|visit2 before -> visit2 after (same day)  own similarity +0.740 (cohort median +0.675), own rank   1 of 208, nearest: [['sub-591', 0.74], ['sub-372', 0.437], ['sub-487', 0.409]]
+      1pre EC: channel RMS min/median/max [1.7, 7.5, 18.6] uV, flat 0, loud 0 (loudest Fp2), alpha peak 7.25 Hz, alpha share 0.117
+      1pre EO: channel RMS min/median/max [3.5, 12.1, 39.0] uV, flat 0, loud 0 (loudest AF7), alpha peak 7.38 Hz, alpha share 0.087
+      2pre EC: channel RMS min/median/max [6.0, 9.9, 23.6] uV, flat 0, loud 0 (loudest Fp1), alpha peak 10.5 Hz, alpha share 0.117
+      2pre EO: channel RMS min/median/max [5.4, 9.6, 26.5] uV, flat 0, loud 0 (loudest Fp1), alpha peak 7.5 Hz, alpha share 0.088
+      channel-correlation pattern similarity: {'EC': {'visit1_vs_visit2': 0.886, 'same_day_visit1': 0.67, 'same_day_visit2': 0.633}, 'EO': {'visit1_vs_visit2': 0.853, 'same_day_visit1': 0.767, 'same_day_visit2': 0.725}}
+
+################ SWU: five-way state decoding with tuned regularisation. same session / same day later / one month later (chance 20%); old fixed setting; 5 and 20 same-day directions removed (one month later)
+   ubm_base_pretrained_perchannel       tuned  53.7 /  42.0 /  48.1 | fixed  54.3 /  48.2 | drift5  46.3 drift20  46.9
+   ubm_small_pretrained_perchannel      tuned  54.1 /  41.2 /  47.7 | fixed  54.3 /  48.1 | drift5  47.4 drift20  47.0
+   ubm_tiny_pretrained_perchannel       tuned  54.1 /  42.6 /  47.6 | fixed  54.0 /  47.7 | drift5  46.2 drift20  46.0
+   labram_pretrained_perchannel         tuned  49.2 /  41.4 /  46.6 | fixed  50.5 /  47.7 | drift5  44.8 drift20  45.6
+   ubm_base_pretrained_mean             tuned  50.8 /  40.6 /  46.2 | fixed  51.0 /  45.8 | drift5  42.9 drift20  43.9
+   ubm_small_pretrained_mean            tuned  51.1 /  40.2 /  46.2 | fixed  51.2 /  45.8 | drift5  44.0 drift20  44.4
+   cbramod_pretrained_perchannel        tuned  49.3 /  39.5 /  45.9 | fixed  49.5 /  46.3 | drift5  44.5 drift20  43.6
+   connectivity_car                     tuned  49.3 /  45.1 /  45.0 | fixed  48.9 /  44.3 | drift5  43.9 drift20  43.9
+   band_power_car                       tuned  48.8 /  44.1 /  44.3 | fixed  49.1 /  44.1 | drift5  43.5 drift20  42.5
+   labram_pretrained_mean               tuned  45.3 /  39.2 /  44.1 | fixed  44.8 /  43.7 | drift5  40.8 drift20  40.5
+   ubm_tiny_pretrained_mean             tuned  48.5 /  39.9 /  44.0 | fixed  48.1 /  42.7 | drift5  41.8 drift20  42.2
+   reve_pretrained_perchannel           tuned  49.6 /  39.1 /  43.7 | fixed  50.3 /  44.4 | drift5  42.4 drift20  41.3
+   reve_pretrained_mean                 tuned  49.3 /  37.8 /  43.0 | fixed  49.1 /  43.5 | drift5  38.8 drift20  39.3
+   connectivity_fcz                     tuned  47.7 /  44.4 /  42.8 | fixed  48.4 /  43.1 | drift5  42.9 drift20  43.5
+   band_power_fcz                       tuned  45.2 /  42.2 /  40.3 | fixed  46.3 /  41.2 | drift5  40.5 drift20  40.9
+   coh_complex_car                      tuned  43.9 /  39.4 /  39.9 | fixed  44.1 /  40.5 | drift5  40.3 drift20  40.1
+   cbramod_pretrained_mean              tuned  41.1 /  34.1 /  39.4 | fixed  41.4 /  39.6 | drift5  36.9 drift20  35.1
+   coh_complex_fcz                      tuned  43.4 /  39.6 /  38.7 | fixed  43.2 /  39.9 | drift5  38.8 drift20  39.7
+   ubm_base_pretrained_perchannel vs band_power_car, one month later:   +3.9 [  +0.5,   +7.2] p=0.0282
+   ubm_base_pretrained_perchannel vs coh_complex_car, one month later:   +8.2 [  +4.5,  +12.0] p=0.0003
+   ubm_base_pretrained_perchannel vs connectivity_car, one month later:   +3.2 [  -0.1,   +6.4] p=0.0681
+   ubm_base_pretrained_mean vs band_power_car, one month later:   +2.0 [  -1.8,   +5.7] p=0.3121
+   ubm_base_pretrained_mean vs coh_complex_car, one month later:   +6.3 [  +2.5,  +10.2] p=0.0034
+   ubm_base_pretrained_mean vs connectivity_car, one month later:   +1.3 [  -2.7,   +5.4] p=0.5488
+   reve_pretrained_perchannel vs band_power_car, one month later:   -0.6 [  -4.2,   +3.0] p=0.7676
+   reve_pretrained_perchannel vs coh_complex_car, one month later:   +3.7 [  +0.4,   +7.1] p=0.0384
+   reve_pretrained_perchannel vs connectivity_car, one month later:   -1.3 [  -4.7,   +2.1] p=0.4880
+   labram_pretrained_perchannel vs band_power_car, one month later:   +2.3 [  -1.1,   +5.4] p=0.1930
+   labram_pretrained_perchannel vs coh_complex_car, one month later:   +6.6 [  +3.4,   +9.7] p=0.0002
+   labram_pretrained_perchannel vs connectivity_car, one month later:   +1.6 [  -1.4,   +4.6] p=0.3272

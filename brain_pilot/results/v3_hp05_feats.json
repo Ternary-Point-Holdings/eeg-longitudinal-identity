@@ -1,0 +1,57 @@
+[
+ {
+  "job": "dortmund|ubm_base",
+  "status": "ok",
+  "processor": "<universal_brain.processor.Processor object at 0x2b48da74d2b0>",
+  "processor_attrs": {
+   "neuro": "EegExtractor(**\n{ 'aggregation': 'single',\n  'allow_maxshield': False,\n  'allow_missing': True,\n  'apply_hilbert': False,\n  'apply_proj': False,\n  'baseline': None,\n  'baseline_mode': 'mean',\n  'batch_transform': None,\n  'channel_order': 'per_recording',\n  'clamp': 20.0,\n  'drop_bads': False,\n  'event_types': 'Eeg',\n  'fill_non_finite': None,\n  'filter': (0.1, 75.0),\n  'filter_method': 'fir',\n  'frequency': 200.0,\n  'iir_params': None,\n  'infra': { 'cluster': None,\n             'conda_env': None,\n             'cpus_per_task': 10,\n             'folder': None,\n             'forbid_single_item_computation': False,\n             'gpus_per_node': None,\n             'job_name': None,\n             'keep_in_ram': True,\n             'logs': '{folder}/logs/{user}/%j',\n             'max_jobs': 128,\n             'max_pickle_size_gb': None,\n             'mem_gb': None,\n             'min_samples_per_job': 1,\n             'mode': 'cached',\n             'nodes': 1,\n             'slurm_account': None,\n             'slurm_additional_parameters': None,\n             'slurm_constraint': None,\n             'slurm_partition': None,\n             'slurm_qos': None,\n             'slurm_setup': None,\n             'slurm_use_srun': False,\n             'tasks_per_node': 1,\n             'timeout_min': 120,\n             'version': '1',\n             'workdir': None},\n  'mne_cpus': -1,\n  'name': 'EegExtractor',\n  'notch_filter': [50.0, 60.0],\n  'offset': 0.0,\n  'on_filter_too_long': 'raise',\n  'picks': ('eeg',),\n  'reference': None,\n  'scale_factor': None,\n  'scaler': 'RobustScaler',\n  'store_dtype': 'float16'}\n)",
+   "positions": "ChannelPositions(**\n{ 'aggregation': 'single',\n  'allow_missing': True,\n  'batch_transform': None,\n  'center_on_montage': False,\n  'coord_frame': 'mni',\n  'event_types': 'Eeg',\n  'factor': 1.0,\n  'frequency': 0.0,\n  'include_optodes': False,\n  'include_ref_eeg': False,\n  'infra': { 'cluster': None,\n             'conda_env': None,\n             'cpus_per_task': None,\n             'folder': None,\n             'forbid_single_item_computation': False,\n             'gpus_per_node': None,\n             'job_name': None,\n             'keep_in_ram': True,\n             'logs': '{folder}/logs/{user}/%j',\n             'max_jobs': 128,\n             'max_pickle_size_gb': None,\n             'mem_gb': None,\n             'min_samples_per_job': 1,\n             'mode': 'cached',\n             'nodes': 1,\n             'slurm_account': None,\n             'slurm_additional_parameters': None,\n             'slurm_constraint': None,\n             'slurm_partition': None,\n             'slurm_qos': None,\n             'slurm_setup': None,\n             'slurm_use_srun': False,\n             'tasks_per_node': 1,\n             'timeout_min': None,\n             'version': '2',\n             'workdir': None},\n  'layout_or_montage_name': None,\n  'n_spatial_dims': 3,\n  'name': 'ChannelPositions',\n  'neuro': { 'aggregation': 'single',\n             'allow_maxshield': False,\n             'allow_missing': True,\n             'apply_hilbert': False,\n             'apply_proj': False,\n             'baseline': None,\n             'baseline_mode': 'mean',\n             'batch_transform': None,\n             'channel_order': 'per_recording',\n             'clamp': 20.0,\n             'drop_bads': False,\n             'event_types': 'Eeg',\n             'fill_non_finite': None,\n             'filter': (0.1, 75.0),\n             'filter_method': 'fir',\n             'frequency': 200.0,\n             'iir_params': None,\n             'infra': { 'cluster': None,\n                        'conda_env': None,\n                        'cpus_per_task': 10,\n                        'folder': None,\n                        'forbid_single_item_computation': False,\n                        'gpus_per_node': None,\n                        'job_name': None,\n                        'keep_in_ram': True,\n                        'logs': '{folder}/logs/{user}/%j',\n                        'max_jobs': 128,\n                        'max_pickle_size_gb': None,\n                        'mem_gb': None,\n                        'min_samples_per_job': 1,\n                        'mode': 'cached',\n                        'nodes': 1,\n                        'slurm_account': None,\n                        'slurm_additional_parameters': None,\n                        'slurm_constraint': None,\n                        'slurm_partition': None,\n                        'slurm_qos': None,\n                        'slurm_setup': None,\n                        'slurm_use_srun': False,\n                        'tasks_per_node': 1,\n                        'timeout_min': 120,\n                        'version': '1',\n                        'workdir': None},\n             'mne_cpus': -1,\n             'name': 'EegExtractor',\n             'notch_filter': [50.0, 60.0],\n             'offset': 0.0,\n             'on_filter_too_long': 'raise',\n             'picks': ('eeg',),\n             'reference': None,\n             'scale_factor': None,\n             'scaler': 'RobustScaler',\n             'store_dtype': 'float16'},\n  'normalize': None,\n  'unknown_recordings': True,\n  'zero_unknown': False}\n)"
+  },
+  "n": 208,
+  "non_finite": [],
+  "dims": {
+   "ubm_base_f05_75_perchannel": 49152,
+   "ubm_base_f05_75_mean": 768
+  },
+  "processor_check": {
+   "EC|h0": [
+    0.017864227294921875,
+    0.6165438890457153
+   ],
+   "EC|h0|f05_vs_f01": [
+    0.8408146500587463,
+    0.7973600029945374,
+    0.8334982395172119
+   ],
+   "EC|h1": [
+    0.004109859466552734,
+    0.6085019111633301
+   ],
+   "EC|h1|f05_vs_f01": [
+    0.8516853451728821,
+    0.8100537061691284,
+    0.7833749055862427
+   ],
+   "EO|h0": [
+    0.004429817199707031,
+    0.6146718859672546
+   ],
+   "EO|h0|f05_vs_f01": [
+    0.8617015480995178,
+    0.8248171806335449,
+    0.7989059686660767
+   ],
+   "EO|h1": [
+    0.012928009033203125,
+    0.6237468719482422
+   ],
+   "EO|h1|f05_vs_f01": [
+    0.8562524318695068,
+    0.8332323431968689,
+    0.8524449467658997
+   ]
+  },
+  "processor_seconds": 732,
+  "seconds": 1103
+ }
+]

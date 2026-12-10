@@ -1,0 +1,247 @@
+[
+ {
+  "job": "swu|reve|f01_75+f05_75+f01_99+f05_99+f05_99n100|2",
+  "status": "ok",
+  "done": {
+   "f01_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f01_75_final_perchannel": 31232,
+     "reve_f01_75_final_mean": 512,
+     "reve_f01_75_b10_perchannel": 31232,
+     "reve_f01_75_b10_mean": 512,
+     "reve_f01_75_b11_perchannel": 31232,
+     "reve_f01_75_b11_mean": 512
+    },
+    "at_seconds": 15
+   },
+   "f05_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f05_75_final_perchannel": 31232,
+     "reve_f05_75_final_mean": 512,
+     "reve_f05_75_b10_perchannel": 31232,
+     "reve_f05_75_b10_mean": 512,
+     "reve_f05_75_b11_perchannel": 31232,
+     "reve_f05_75_b11_mean": 512
+    },
+    "at_seconds": 18
+   },
+   "f01_99": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f01_99_final_perchannel": 31232,
+     "reve_f01_99_final_mean": 512,
+     "reve_f01_99_b10_perchannel": 31232,
+     "reve_f01_99_b10_mean": 512,
+     "reve_f01_99_b11_perchannel": 31232,
+     "reve_f01_99_b11_mean": 512
+    },
+    "at_seconds": 20
+   },
+   "f05_99": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f05_99_final_perchannel": 31232,
+     "reve_f05_99_final_mean": 512,
+     "reve_f05_99_b10_perchannel": 31232,
+     "reve_f05_99_b10_mean": 512,
+     "reve_f05_99_b11_perchannel": 31232,
+     "reve_f05_99_b11_mean": 512
+    },
+    "at_seconds": 24
+   },
+   "f05_99n100": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f05_99n100_final_perchannel": 31232,
+     "reve_f05_99n100_final_mean": 512,
+     "reve_f05_99n100_b10_perchannel": 31232,
+     "reve_f05_99n100_b10_mean": 512,
+     "reve_f05_99n100_b11_perchannel": 31232,
+     "reve_f05_99n100_b11_mean": 512
+    },
+    "at_seconds": 26
+   }
+  },
+  "reve_non_block_parameters": [
+   "to_patch_embedding.0.weight",
+   "to_patch_embedding.0.bias",
+   "mlp4d.0.weight",
+   "mlp4d.2.weight",
+   "mlp4d.2.bias",
+   "ln.weight",
+   "ln.bias"
+  ],
+  "reve_return_keys": {
+   "features": [
+    2,
+    61,
+    8,
+    512
+   ],
+   "cls_token": "<class 'NoneType'>",
+   "tokens": [
+    2,
+    61,
+    8,
+    512
+   ],
+   "embedding": [
+    2,
+    512
+   ]
+  },
+  "seconds": 26
+ },
+ {
+  "job": "dortmund|reve|f01_75+f05_75+f01_99+f05_99|2",
+  "status": "ok",
+  "done": {
+   "f01_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f01_75_final_perchannel": 32768,
+     "reve_f01_75_final_mean": 512,
+     "reve_f01_75_b10_perchannel": 32768,
+     "reve_f01_75_b10_mean": 512,
+     "reve_f01_75_b11_perchannel": 32768,
+     "reve_f01_75_b11_mean": 512
+    },
+    "at_seconds": 18
+   },
+   "f05_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f05_75_final_perchannel": 32768,
+     "reve_f05_75_final_mean": 512,
+     "reve_f05_75_b10_perchannel": 32768,
+     "reve_f05_75_b10_mean": 512,
+     "reve_f05_75_b11_perchannel": 32768,
+     "reve_f05_75_b11_mean": 512
+    },
+    "at_seconds": 21
+   },
+   "f01_99": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f01_99_final_perchannel": 32768,
+     "reve_f01_99_final_mean": 512,
+     "reve_f01_99_b10_perchannel": 32768,
+     "reve_f01_99_b10_mean": 512,
+     "reve_f01_99_b11_perchannel": 32768,
+     "reve_f01_99_b11_mean": 512
+    },
+    "at_seconds": 24
+   },
+   "f05_99": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "reve_f05_99_final_perchannel": 32768,
+     "reve_f05_99_final_mean": 512,
+     "reve_f05_99_b10_perchannel": 32768,
+     "reve_f05_99_b10_mean": 512,
+     "reve_f05_99_b11_perchannel": 32768,
+     "reve_f05_99_b11_mean": 512
+    },
+    "at_seconds": 27
+   }
+  },
+  "reve_non_block_parameters": [
+   "to_patch_embedding.0.weight",
+   "to_patch_embedding.0.bias",
+   "mlp4d.0.weight",
+   "mlp4d.2.weight",
+   "mlp4d.2.bias",
+   "ln.weight",
+   "ln.bias"
+  ],
+  "reve_return_keys": {
+   "features": [
+    2,
+    64,
+    8,
+    512
+   ],
+   "cls_token": "<class 'NoneType'>",
+   "tokens": [
+    2,
+    64,
+    8,
+    512
+   ],
+   "embedding": [
+    2,
+    512
+   ]
+  },
+  "seconds": 27
+ },
+ {
+  "job": "swu|cbramod|f01_75+f03_75|2",
+  "status": "ok",
+  "done": {
+   "f01_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "cbramod_f01_75_final_perchannel": 12200,
+     "cbramod_f01_75_final_mean": 200,
+     "cbramod_f01_75_b9_perchannel": 12200,
+     "cbramod_f01_75_b9_mean": 200
+    },
+    "at_seconds": 12
+   },
+   "f03_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "cbramod_f03_75_final_perchannel": 12200,
+     "cbramod_f03_75_final_mean": 200,
+     "cbramod_f03_75_b9_perchannel": 12200,
+     "cbramod_f03_75_b9_mean": 200
+    },
+    "at_seconds": 15
+   }
+  },
+  "seconds": 15
+ },
+ {
+  "job": "dortmund|cbramod|f01_75+f03_75|2",
+  "status": "ok",
+  "done": {
+   "f01_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "cbramod_f01_75_final_perchannel": 12800,
+     "cbramod_f01_75_final_mean": 200,
+     "cbramod_f01_75_b9_perchannel": 12800,
+     "cbramod_f01_75_b9_mean": 200
+    },
+    "at_seconds": 9
+   },
+   "f03_75": {
+    "n": 2,
+    "non_finite": [],
+    "dims": {
+     "cbramod_f03_75_final_perchannel": 12800,
+     "cbramod_f03_75_final_mean": 200,
+     "cbramod_f03_75_b9_perchannel": 12800,
+     "cbramod_f03_75_b9_mean": 200
+    },
+    "at_seconds": 12
+   }
+  },
+  "seconds": 12
+ }
+]

@@ -1,0 +1,257 @@
+[
+ {
+  "job": "dortmund|classical|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "band_power_fcz_f05": 320,
+   "connectivity_fcz_f05": 12096,
+   "coh_complex_fcz_f05": 8064,
+   "band_power_car_f05": 320,
+   "connectivity_car_f05": 12096,
+   "coh_complex_car_f05": 8064
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 10
+ },
+ {
+  "job": "dortmund|labram|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "labram_f05_75_perchannel": 12800,
+   "labram_f05_75_mean": 200
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 9
+ },
+ {
+  "job": "dortmund|ubm_base|2",
+  "status": "ok",
+  "processor": "<universal_brain.processor.Processor object at 0x2b33101a6c30>",
+  "processor_attrs": {
+   "neuro": "EegExtractor(**\n{ 'aggregation': 'single',\n  'allow_maxshield': False,\n  'allow_missing': True,\n  'apply_hilbert': False,\n  'apply_proj': False,\n  'baseline': None,\n  'baseline_mode': 'mean',\n  'batch_transform': None,\n  'channel_order': 'per_recording',\n  'clamp': 20.0,\n  'drop_bads': False,\n  'eve",
+   "positions": "ChannelPositions(**\n{ 'aggregation': 'single',\n  'allow_missing': True,\n  'batch_transform': None,\n  'center_on_montage': False,\n  'coord_frame': 'mni',\n  'event_types': 'Eeg',\n  'factor': 1.0,\n  'frequency': 0.0,\n  'include_optodes': False,\n  'include_ref_eeg': False,\n  'infra': { 'cluster': None,\n"
+  },
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "ubm_base_f05_75_perchannel": 49152,
+   "ubm_base_f05_75_mean": 768
+  },
+  "processor_check": {
+   "EC|h0": [
+    0.017864227294921875,
+    0.6165438890457153
+   ],
+   "EC|h0|f05_vs_f01": [
+    0.8408146500587463,
+    0.7973600029945374,
+    0.8334982395172119
+   ],
+   "EC|h1": [
+    0.004109859466552734,
+    0.6085019111633301
+   ],
+   "EC|h1|f05_vs_f01": [
+    0.8516853451728821,
+    0.8100537061691284,
+    0.7833749055862427
+   ],
+   "EO|h0": [
+    0.004429817199707031,
+    0.6146718859672546
+   ],
+   "EO|h0|f05_vs_f01": [
+    0.8617015480995178,
+    0.8248171806335449,
+    0.7989059686660767
+   ],
+   "EO|h1": [
+    0.012928009033203125,
+    0.6237468719482422
+   ],
+   "EO|h1|f05_vs_f01": [
+    0.8562524318695068,
+    0.8332323431968689,
+    0.8524449467658997
+   ]
+  },
+  "processor_seconds": 9,
+  "seconds": 38
+ },
+ {
+  "job": "swu|classical|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "band_power_fcz_f05": 305,
+   "connectivity_fcz_f05": 10980,
+   "coh_complex_fcz_f05": 7320,
+   "band_power_car_f05": 305,
+   "connectivity_car_f05": 10980,
+   "coh_complex_car_f05": 7320
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 7
+ },
+ {
+  "job": "swu|labram|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "labram_f05_75_perchannel": 12200,
+   "labram_f05_75_mean": 200
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 9
+ },
+ {
+  "job": "swu|ubm_base|2",
+  "status": "ok",
+  "processor": "<universal_brain.processor.Processor object at 0x2b20b7cdcb30>",
+  "processor_attrs": {
+   "neuro": "EegExtractor(**\n{ 'aggregation': 'single',\n  'allow_maxshield': False,\n  'allow_missing': True,\n  'apply_hilbert': False,\n  'apply_proj': False,\n  'baseline': None,\n  'baseline_mode': 'mean',\n  'batch_transform': None,\n  'channel_order': 'per_recording',\n  'clamp': 20.0,\n  'drop_bads': False,\n  'eve",
+   "positions": "ChannelPositions(**\n{ 'aggregation': 'single',\n  'allow_missing': True,\n  'batch_transform': None,\n  'center_on_montage': False,\n  'coord_frame': 'mni',\n  'event_types': 'Eeg',\n  'factor': 1.0,\n  'frequency': 0.0,\n  'include_optodes': False,\n  'include_ref_eeg': False,\n  'infra': { 'cluster': None,\n"
+  },
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "ubm_base_f05_75_perchannel": 46848,
+   "ubm_base_f05_75_mean": 768
+  },
+  "processor_check": {
+   "EC|h0": [
+    0.003869295120239258,
+    0.5999588966369629
+   ],
+   "EC|h0|f05_vs_f01": [
+    0.780982255935669,
+    0.8318850994110107,
+    0.762527585029602
+   ],
+   "EC|h1": [
+    0.0050182342529296875,
+    0.6288729310035706
+   ],
+   "EC|h1|f05_vs_f01": [
+    0.7868614792823792,
+    0.8254576325416565,
+    0.8446932435035706
+   ],
+   "EO|h0": [
+    0.003493785858154297,
+    0.5927756428718567
+   ],
+   "EO|h0|f05_vs_f01": [
+    0.7666532397270203,
+    0.7633754014968872,
+    0.7478843331336975
+   ],
+   "EO|h1": [
+    0.008658409118652344,
+    0.5980188846588135
+   ],
+   "EO|h1|f05_vs_f01": [
+    0.7490277290344238,
+    0.7883549332618713,
+    0.7618675827980042
+   ]
+  },
+  "processor_seconds": 9,
+  "seconds": 44
+ },
+ {
+  "job": "ds007176|classical|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "band_power_orig_f05": 290,
+   "connectivity_orig_f05": 9918,
+   "coh_complex_orig_f05": 6612,
+   "band_power_car_f05": 290,
+   "connectivity_car_f05": 9918,
+   "coh_complex_car_f05": 6612
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 11
+ },
+ {
+  "job": "ds007176|labram|2",
+  "status": "ok",
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "labram_f05_75_perchannel": 11600,
+   "labram_f05_75_mean": 200
+  },
+  "processor_check": {},
+  "processor_seconds": 0,
+  "seconds": 12
+ },
+ {
+  "job": "ds007176|ubm_base|2",
+  "status": "ok",
+  "processor": "<universal_brain.processor.Processor object at 0x2b8f315ee360>",
+  "processor_attrs": {
+   "neuro": "EegExtractor(**\n{ 'aggregation': 'single',\n  'allow_maxshield': False,\n  'allow_missing': True,\n  'apply_hilbert': False,\n  'apply_proj': False,\n  'baseline': None,\n  'baseline_mode': 'mean',\n  'batch_transform': None,\n  'channel_order': 'per_recording',\n  'clamp': 20.0,\n  'drop_bads': False,\n  'eve",
+   "positions": "ChannelPositions(**\n{ 'aggregation': 'single',\n  'allow_missing': True,\n  'batch_transform': None,\n  'center_on_montage': False,\n  'coord_frame': 'mni',\n  'event_types': 'Eeg',\n  'factor': 1.0,\n  'frequency': 0.0,\n  'include_optodes': False,\n  'include_ref_eeg': False,\n  'infra': { 'cluster': None,\n"
+  },
+  "n": 2,
+  "non_finite": [],
+  "dims": {
+   "ubm_base_f05_75_perchannel": 44544,
+   "ubm_base_f05_75_mean": 768
+  },
+  "processor_check": {
+   "EC|h0": [
+    0.006632804870605469,
+    0.660971462726593
+   ],
+   "EC|h0|f05_vs_f01": [
+    0.8988577127456665,
+    0.9837434887886047,
+    0.9066188931465149
+   ],
+   "EC|h1": [
+    0.0036802291870117188,
+    0.6188451051712036
+   ],
+   "EC|h1|f05_vs_f01": [
+    0.870961606502533,
+    0.9151902198791504,
+    0.8065953254699707
+   ],
+   "EO|h0": [
+    0.006318569183349609,
+    0.760606586933136
+   ],
+   "EO|h0|f05_vs_f01": [
+    0.9469014406204224,
+    1.2126944065093994,
+    1.1927131414413452
+   ],
+   "EO|h1": [
+    0.004250526428222656,
+    0.716005265712738
+   ],
+   "EO|h1|f05_vs_f01": [
+    0.9418656229972839,
+    1.0374599695205688,
+    1.0374006032943726
+   ]
+  },
+  "processor_seconds": 5,
+  "seconds": 47
+ }
+]
