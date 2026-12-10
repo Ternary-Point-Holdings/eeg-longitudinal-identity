@@ -1,6 +1,6 @@
 # Session Identity Is Not Longitudinal Identity: Auditing and Calibrating EEG Foundation Models Across Years
 
-**Author:** Nishant Bhargava (Ternary Point Holding — Independent Research; Undergraduate Student, Purdue University)  
+**Author:** Nishant Bhargava (Ternary Point Holdings — Independent Research; Undergraduate Student, Purdue University)  
 **Correspondence:** `nbhargava@ternarypoint.com` · `bharga57@purdue.edu`
 
 ---
