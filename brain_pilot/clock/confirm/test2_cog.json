@@ -1,0 +1,410 @@
+{
+ "sessions A first / B first / mean distance": {
+  "zeroback-oneback": [
+   44,
+   43,
+   2.91
+  ],
+  "oneback-twoback": [
+   38,
+   49,
+   2.99
+  ],
+  "zeroback-twoback": [
+   46,
+   41,
+   2.68
+  ],
+  "matbeasy-matbmed": [
+   45,
+   42,
+   2.8
+  ],
+  "matbmed-matbdiff": [
+   48,
+   39,
+   2.74
+  ],
+  "matbeasy-matbdiff": [
+   49,
+   38,
+   3.01
+  ],
+  "zeroback-matbeasy": [
+   43,
+   44,
+   2.97
+  ],
+  "zeroback-matbmed": [
+   46,
+   41,
+   3.08
+  ],
+  "zeroback-matbdiff": [
+   46,
+   41,
+   2.97
+  ],
+  "oneback-matbeasy": [
+   44,
+   43,
+   2.79
+  ],
+  "oneback-matbmed": [
+   46,
+   41,
+   2.68
+  ],
+  "oneback-matbdiff": [
+   51,
+   36,
+   3.0
+  ],
+  "twoback-matbeasy": [
+   48,
+   39,
+   3.0
+  ],
+  "twoback-matbmed": [
+   54,
+   33,
+   2.89
+  ],
+  "twoback-matbdiff": [
+   55,
+   32,
+   2.95
+  ]
+ },
+ "PRIMARY 4 pretrained": {
+  "fixed": [
+   68.47,
+   66.28,
+   70.88
+  ],
+  "balanced": [
+   67.9,
+   65.68,
+   70.36
+  ],
+  "reversed": [
+   67.28,
+   64.86,
+   70.1
+  ],
+  "overstatement": [
+   0.57,
+   -0.19,
+   1.36
+  ]
+ },
+ "4 pretrained, n-back": {
+  "fixed": [
+   58.24,
+   55.68,
+   61.26
+  ],
+  "balanced": [
+   57.97,
+   55.41,
+   61.0
+  ],
+  "reversed": [
+   57.22,
+   54.26,
+   60.81
+  ],
+  "overstatement": [
+   0.27,
+   -0.72,
+   1.26
+  ]
+ },
+ "4 pretrained, MATB": {
+  "fixed": [
+   78.7,
+   75.77,
+   81.49
+  ],
+  "balanced": [
+   77.82,
+   74.74,
+   80.72
+  ],
+  "reversed": [
+   77.34,
+   74.1,
+   80.38
+  ],
+  "overstatement": [
+   0.88,
+   0.08,
+   1.73
+  ]
+ },
+ "4 pretrained, all 15 pairs": {
+  "fixed": [
+   84.86,
+   83.38,
+   86.39
+  ],
+  "balanced": [
+   84.63,
+   83.18,
+   86.16
+  ],
+  "reversed": [
+   84.34,
+   82.82,
+   85.98
+  ],
+  "overstatement": [
+   0.22,
+   -0.13,
+   0.58
+  ]
+ },
+ "untrained twins": {
+  "fixed": [
+   63.96,
+   61.72,
+   66.34
+  ],
+  "balanced": [
+   62.6,
+   60.22,
+   65.27
+  ],
+  "reversed": [
+   61.38,
+   58.7,
+   64.43
+  ],
+  "overstatement": [
+   1.36,
+   0.38,
+   2.39
+  ]
+ },
+ "classical": {
+  "fixed": [
+   63.13,
+   61.39,
+   64.95
+  ],
+  "balanced": [
+   63.58,
+   62.08,
+   65.13
+  ],
+  "reversed": [
+   63.67,
+   62.01,
+   65.38
+  ],
+  "overstatement": [
+   -0.45,
+   -1.04,
+   0.11
+  ]
+ },
+ "ubm_base": {
+  "fixed": [
+   69.07,
+   66.55,
+   71.77
+  ],
+  "balanced": [
+   68.35,
+   65.75,
+   71.13
+  ],
+  "reversed": [
+   67.74,
+   65.01,
+   70.69
+  ],
+  "overstatement": [
+   0.72,
+   -0.24,
+   1.67
+  ]
+ },
+ "labram": {
+  "fixed": [
+   69.35,
+   67.07,
+   71.75
+  ],
+  "balanced": [
+   69.12,
+   66.65,
+   71.79
+  ],
+  "reversed": [
+   67.61,
+   64.6,
+   71.05
+  ],
+  "overstatement": [
+   0.23,
+   -0.75,
+   1.28
+  ]
+ },
+ "cbramod": {
+  "fixed": [
+   69.66,
+   67.29,
+   72.19
+  ],
+  "balanced": [
+   68.5,
+   66.22,
+   71.01
+  ],
+  "reversed": [
+   68.44,
+   65.93,
+   71.24
+  ],
+  "overstatement": [
+   1.15,
+   -0.03,
+   2.36
+  ]
+ },
+ "reve": {
+  "fixed": [
+   65.8,
+   63.3,
+   68.64
+  ],
+  "balanced": [
+   65.61,
+   63.26,
+   68.22
+  ],
+  "reversed": [
+   65.34,
+   62.86,
+   68.18
+  ],
+  "overstatement": [
+   0.19,
+   -0.68,
+   1.09
+  ]
+ },
+ "ubm_base_random": {
+  "fixed": [
+   63.96,
+   61.42,
+   66.52
+  ],
+  "balanced": [
+   62.24,
+   59.82,
+   64.86
+  ],
+  "reversed": [
+   60.34,
+   57.57,
+   63.28
+  ],
+  "overstatement": [
+   1.72,
+   0.52,
+   3.0
+  ]
+ },
+ "labram_random": {
+  "fixed": [
+   63.97,
+   61.52,
+   66.63
+  ],
+  "balanced": [
+   62.95,
+   60.43,
+   65.87
+  ],
+  "reversed": [
+   62.42,
+   59.43,
+   65.83
+  ],
+  "overstatement": [
+   1.01,
+   -0.3,
+   2.21
+  ]
+ },
+ "band_power": {
+  "fixed": [
+   61.68,
+   59.34,
+   64.05
+  ],
+  "balanced": [
+   62.5,
+   60.73,
+   64.27
+  ],
+  "reversed": [
+   62.58,
+   60.72,
+   64.51
+  ],
+  "overstatement": [
+   -0.82,
+   -1.84,
+   0.2
+  ]
+ },
+ "connectivity": {
+  "fixed": [
+   63.85,
+   61.71,
+   65.94
+  ],
+  "balanced": [
+   64.49,
+   62.48,
+   66.46
+  ],
+  "reversed": [
+   64.68,
+   62.5,
+   66.87
+  ],
+  "overstatement": [
+   -0.64,
+   -1.42,
+   0.13
+  ]
+ },
+ "coherence": {
+  "fixed": [
+   63.86,
+   61.48,
+   66.42
+  ],
+  "balanced": [
+   63.76,
+   61.72,
+   65.93
+  ],
+  "reversed": [
+   63.75,
+   61.48,
+   66.12
+  ],
+  "overstatement": [
+   0.1,
+   -1.03,
+   1.27
+  ]
+ },
+ "VERDICT": "FAIL"
+}

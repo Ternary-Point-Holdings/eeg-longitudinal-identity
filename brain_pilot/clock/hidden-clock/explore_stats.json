@@ -1,0 +1,519 @@
+{
+ "registered pretrained primary": [
+  0.807,
+  0.759,
+  0.851
+ ],
+ "pretrained, loudness regressed out": {
+  "primary": [
+   0.751,
+   0.693,
+   0.804
+  ],
+  "S2>S1": [
+   0.804,
+   0.744,
+   0.858
+  ],
+  "S2>S3": [
+   0.698,
+   0.617,
+   0.771
+  ],
+  "S3>S1": [
+   0.5,
+   0.417,
+   0.583
+  ]
+ },
+ "classical, loudness regressed out": {
+  "primary": [
+   0.486,
+   0.425,
+   0.547
+  ],
+  "S2>S1": [
+   0.514,
+   0.447,
+   0.578
+  ],
+  "S2>S3": [
+   0.458,
+   0.378,
+   0.539
+  ],
+  "S3>S1": [
+   0.556,
+   0.478,
+   0.633
+  ]
+ },
+ "pretrained, electrode-averaged read-out": {
+  "primary": [
+   0.833,
+   0.795,
+   0.869
+  ],
+  "S2>S1": [
+   0.915,
+   0.879,
+   0.946
+  ],
+  "S2>S3": [
+   0.752,
+   0.688,
+   0.812
+  ],
+  "S3>S1": [
+   0.581,
+   0.504,
+   0.658
+  ]
+ },
+ "classical original reference": {
+  "primary": [
+   0.538,
+   0.483,
+   0.59
+  ],
+  "S2>S1": [
+   0.583,
+   0.522,
+   0.644
+  ],
+  "S2>S3": [
+   0.492,
+   0.422,
+   0.558
+  ],
+  "S3>S1": [
+   0.517,
+   0.45,
+   0.583
+  ]
+ },
+ "all classical together": {
+  "primary": [
+   0.629,
+   0.558,
+   0.7
+  ],
+  "S2>S1": [
+   0.675,
+   0.583,
+   0.767
+  ],
+  "S2>S3": [
+   0.583,
+   0.483,
+   0.675
+  ],
+  "S3>S1": [
+   0.583,
+   0.492,
+   0.675
+  ]
+ },
+ "all classical + loudness": {
+  "primary": [
+   0.642,
+   0.571,
+   0.712
+  ],
+  "S2>S1": [
+   0.692,
+   0.6,
+   0.783
+  ],
+  "S2>S3": [
+   0.592,
+   0.492,
+   0.692
+  ],
+  "S3>S1": [
+   0.583,
+   0.492,
+   0.675
+  ]
+ },
+ "head-average band power (CAR)": {
+  "primary": [
+   0.642,
+   0.583,
+   0.704
+  ],
+  "S2>S1": [
+   0.667,
+   0.592,
+   0.742
+  ],
+  "S2>S3": [
+   0.617,
+   0.533,
+   0.7
+  ],
+  "S3>S1": [
+   0.583,
+   0.492,
+   0.675
+  ]
+ },
+ "head-average band power (FCz)": {
+  "primary": [
+   0.679,
+   0.617,
+   0.742
+  ],
+  "S2>S1": [
+   0.7,
+   0.617,
+   0.783
+  ],
+  "S2>S3": [
+   0.658,
+   0.567,
+   0.75
+  ],
+  "S3>S1": [
+   0.558,
+   0.458,
+   0.658
+  ]
+ },
+ "pretrained minus best classical found (head-average band power, FCz)": [
+  0.128,
+  0.055,
+  0.196
+ ],
+ "pretrained minus all classical together": [
+  0.178,
+  0.108,
+  0.249
+ ],
+ "pretrained mean read-out minus head-average band power (FCz)": [
+  0.154,
+  0.092,
+  0.216
+ ],
+ "pretrained minus random twins, S2>S3 only (UBM+LaBraM)": [
+  0.138,
+  0.058,
+  0.208
+ ],
+ "reset completeness: S2>S1 minus S2>S3, pretrained": [
+  0.173,
+  0.1,
+  0.25
+ ],
+ "hour clock read across halves (SWU)": {
+  "EC": {
+   "pretrained": [
+    0.392,
+    0.338,
+    0.449
+   ],
+   "classical": [
+    0.504,
+    0.45,
+    0.556
+   ]
+  },
+  "EO": {
+   "pretrained": [
+    0.518,
+    0.467,
+    0.569
+   ],
+   "classical": [
+    0.646,
+    0.596,
+    0.694
+   ]
+  }
+ },
+ "seconds clock read across sessions, pretrained": {
+  "S2>S1": [
+   0.575,
+   0.506,
+   0.644
+  ],
+  "S2>S3": [
+   0.494,
+   0.423,
+   0.562
+  ],
+  "S3>S1": [
+   0.535,
+   0.463,
+   0.608
+  ]
+ },
+ "Clock B pretrained minus classical, pooled": [
+  0.015,
+  -0.015,
+  0.046
+ ],
+ "ds007176 next visit ubm_base": [
+  0.423,
+  0.365,
+  0.485,
+  "p vs flipped, two-sided",
+  0.055
+ ],
+ "ds007176 next visit labram": [
+  0.526,
+  0.466,
+  0.59,
+  "p vs flipped, two-sided",
+  0.8576
+ ],
+ "ds007176 next visit cbramod": [
+  0.541,
+  0.485,
+  0.594,
+  "p vs flipped, two-sided",
+  0.4003
+ ],
+ "ds007176 next visit reve": [
+  0.374,
+  0.299,
+  0.449,
+  "p vs flipped, two-sided",
+  0.0175
+ ],
+ "ds007176 next visit band_power": [
+  0.515,
+  0.464,
+  0.568,
+  "p vs flipped, two-sided",
+  0.8751
+ ],
+ "ds007176 next visit connectivity": [
+  0.483,
+  0.421,
+  0.545,
+  "p vs flipped, two-sided",
+  0.6107
+ ],
+ "ds007176 next visit coherence": [
+  0.504,
+  0.434,
+  0.575,
+  "p vs flipped, two-sided",
+  1.0
+ ],
+ "UNPAIRED AUC of the frozen clock in SWU (different people compared)": {
+  "ubm_base": {
+   "EC": [
+    0.739,
+    0.672
+   ],
+   "EO": [
+    0.81,
+    0.744
+   ]
+  },
+  "labram": {
+   "EC": [
+    0.641,
+    0.561
+   ],
+   "EO": [
+    0.764,
+    0.664
+   ]
+  },
+  "cbramod": {
+   "EC": [
+    0.614,
+    0.549
+   ],
+   "EO": [
+    0.758,
+    0.626
+   ]
+  },
+  "reve": {
+   "EC": [
+    0.771,
+    0.732
+   ],
+   "EO": [
+    0.825,
+    0.781
+   ]
+  },
+  "band_power": {
+   "EC": [
+    0.522,
+    0.515
+   ],
+   "EO": [
+    0.527,
+    0.517
+   ]
+  },
+  "connectivity": {
+   "EC": [
+    0.51,
+    0.476
+   ],
+   "EO": [
+    0.619,
+    0.482
+   ]
+  },
+  "coherence": {
+   "EC": [
+    0.548,
+    0.493
+   ],
+   "EO": [
+    0.549,
+    0.427
+   ]
+  }
+ },
+ "raw SWU: share of people higher in S2": {
+  "delta1-4": {
+   "EC": [
+    0.57,
+    0.5
+   ],
+   "EO": [
+    0.45,
+    0.38
+   ]
+  },
+  "theta4-8": {
+   "EC": [
+    0.68,
+    0.6
+   ],
+   "EO": [
+    0.57,
+    0.57
+   ]
+  },
+  "alpha8-13": {
+   "EC": [
+    0.68,
+    0.77
+   ],
+   "EO": [
+    0.63,
+    0.57
+   ]
+  },
+  "beta13-30": {
+   "EC": [
+    0.72,
+    0.7
+   ],
+   "EO": [
+    0.7,
+    0.58
+   ]
+  },
+  "gamma30-45": {
+   "EC": [
+    0.7,
+    0.58
+   ],
+   "EO": [
+    0.58,
+    0.47
+   ]
+  },
+  "hf52-75": {
+   "EC": [
+    0.63,
+    0.5
+   ],
+   "EO": [
+    0.65,
+    0.45
+   ]
+  },
+  "line49-51": {
+   "EC": [
+    0.68,
+    0.58
+   ],
+   "EO": [
+    0.65,
+    0.52
+   ]
+  },
+  "slow0.1-1": {
+   "EC": [
+    0.72,
+    0.5
+   ],
+   "EO": [
+    0.68,
+    0.57
+   ]
+  },
+  "alpha_centre": {
+   "EC": [
+    0.55,
+    0.53
+   ],
+   "EO": [
+    0.37,
+    0.48
+   ]
+  }
+ },
+ "combined pretrained clock (mean of four): share ordered right": {
+  "EC": [
+   0.917,
+   0.7
+  ],
+  "EO": [
+   0.917,
+   0.8
+  ]
+ },
+ "clock change after removing high frequency + mains (52-75, 49-51 Hz)": {
+  "S2>S1": {
+   "mean clock change": 0.916,
+   "still there at zero raw change": 0.844,
+   "95%": [
+    0.677,
+    1.022
+   ],
+   "R2": 0.06
+  },
+  "S2>S3": {
+   "mean clock change": 0.683,
+   "still there at zero raw change": 0.671,
+   "95%": [
+    0.448,
+    0.907
+   ],
+   "R2": 0.03
+  }
+ },
+ "clock change after removing all nine raw quantities": {
+  "S2>S1": {
+   "mean clock change": 0.916,
+   "still there at zero raw change": 0.687,
+   "95%": [
+    0.527,
+    0.841
+   ],
+   "R2": 0.33
+  },
+  "S2>S3": {
+   "mean clock change": 0.683,
+   "still there at zero raw change": 0.291,
+   "95%": [
+    0.086,
+    0.538
+   ],
+   "R2": 0.55
+  }
+ }
+}

@@ -18,6 +18,13 @@ Banville, H., d'Ascoli, S., Dahan, S., Rapin, J., Careil, M., Benchetrit, Y.,
 \newblock {NeuralBench}: A unifying framework to benchmark {NeuroAI} models.
 \newblock {\em arXiv preprint arXiv:2605.08495}.
 
+\bibitem[Benwell et~al., 2019]{benwell2019alpha}
+Benwell, C. S.~Y., London, R.~E., Tagliabue, C.~F., Veniero, D., Gross, J.,
+  Keitel, C., and Thut, G. (2019).
+\newblock Frequency and power of human alpha oscillations drift systematically
+  with time-on-task.
+\newblock {\em NeuroImage}, 192:101--114.
+
 \bibitem[Chen et~al., 2010]{chen2010oas}
 Chen, Y., Wiesel, A., Eldar, Y.~C., and Hero, A.~O. (2010).
 \newblock Shrinkage algorithms for {MMSE} covariance estimation.
@@ -98,6 +105,13 @@ Henao~Isaza, V., Cadavid~Castro, V., Zapata~Saldarriaga, L.~M., Mantilla-Ramos,
 \newblock {\em Biomedical Signal Processing and Control}, page 109484.
 \newblock OpenNeuro accession ds007176, v1.0.2.
 
+\bibitem[Hinss et~al., 2023]{hinss2023cogbci}
+Hinss, M.~F., Jahanpour, E.~S., Somon, B., Pluchon, L., Dehais, F., and Roy,
+  R.~N. (2023).
+\newblock Open multi-session and multi-task {EEG} cognitive dataset for passive
+  brain-computer interface applications.
+\newblock {\em Scientific Data}, 10:85.
+
 \bibitem[Holm, 1979]{holm1979simple}
 Holm, S. (1979).
 \newblock A simple sequentially rejective multiple test procedure.
@@ -160,6 +174,12 @@ Politanskaia, P., Bywater, J., Finley, A.~J., Keage, H. A.~D., Kelley, N.~J.,
   {EEG}: Evidence from a five-year follow-up.
 \newblock {\em Cerebral Cortex}, 36(7):bhag113.
 
+\bibitem[Ravishankar et~al., 2026]{ravishankar2026handwriting}
+Ravishankar, S., Ghosh, I., Zajzon, N., Fei, T., and de~Sa, V. (2026).
+\newblock Handwriting decoding as a challenging motor task for {EEG} foundation
+  models.
+\newblock {\em arXiv preprint arXiv:2605.15698}.
+
 \bibitem[Solomonoff et~al., 2005]{solomonoff2005nap}
 Solomonoff, A., Campbell, W.~M., and Boardman, I. (2005).
 \newblock Advances in channel compensation for {SVM} speaker recognition.
@@ -198,6 +218,12 @@ Zare, M. (2026).
 \newblock A negative-control protocol for clinical {EEG} foundation-model
   benchmarks: Dataset identity and external-cohort stress testing.
 \newblock {\em arXiv preprint arXiv:2607.24519}.
+
+\bibitem[Zhang et~al., 2026]{zhang2026stew}
+Zhang, L., Kambhampati, R., Roy, S., Abdulla, A., and Bu, B. (2026).
+\newblock Rest, identity, or artefact? {A}uditing what {EEG} workload
+  classifiers learn on {STEW}.
+\newblock {\em arXiv preprint arXiv:2612.40910}.
 
 \bibitem[Zhang et~al., 2021]{zhang2021brainsci}
 Zhang, Y., Li, M., Shen, H., and Hu, D. (2021).

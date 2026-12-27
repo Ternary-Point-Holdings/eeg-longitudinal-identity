@@ -1,0 +1,215 @@
+{
+ "shared_electrodes": [
+  "Fp1",
+  "Fp2",
+  "F7",
+  "F3",
+  "Fz",
+  "F4",
+  "F8",
+  "FC5",
+  "FC1",
+  "FC2",
+  "FC6",
+  "T7",
+  "C3",
+  "C4",
+  "T8",
+  "CP5",
+  "CP1",
+  "CP2",
+  "CP6",
+  "TP10",
+  "P7",
+  "P3",
+  "Pz",
+  "P4",
+  "P8",
+  "O1",
+  "Oz",
+  "O2",
+  "AF7",
+  "AF3",
+  "AF4",
+  "AF8",
+  "F5",
+  "F1",
+  "F2",
+  "F6",
+  "FT9",
+  "FT7",
+  "FC3",
+  "FC4",
+  "FT8",
+  "FT10",
+  "C5",
+  "C1",
+  "C2",
+  "C6",
+  "TP7",
+  "CP3",
+  "CPz",
+  "CP4",
+  "TP8",
+  "P5",
+  "P1",
+  "P2",
+  "P6",
+  "PO7",
+  "PO3",
+  "POz",
+  "PO4",
+  "PO8"
+ ],
+ "1a primary": [
+  85.78,
+  82.04,
+  89.37
+ ],
+ "1a p vs flipped": 0.0004997501249375312,
+ "1a flip sd": 5.32,
+ "1a ubm_base": [
+  85.06,
+  79.31,
+  90.23
+ ],
+ "1a labram": [
+  83.91,
+  78.16,
+  89.08
+ ],
+ "1a cbramod": [
+  80.46,
+  74.71,
+  85.63
+ ],
+ "1a reve": [
+  93.68,
+  89.08,
+  97.7
+ ],
+ "1a band_power": [
+  66.67,
+  59.77,
+  74.14
+ ],
+ "1a connectivity": [
+  68.97,
+  60.34,
+  77.01
+ ],
+ "1a coherence": [
+  64.94,
+  59.77,
+  70.69
+ ],
+ "1a bp_car": [
+  50.0,
+  43.1,
+  56.32
+ ],
+ "1a bp_fcz": [
+  52.3,
+  44.25,
+  60.34
+ ],
+ "1a loudness": [
+  60.92,
+  52.3,
+  68.97
+ ],
+ "1a pretrained without Meta": [
+  86.02,
+  81.8,
+  90.04
+ ],
+ "1a primary EC": [
+  86.21,
+  81.61,
+  90.52
+ ],
+ "1a primary EO": [
+  85.34,
+  80.75,
+  89.66
+ ],
+ "1a best simple baseline": "loudness",
+ "1a lead over it": [
+  24.86,
+  16.81,
+  33.19
+ ],
+ "1a PASS": true,
+ "1b ubm_base_mean": [
+  58.56,
+  52.18,
+  65.0
+ ],
+ "1b residual ubm_base_mean": [
+  57.09,
+  51.41,
+  62.98
+ ],
+ "1b shuffled owner (mean of 200)": 49.79,
+ "1b labram_mean": [
+  57.78,
+  51.37,
+  64.53
+ ],
+ "1b residual labram_mean": [
+  57.7,
+  50.26,
+  65.29
+ ],
+ "1b cbramod_mean": [
+  54.99,
+  48.5,
+  61.76
+ ],
+ "1b residual cbramod_mean": [
+  62.27,
+  55.51,
+  69.05
+ ],
+ "1b reve_mean": [
+  61.84,
+  52.22,
+  71.12
+ ],
+ "1b residual reve_mean": [
+  64.08,
+  54.84,
+  72.95
+ ],
+ "1b ubm_base_random_mean": [
+  51.23,
+  45.11,
+  57.64
+ ],
+ "1b residual ubm_base_random_mean": [
+  52.78,
+  46.77,
+  59.17
+ ],
+ "1b labram_random_mean": [
+  49.32,
+  43.43,
+  55.58
+ ],
+ "1b residual labram_random_mean": [
+  52.29,
+  46.58,
+  58.38
+ ],
+ "1b band_power_car": [
+  55.64,
+  48.26,
+  63.42
+ ],
+ "1b residual band_power_car": [
+  59.71,
+  51.58,
+  67.9
+ ],
+ "1b PASS": false
+}

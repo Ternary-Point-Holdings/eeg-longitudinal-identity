@@ -1,0 +1,352 @@
+{
+ "noamp_ubm_base|EC": {
+  "cv": 0.957,
+  "lam": 10.0,
+  "S2>S1": 0.85,
+  "S2>S3": 0.717,
+  "S3>S1": 0.45
+ },
+ "noamp_labram|EC": {
+  "cv": 0.928,
+  "lam": 10.0,
+  "S2>S1": 0.7,
+  "S2>S3": 0.6,
+  "S3>S1": 0.467
+ },
+ "noamp_cbramod|EC": {
+  "cv": 0.93,
+  "lam": 10.0,
+  "S2>S1": 0.683,
+  "S2>S3": 0.6,
+  "S3>S1": 0.583
+ },
+ "noamp_reve|EC": {
+  "cv": 0.962,
+  "lam": 100.0,
+  "S2>S1": 0.867,
+  "S2>S3": 0.783,
+  "S3>S1": 0.467
+ },
+ "fcz_band_power|EC": {
+  "cv": 0.938,
+  "lam": 0.1,
+  "S2>S1": 0.667,
+  "S2>S3": 0.55,
+  "S3>S1": 0.517
+ },
+ "headmean_fcz_band_power|EC": {
+  "cv": 0.841,
+  "lam": 100.0,
+  "S2>S1": 0.75,
+  "S2>S3": 0.8,
+  "S3>S1": 0.467
+ },
+ "fcz_connectivity|EC": {
+  "cv": 0.974,
+  "lam": 1.0,
+  "S2>S1": 0.467,
+  "S2>S3": 0.5,
+  "S3>S1": 0.483
+ },
+ "fcz_coherence|EC": {
+  "cv": 0.928,
+  "lam": 0.1,
+  "S2>S1": 0.533,
+  "S2>S3": 0.483,
+  "S3>S1": 0.533
+ },
+ "noamp_band_power|EC": {
+  "cv": 0.88,
+  "lam": 1.0,
+  "S2>S1": 0.567,
+  "S2>S3": 0.533,
+  "S3>S1": 0.483
+ },
+ "headmean_band_power|EC": {
+  "cv": 0.841,
+  "lam": 10.0,
+  "S2>S1": 0.65,
+  "S2>S3": 0.7,
+  "S3>S1": 0.5
+ },
+ "noamp_connectivity|EC": {
+  "cv": 0.925,
+  "lam": 1.0,
+  "S2>S1": 0.45,
+  "S2>S3": 0.467,
+  "S3>S1": 0.5
+ },
+ "noamp_coherence|EC": {
+  "cv": 0.885,
+  "lam": 1.0,
+  "S2>S1": 0.467,
+  "S2>S3": 0.467,
+  "S3>S1": 0.55
+ },
+ "classical_all|EC": {
+  "cv": 0.981,
+  "lam": 0.1,
+  "S2>S1": 0.65,
+  "S2>S3": 0.633,
+  "S3>S1": 0.5
+ },
+ "classical_all+loudness|EC": {
+  "cv": 0.981,
+  "lam": 0.1,
+  "S2>S1": 0.667,
+  "S2>S3": 0.667,
+  "S3>S1": 0.5
+ },
+ "mean_ubm_base|EC": {
+  "cv": 1.0,
+  "lam": 1.0,
+  "S2>S1": 0.933,
+  "S2>S3": 0.8,
+  "S3>S1": 0.533
+ },
+ "mean_labram|EC": {
+  "cv": 0.993,
+  "lam": 0.1,
+  "S2>S1": 0.867,
+  "S2>S3": 0.667,
+  "S3>S1": 0.65
+ },
+ "mean_cbramod|EC": {
+  "cv": 0.99,
+  "lam": 0.1,
+  "S2>S1": 0.767,
+  "S2>S3": 0.55,
+  "S3>S1": 0.617
+ },
+ "mean_reve|EC": {
+  "cv": 1.0,
+  "lam": 100.0,
+  "S2>S1": 0.967,
+  "S2>S3": 0.883,
+  "S3>S1": 0.55
+ },
+ "cross|ubm_base|EC": {
+  "cos_AB": 0.045,
+  "A_on_halves": 0.372,
+  "B S2>S1": 0.567,
+  "B S2>S3": 0.517,
+  "B S3>S1": 0.517
+ },
+ "cross|labram|EC": {
+  "cos_AB": 0.053,
+  "A_on_halves": 0.456,
+  "B S2>S1": 0.483,
+  "B S2>S3": 0.433,
+  "B S3>S1": 0.567
+ },
+ "cross|cbramod|EC": {
+  "cos_AB": -0.026,
+  "A_on_halves": 0.422,
+  "B S2>S1": 0.567,
+  "B S2>S3": 0.467,
+  "B S3>S1": 0.583
+ },
+ "cross|reve|EC": {
+  "cos_AB": 0.004,
+  "A_on_halves": 0.317,
+  "B S2>S1": 0.433,
+  "B S2>S3": 0.317,
+  "B S3>S1": 0.55
+ },
+ "cross|band_power|EC": {
+  "cos_AB": 0.148,
+  "A_on_halves": 0.489,
+  "B S2>S1": 0.533,
+  "B S2>S3": 0.283,
+  "B S3>S1": 0.683
+ },
+ "cross|connectivity|EC": {
+  "cos_AB": 0.138,
+  "A_on_halves": 0.489,
+  "B S2>S1": 0.733,
+  "B S2>S3": 0.367,
+  "B S3>S1": 0.733
+ },
+ "cross|coherence|EC": {
+  "cos_AB": 0.077,
+  "A_on_halves": 0.533,
+  "B S2>S1": 0.5,
+  "B S2>S3": 0.417,
+  "B S3>S1": 0.6
+ },
+ "noamp_ubm_base|EO": {
+  "cv": 0.962,
+  "lam": 10.0,
+  "S2>S1": 0.883,
+  "S2>S3": 0.75,
+  "S3>S1": 0.5
+ },
+ "noamp_labram|EO": {
+  "cv": 0.935,
+  "lam": 10.0,
+  "S2>S1": 0.767,
+  "S2>S3": 0.633,
+  "S3>S1": 0.583
+ },
+ "noamp_cbramod|EO": {
+  "cv": 0.923,
+  "lam": 10.0,
+  "S2>S1": 0.75,
+  "S2>S3": 0.7,
+  "S3>S1": 0.5
+ },
+ "noamp_reve|EO": {
+  "cv": 0.976,
+  "lam": 100.0,
+  "S2>S1": 0.933,
+  "S2>S3": 0.8,
+  "S3>S1": 0.45
+ },
+ "fcz_band_power|EO": {
+  "cv": 0.925,
+  "lam": 0.1,
+  "S2>S1": 0.617,
+  "S2>S3": 0.45,
+  "S3>S1": 0.467
+ },
+ "headmean_fcz_band_power|EO": {
+  "cv": 0.825,
+  "lam": 100.0,
+  "S2>S1": 0.65,
+  "S2>S3": 0.517,
+  "S3>S1": 0.65
+ },
+ "fcz_connectivity|EO": {
+  "cv": 0.964,
+  "lam": 1.0,
+  "S2>S1": 0.65,
+  "S2>S3": 0.5,
+  "S3>S1": 0.517
+ },
+ "fcz_coherence|EO": {
+  "cv": 0.906,
+  "lam": 0.1,
+  "S2>S1": 0.567,
+  "S2>S3": 0.467,
+  "S3>S1": 0.583
+ },
+ "noamp_band_power|EO": {
+  "cv": 0.885,
+  "lam": 1.0,
+  "S2>S1": 0.5,
+  "S2>S3": 0.467,
+  "S3>S1": 0.567
+ },
+ "headmean_band_power|EO": {
+  "cv": 0.851,
+  "lam": 100.0,
+  "S2>S1": 0.683,
+  "S2>S3": 0.533,
+  "S3>S1": 0.667
+ },
+ "noamp_connectivity|EO": {
+  "cv": 0.928,
+  "lam": 1.0,
+  "S2>S1": 0.55,
+  "S2>S3": 0.417,
+  "S3>S1": 0.6
+ },
+ "noamp_coherence|EO": {
+  "cv": 0.87,
+  "lam": 0.1,
+  "S2>S1": 0.55,
+  "S2>S3": 0.4,
+  "S3>S1": 0.633
+ },
+ "classical_all|EO": {
+  "cv": 0.962,
+  "lam": 0.1,
+  "S2>S1": 0.7,
+  "S2>S3": 0.533,
+  "S3>S1": 0.667
+ },
+ "classical_all+loudness|EO": {
+  "cv": 0.964,
+  "lam": 0.1,
+  "S2>S1": 0.717,
+  "S2>S3": 0.517,
+  "S3>S1": 0.667
+ },
+ "mean_ubm_base|EO": {
+  "cv": 0.998,
+  "lam": 0.1,
+  "S2>S1": 1.0,
+  "S2>S3": 0.783,
+  "S3>S1": 0.567
+ },
+ "mean_labram|EO": {
+  "cv": 0.971,
+  "lam": 1.0,
+  "S2>S1": 0.9,
+  "S2>S3": 0.7,
+  "S3>S1": 0.583
+ },
+ "mean_cbramod|EO": {
+  "cv": 0.95,
+  "lam": 1.0,
+  "S2>S1": 0.9,
+  "S2>S3": 0.75,
+  "S3>S1": 0.617
+ },
+ "mean_reve|EO": {
+  "cv": 1.0,
+  "lam": 1.0,
+  "S2>S1": 0.983,
+  "S2>S3": 0.883,
+  "S3>S1": 0.533
+ },
+ "cross|ubm_base|EO": {
+  "cos_AB": 0.089,
+  "A_on_halves": 0.539,
+  "B S2>S1": 0.667,
+  "B S2>S3": 0.6,
+  "B S3>S1": 0.533
+ },
+ "cross|labram|EO": {
+  "cos_AB": 0.102,
+  "A_on_halves": 0.578,
+  "B S2>S1": 0.617,
+  "B S2>S3": 0.533,
+  "B S3>S1": 0.483
+ },
+ "cross|cbramod|EO": {
+  "cos_AB": 0.06,
+  "A_on_halves": 0.5,
+  "B S2>S1": 0.617,
+  "B S2>S3": 0.517,
+  "B S3>S1": 0.517
+ },
+ "cross|reve|EO": {
+  "cos_AB": 0.089,
+  "A_on_halves": 0.456,
+  "B S2>S1": 0.65,
+  "B S2>S3": 0.567,
+  "B S3>S1": 0.533
+ },
+ "cross|band_power|EO": {
+  "cos_AB": 0.328,
+  "A_on_halves": 0.667,
+  "B S2>S1": 0.55,
+  "B S2>S3": 0.533,
+  "B S3>S1": 0.533
+ },
+ "cross|connectivity|EO": {
+  "cos_AB": 0.089,
+  "A_on_halves": 0.617,
+  "B S2>S1": 0.65,
+  "B S2>S3": 0.467,
+  "B S3>S1": 0.55
+ },
+ "cross|coherence|EO": {
+  "cos_AB": 0.13,
+  "A_on_halves": 0.656,
+  "B S2>S1": 0.5,
+  "B S2>S3": 0.517,
+  "B S3>S1": 0.533
+ }
+}

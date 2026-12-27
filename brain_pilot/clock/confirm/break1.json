@@ -1,0 +1,33 @@
+{
+ "unpaired AUC (different people compared)": 0.665,
+ "loudness removed": [
+  82.04,
+  77.87,
+  86.06
+ ],
+ "plain mean difference": [
+  79.31,
+  75.0,
+  83.33
+ ],
+ "front electrodes only": [
+  82.9,
+  79.45,
+  86.21
+ ],
+ "back electrodes only": [
+  79.31,
+  75.0,
+  83.48
+ ],
+ "start of next week read as EARLIER than end of this week": [
+  77.37,
+  71.77,
+  82.97
+ ],
+ "calendar: later week's start read as later (expect 50)": [
+  50.0,
+  44.18,
+  55.82
+ ]
+}
