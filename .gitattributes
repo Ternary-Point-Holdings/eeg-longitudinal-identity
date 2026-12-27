@@ -1,3 +1,4 @@
 # Hashed records: keep the exact bytes
 brain_pilot/clock/confirm/SPEC*.md -text
 brain_pilot/clock/confirm/*.sha256 -text
+brain_pilot/PRE_REGISTRATION.md -text
