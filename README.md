@@ -1,7 +1,7 @@
 # Session Identity Is Not Longitudinal Identity: Auditing and Calibrating EEG Foundation Models Across Years
 
-**Author:** Nishant Bhargava (Ternary Point Holdings — Independent Research; Undergraduate Student, Purdue University)  
-**Correspondence:** `nbhargava@ternarypoint.com` · `bharga57@purdue.edu`
+**Author:** Nishant Bhargava (Purdue University)  
+**Correspondence:** `bharga57@purdue.edu`
 
 ---
 
@@ -33,9 +33,8 @@ A fourth dataset, COG-BCI ([Zenodo 7413650](https://doi.org/10.5281/zenodo.74136
 ```text
 .
 ├── paper/
-│   ├── main.pdf                  # Compiled 24-page preprint
+│   ├── main.pdf                  # Compiled 25-page preprint
 │   ├── main.tex                  # LaTeX source
-│   ├── arxiv_modern.sty          # Custom portable arXiv preprint style
 │   ├── references.bib            # Primary-verified BibTeX references
 │   ├── main.bbl                  # Compiled bibliography for arXiv
 │   ├── figures/                  # Vector PDF figures (fig1–fig8, fig6_emergent, figS1)
@@ -56,10 +55,7 @@ All figures and tables in `paper/` are generated deterministically from the logg
 ```bash
 # 1. Regenerate all vector figures (Python 3.10+, numpy, scipy, matplotlib)
 python paper/scripts/make_fig1.py
-python paper/scripts/make_figs_2_3_4.py
-python paper/scripts/make_figs_5_6_7.py
-python paper/scripts/make_fig_mechanisms.py
-python paper/scripts/make_fig8_clock.py
+python -X utf8 paper/scripts/plain_figures.py   # runs the other make_fig*.py scripts and applies the paper's plain style
 
 # 2. Compile the LaTeX preprint
 cd paper

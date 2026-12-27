@@ -1,6 +1,6 @@
 """Every number in the clock section, recomputed or read from the logged outputs, and searched for in main.tex."""
 import json, re
-B="C:/Users/opnin/eeg-identity-paper/"; C=B+"brain_pilot/clock/confirm/"; H=B+"brain_pilot/clock/hidden-clock/"
+B=__import__("pathlib").Path(__file__).resolve().parents[2].as_posix()+"/"; C=B+"brain_pilot/clock/confirm/"; H=B+"brain_pilot/clock/hidden-clock/"
 tex=open(B+"paper/main.tex",encoding="utf8").read(); J=lambda p:json.load(open(p))
 t,o,b,s,e=J(C+"test1_fcz.json"),J(C+"test1_orig.json"),J(C+"break1.json"),J(H+"summary.json"),J(H+"explore_stats.json"); w,c=J(C+"test2_swu.json"),J(C+"test2_cog.json"); f=J(B+"paper/scripts/clock_figure_data.json"); P="PRIMARY 4 pretrained"
 flat={}

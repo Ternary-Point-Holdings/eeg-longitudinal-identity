@@ -2,8 +2,8 @@
 from pathlib import Path
 import fitz
 
-PDF = Path(r"C:\Users\opnin\eeg-identity-paper\paper\main.pdf")
-OUT = Path(r"C:\Users\opnin\eeg-identity-paper\paper\scripts\_pdf_preview")
+PDF = Path(__file__).resolve().parents[1] / "main.pdf"
+OUT = Path(__file__).resolve().parent / "_pdf_preview"
 OUT.mkdir(parents=True, exist_ok=True)
 
 doc = fitz.open(PDF)

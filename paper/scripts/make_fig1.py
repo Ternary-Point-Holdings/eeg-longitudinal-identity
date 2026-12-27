@@ -1,213 +1,95 @@
-"""Figure 1: Editorial Nature Neuroscience / Meta FAIR style conceptual overview.
-Designed at EXACT physical print width (6.6 inches) so every font renders at true
-typographic size (6.5-10.5 pt) in the compiled arXiv PDF with zero downscaling blur.
+"""Figure 1: which recordings are compared (a), and when each cohort was recorded (b).
+
+Panel (a) is a schematic: its traces are synthetic. Panel (b) uses the real retest intervals on a log time axis.
 """
 from pathlib import Path
-import numpy as np
 import matplotlib as mpl
+mpl.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyBboxPatch, Polygon
+import numpy as np
+from matplotlib.patches import Circle, Ellipse, FancyBboxPatch, Polygon
 
-OUT = Path(r"C:\Users\opnin\eeg-identity-paper\paper\figures")
-OUT.mkdir(parents=True, exist_ok=True)
-
-mpl.rcParams.update({
-    "font.family": "sans-serif",
-    "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-    "pdf.fonttype": 42,
-    "ps.fonttype": 42,
-    "figure.facecolor": "white",
-})
-
-INK       = "#111827"
-SLATE     = "#475569"
-BORDER    = "#CBD5E1"
-BG_SOFT   = "#F8FAFC"
-COBALT    = "#1D4E89"
-COBALT_LT = "#EEF4FA"
-TEAL      = "#00798C"
-TEAL_LT   = "#EBF6F8"
-CORAL     = "#D1495B"
-CORAL_LT  = "#FDF0F2"
-OCHRE     = "#B86E14"
-OCHRE_LT  = "#FEF8EB"
+OUT = Path(__file__).resolve().parent.parent / "figures"
+mpl.rcParams.update({"font.family": "Times New Roman", "font.size": 9, "pdf.fonttype": 42, "ps.fonttype": 42})
+NAVY, TEAL, CORAL = "#1D4E89", "#00798C", "#D1495B"
+INK, SOFT, LINE = "#1F2933", "#6B7785", "#C9D1DA"
+W, H = 6.5, 4.25
+fig = plt.figure(figsize=(W, H))
+ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, W); ax.set_ylim(0, H); ax.axis("off")
+rng = np.random.default_rng(4)
 
 
-def rbox(ax, x, y, w, h, fc="white", ec=BORDER, lw=0.75, r=0.14, z=2, ls="-"):
-    p = FancyBboxPatch(
-        (x, y), w, h,
-        boxstyle=f"round,pad=0,rounding_size={r}",
-        facecolor=fc, edgecolor=ec, linewidth=lw, linestyle=ls, zorder=z
-    )
-    ax.add_patch(p)
+def text(x, y, s, **k): return ax.text(x, y, s, **{"ha": "center", "va": "center", "color": INK, **k})
 
 
-def draw_head(ax, cx, cy, rad):
-    nose = Polygon(
-        [(cx - 0.16 * rad, cy + 0.94 * rad), (cx, cy + 1.15 * rad), (cx + 0.16 * rad, cy + 0.94 * rad)],
-        closed=True, facecolor="#FFFFFF", edgecolor=SLATE, lw=0.85, zorder=3
-    )
-    ax.add_patch(nose)
-    for sgn in (-1, 1):
-        ear = FancyBboxPatch(
-            (cx + sgn * 0.95 * rad - (0.06 if sgn > 0 else 0.12) * rad, cy - 0.17 * rad),
-            0.18 * rad, 0.34 * rad, boxstyle="round,pad=0,rounding_size=0.08",
-            facecolor="#FFFFFF", edgecolor=SLATE, lw=0.75, zorder=2
-        )
-        ax.add_patch(ear)
-    ax.add_patch(Circle((cx, cy), rad, facecolor="#FFFFFF", edgecolor=INK, lw=1.0, zorder=3))
-    for r_f, n in [(0.0, 1), (0.34, 6), (0.64, 12), (0.85, 16)]:
-        for k in range(n):
-            th = 2 * np.pi * k / n + (np.pi / 12 if r_f > 0.5 else 0)
-            col = COBALT if r_f <= 0.4 else (TEAL if r_f <= 0.7 else SLATE)
-            ax.add_patch(Circle((cx + r_f * rad * np.cos(th), cy + r_f * rad * np.sin(th)),
-                                0.042 * rad, facecolor=col, edgecolor="none", alpha=0.85, zorder=4))
+def head(x, y, r, shift, col):
+    """Head from above with an electrode cap; `shift` moves the cap a little, as re-application does."""
+    ax.add_patch(Polygon([(x - .15 * r, y + .97 * r), (x, y + 1.2 * r), (x + .15 * r, y + .97 * r)], closed=False, fill=False, ec=INK, lw=.8, joinstyle="round"))
+    for s in (-1, 1): ax.add_patch(Ellipse((x + s * 1.04 * r, y), .17 * r, .42 * r, fc="white", ec=INK, lw=.8))
+    ax.add_patch(Circle((x, y), r, fc="white", ec=INK, lw=.8, zorder=2))
+    a, dx, dy = shift
+    pts = [(0, 0)] + [(.4 * np.cos(t), .4 * np.sin(t)) for t in np.arange(6) * np.pi / 3] + [(.75 * np.cos(t), .75 * np.sin(t)) for t in np.arange(12) * np.pi / 6 + .26]
+    for px, py in pts:
+        qx, qy = px * np.cos(a) - py * np.sin(a) + dx, px * np.sin(a) + py * np.cos(a) + dy
+        ax.add_patch(Circle((x + r * qx, y + r * qy), .068 * r, fc=col, ec="none", zorder=3))
 
 
-def draw_eeg(ax, x0, y0, w, h, seed, col):
-    rng = np.random.default_rng(seed)
-    t = np.linspace(0, 1, 180)
-    for ch in range(3):
-        base = y0 + (ch + 0.5) * (h / 3.0)
-        sig = (
-            0.22 * np.sin(2 * np.pi * (4.5 + 0.8 * ch) * t + rng.uniform(0, 6))
-            + 0.14 * np.sin(2 * np.pi * 10.5 * t + rng.uniform(0, 6))
-            + 0.06 * rng.normal(size=t.size)
-        )
-        ax.plot(x0 + t * w, base + sig * (h / 3.2), color=col, lw=0.70, alpha=0.92, zorder=4)
+def trace(n, f):
+    t = np.linspace(0, 1, n); e = np.convolve(rng.normal(size=n), np.hanning(n // 6), "same"); e = .35 + .65 * (e - e.min()) / np.ptp(e)
+    s = np.convolve(rng.normal(size=n), np.hanning(9), "same")
+    return e * np.sin(2 * np.pi * f * t + rng.uniform(0, 6) + .7 * np.cumsum(rng.normal(size=n)) / np.sqrt(n)) + .28 * s / s.std()
 
 
-def make_fig1():
-    # EXACT physical print width: 6.6 in x 4.28 in (13.2 x 8.56 data units -> 1 unit = 0.5 in)
-    fig = plt.figure(figsize=(6.6, 4.28), dpi=300)
-    ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 13.2)
-    ax.set_ylim(0, 8.56)
-    ax.set_aspect("equal")
-    ax.axis("off")
-
-    # ==========================================================================
-    # TOP ROW (y = 5.05 .. 8.42): THE CORE CONCEPTUAL CONTRAST (a)
-    # ==========================================================================
-    ax.text(0.15, 8.38, "a", fontsize=10.5, fontweight="bold", color=INK, va="top", ha="left")
-    ax.text(0.46, 8.36, "The Core Confound: Within-Recording Signature vs. Multi-Year Longitudinal Identity",
-            fontsize=8.4, fontweight="bold", color=INK, va="top", ha="left")
-
-    # Left card: Within-recording audit (confounded)
-    rbox(ax, 0.15, 5.08, 6.20, 2.86, fc=CORAL_LT, ec="#EFC2C9", lw=0.8, r=0.16, z=1)
-    ax.text(0.36, 7.75, "Single-Recording Audits (Confounded)",
-            fontsize=7.8, fontweight="bold", color=CORAL, va="top")
-    ax.text(0.36, 7.42, "Train & test windows share one cap fit, impedance & state",
-            fontsize=6.5, color=SLATE, va="top")
-
-    draw_head(ax, 0.98, 6.22, 0.55)
-
-    rbox(ax, 1.78, 5.64, 1.88, 1.28, fc="white", ec=CORAL, lw=0.75, r=0.10, z=2)
-    ax.text(2.72, 6.76, "First half (0–80 s)", fontsize=6.0, fontweight="bold", color=INK, ha="center")
-    draw_eeg(ax, 1.88, 5.71, 1.68, 0.90, 11, SLATE)
-
-    ax.annotate("", xy=(4.24, 6.26), xytext=(3.72, 6.26),
-                arrowprops=dict(arrowstyle="-|>,head_length=0.38,head_width=0.22", color=CORAL, lw=1.15))
-    ax.text(3.98, 6.46, "min", fontsize=6.0, color=CORAL, fontweight="bold", ha="center")
-
-    rbox(ax, 4.28, 5.64, 1.88, 1.28, fc="white", ec=CORAL, lw=0.75, r=0.10, z=2)
-    ax.text(5.22, 6.76, "Second half (80–160 s)", fontsize=5.9, fontweight="bold", color=INK, ha="center")
-    draw_eeg(ax, 4.38, 5.71, 1.68, 0.90, 12, CORAL)
-
-    ax.text(3.25, 5.28, "Same cap & state  →  99–100% Rank-1, 0.3% EER",
-            fontsize=6.3, fontweight="bold", color=CORAL, ha="center")
-
-    # Right card: Longitudinal cross-visit audit (true test)
-    rbox(ax, 6.65, 5.08, 6.40, 2.86, fc=COBALT_LT, ec="#BBD3EC", lw=0.8, r=0.16, z=1)
-    ax.text(6.86, 7.75, "Longitudinal Cross-Visit Audit (True Identity)",
-            fontsize=7.8, fontweight="bold", color=COBALT, va="top")
-    ax.text(6.86, 7.42, "Cap removed, re-applied & re-recorded 1 month to 5 years later",
-            fontsize=6.5, color=SLATE, va="top")
-
-    draw_head(ax, 7.48, 6.22, 0.55)
-
-    rbox(ax, 8.26, 5.64, 1.68, 1.28, fc="white", ec=COBALT, lw=0.75, r=0.10, z=2)
-    ax.text(9.10, 6.76, "Visit 1", fontsize=6.2, fontweight="bold", color=COBALT, ha="center")
-    draw_eeg(ax, 8.36, 5.71, 1.48, 0.90, 21, COBALT)
-
-    ax.annotate("", xy=(11.08, 6.26), xytext=(10.02, 6.26),
-                arrowprops=dict(arrowstyle="-|>,head_length=0.38,head_width=0.22", color=COBALT, lw=1.2))
-    ax.text(10.55, 6.48, "1 mo – 5 yr", fontsize=5.9, color=COBALT, fontweight="bold", ha="center")
-    ax.text(10.55, 6.08, "new cap +\naging drift", fontsize=5.6, color=SLATE, ha="center", va="top")
-
-    rbox(ax, 11.14, 5.64, 1.68, 1.28, fc="white", ec=TEAL, lw=0.85, r=0.10, z=2)
-    ax.text(11.98, 6.76, "Visit 2+", fontsize=6.2, fontweight="bold", color=TEAL, ha="center")
-    draw_eeg(ax, 11.24, 5.71, 1.48, 0.90, 29, TEAL)
-
-    ax.text(9.85, 5.28, "Plain UBM: 71–75% (12–20% EER)  ·  NAP + Fusion: 93.7% (3.7%)",
-            fontsize=6.1, fontweight="bold", color=COBALT, ha="center")
-
-    # ==========================================================================
-    # BOTTOM-LEFT (y = 0.22 .. 4.72): THREE COHORTS (b)
-    # ==========================================================================
-    ax.text(0.15, 4.74, "b", fontsize=10.5, fontweight="bold", color=INK, va="top", ha="left")
-    ax.text(0.46, 4.72, "Three Independent Longitudinal Cohorts (313 Adults)",
-            fontsize=8.2, fontweight="bold", color=INK, va="top", ha="left")
-
-    cohorts = [
-        ("Discovery 1 · Dortmund Vital (ds005385)",
-         "Germany · N = 208 (64 ch, 50 Hz, FCz) · Age 20–70",
-         [(0.0, "0 min"), (0.42, "2 h"), (1.0, "5.2 yr")],
-         COBALT, 3.06),
-        ("Discovery 2 · Southwest Univ. (ds004148)",
-         "China · N = 60 (61 ch, 50 Hz, FCz) · EC/EO + 3 tasks",
-         [(0.0, "0 min"), (0.42, "90 min"), (1.0, "30 d")],
-         SLATE, 1.64),
-        ("Pre-Specified Holdout · Henao (ds007176)",
-         "Colombia · N = 45 (39 multi-visit, 58 ch, 60 Hz, M2) · Local SHA-256",
-         [(0.0, "V0"), (0.33, "~7 mo"), (0.67, "~14 mo"), (1.0, "~21 mo")],
-         TEAL, 0.22),
-    ]
-    for title, meta, ticks, col, yb in cohorts:
-        fc = TEAL_LT if col == TEAL else BG_SOFT
-        ec = TEAL if col == TEAL else BORDER
-        rbox(ax, 0.15, yb, 6.20, 1.22, fc=fc, ec=ec, lw=0.85 if col == TEAL else 0.7, r=0.14, z=1)
-        ax.text(0.36, yb + 1.07, title, fontsize=7.2, fontweight="bold", color=col, va="top")
-        ax.text(0.36, yb + 0.77, meta, fontsize=6.2, color=SLATE, va="top")
-        lx0, lx1, ly = 0.50, 6.00, yb + 0.36
-        ax.plot([lx0, lx1], [ly, ly], color=col, lw=1.25, alpha=0.65, zorder=2)
-        for frac, tlab in ticks:
-            tx = lx0 + frac * (lx1 - lx0)
-            ax.scatter([tx], [ly], s=20, color=col, edgecolor="white", lw=0.7, zorder=4)
-            ax.text(tx, ly - 0.13, tlab, fontsize=6.0, fontweight="bold", color=INK, ha="center", va="top")
-
-    # ==========================================================================
-    # BOTTOM-RIGHT (y = 0.22 .. 4.72): EVALUATION PIPELINE (c)
-    # ==========================================================================
-    ax.text(6.65, 4.74, "c", fontsize=10.5, fontweight="bold", color=INK, va="top", ha="left")
-    ax.text(6.96, 4.72, "Leak-Free Representation, Calibration & Fusion Audit",
-            fontsize=8.2, fontweight="bold", color=INK, va="top", ha="left")
-
-    steps = [
-        ("1. Frozen Representations (zero fine-tuning)",
-         "4 EEG FMs: Meta UBM (Tiny/Small/Base), LaBraM, CBraMod, REVE\n+ Random-weights twins · Classical Band Power, Connectivity & Phase",
-         COBALT, COBALT_LT, 3.06),
-        ("2. Disjoint Subspace Calibration (training subjects only)",
-         "Plain cosine · Unsupervised All-but-the-Top (pca20) · 20-D NAP\nExact ambient thin-SVD WCCN (fixes PCA trap) · 8 s window probe",
-         OCHRE, OCHRE_LT, 1.64),
-        ("3. Complementary Fusion & Confirmatory Validation",
-         "Zero-parameter 50/50 fusion (UBM + Phase): beats both in 6/6 cells\nBiometric-zoo forensics · Group decoding · 6/8 pre-specified confirmed",
-         TEAL, TEAL_LT, 0.22),
-    ]
-    for idx, (stitle, sdesc, col, fc, yb) in enumerate(steps):
-        rbox(ax, 6.65, yb, 6.40, 1.22, fc=fc, ec=col, lw=0.78, r=0.14, z=1)
-        rbox(ax, 6.73, yb + 0.14, 0.08, 0.94, fc=col, ec="none", lw=0, r=0.04, z=2)
-        ax.text(6.98, yb + 1.07, stitle, fontsize=7.2, fontweight="bold", color=col, va="top")
-        ax.text(6.98, yb + 0.75, sdesc, fontsize=6.1, color=INK, va="top", linespacing=1.34)
-        if idx < 2:
-            ax.annotate("", xy=(9.85, yb - 0.18), xytext=(9.85, yb),
-                        arrowprops=dict(arrowstyle="-|>,head_length=0.32,head_width=0.20", color=SLATE, lw=0.95))
-
-    fig.savefig(OUT / "fig1_study_overview.pdf", bbox_inches="tight", pad_inches=0.04)
-    fig.savefig(OUT / "fig1_study_overview.png", dpi=300, bbox_inches="tight", pad_inches=0.04)
-    plt.close(fig)
-    print("Saved polished fig1_study_overview.{pdf,png}")
+def card(x, w, col, lab, sub, shift):
+    y, h = 2.60, .66
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=.06", fc="#F7F9FB", ec=LINE, lw=.8))
+    for k in range(4):
+        n = int(260 * w); ax.plot(np.linspace(x + .08, x + w - .08, n), y + h * (.16 + .225 * k) + .042 * trace(n, 14 * w), color=col, lw=.6, solid_joinstyle="round")
+    c = x + w / 2; head(c - .62, 2.31, .15, shift, col)
+    text(c - .36, 2.38, lab, ha="left", fontsize=9); text(c - .36, 2.22, sub, ha="left", fontsize=7.8, color=SOFT)
 
 
-if __name__ == "__main__":
-    make_fig1()
+def link(x0, x1, y0, y, lab, col, above=False, at=None):
+    r = .07; p = mpl.path.Path; c = [(x0, y0), (x0, y - r), (x0, y), (x0 + r, y), (x1 - r, y), (x1, y), (x1, y - r), (x1, y0)]
+    ax.add_patch(mpl.patches.PathPatch(p(c, [p.MOVETO, p.LINETO, p.CURVE3, p.CURVE3, p.LINETO, p.CURVE3, p.CURVE3, p.LINETO]), fc="none", ec=col, lw=1.2, capstyle="round"))
+    for x in (x0, x1): ax.plot(x, y0, "o", ms=3, color=col)
+    text(at or (x0 + x1) / 2, y + (.10 if above else 0), lab, color=col, fontsize=9, **({} if above else {"bbox": dict(fc="white", ec="none", pad=1.8)}))
+
+
+# (a) ------------------------------------------------------------------------------------------------
+text(.05, 4.14, "(a)", ha="left", fontsize=10)
+card(.32, 1.72, NAVY, "Recording 1", "first visit", (0, 0, 0))
+card(2.42, 1.42, TEAL, "Recording 2", "same day", (0, 0, 0))
+card(4.86, 1.42, CORAL, "Recording 3", "later visit", (.2, .06, .05))
+ax.plot([1.18] * 2, [2.62, 3.24], color=INK, lw=.8, ls=(0, (3, 2)))
+link(.86, 1.60, 3.33, 3.47, "within recording", NAVY, above=True)
+link(.62, 2.92, 3.33, 3.77, "same day", TEAL)
+link(.44, 5.57, 3.33, 4.04, "across visits", CORAL, at=4.45)
+ax.plot([3.34] * 2, [3.33, 4.04], color=CORAL, lw=1.2, zorder=1); ax.plot(3.34, 3.33, "o", ms=3, color=CORAL)   # either first-day recording vs. the later visit
+ax.annotate("", (4.80, 2.93), (3.90, 2.93), arrowprops=dict(arrowstyle="-|>,head_width=.14,head_length=.28", color=SOFT, lw=.8, ls=(0, (3, 2)), shrinkA=0, shrinkB=0))
+text(4.34, 3.10, "1 month to 5 years", fontsize=7.8, color=SOFT); text(4.34, 2.79, "cap taken off", fontsize=7.8, color=SOFT)
+
+# (b) ------------------------------------------------------------------------------------------------
+text(.05, 1.93, "(b)", ha="left", fontsize=10)
+DAY = 24; MONTH = 30.44 * DAY; YEAR = 365.25 * DAY
+X0, XA, XB = 2.62, 2.98, 6.28                                    # first recording; start and end of the log axis
+lo, hi = np.log10(1), np.log10(8 * YEAR)
+pos = lambda h: XA + (np.log10(h) - lo) / (hi - lo) * (XB - XA)
+rows = [("Dortmund", "Germany", "208", [2, 5.17 * YEAR]), ("SWU", "China", "60", [1.5, 30 * DAY]),
+        ("ds007176", "Colombia", "45", [7.2 * MONTH, 14.4 * MONTH, 21.6 * MONTH]), ("COG-BCI", "France", "29", [1.2, 7 * DAY, 14 * DAY])]
+top, step, base = 1.50, .27, .46
+for x, s, a in ((.32, "Dataset", "left"), (1.13, "Country", "left"), (2.10, "People", "right")): text(x, 1.77, s, ha=a, fontsize=8, color=SOFT)
+split = pos(DAY)
+for a, b, c, s in ((XA - .06, split - .02, TEAL, "same day"), (split + .02, XB, CORAL, "later visits")):
+    ax.add_patch(FancyBboxPatch((a, base + .06), b - a, 1.14, boxstyle="round,pad=0,rounding_size=.05", fc=c, ec="none", alpha=.075)); text((a + b) / 2, 1.77, s, color=c, fontsize=8.5)
+text(X0, 1.77, "first", color=NAVY, fontsize=8.5)
+for k, (n, m, num, v) in enumerate(rows):
+    y = top - step * k; text(.32, y, n, ha="left"); text(1.13, y, m, ha="left"); text(2.10, y, num, ha="right")
+    ax.plot([X0, pos(v[-1])], [y, y], color="#9AA5B1", lw=1.1, zorder=1, solid_capstyle="round")
+    ax.plot(X0, y, "o", ms=6.2, mfc=NAVY, mec="white", mew=.8, zorder=3)
+    for h in v: ax.plot(pos(h), y, "o", ms=6.2, mfc=TEAL if h < DAY else CORAL, mec="white", mew=.8, zorder=3)
+ax.plot([XA - .06, XB], [base] * 2, color=INK, lw=.8)
+for h, s in ((1, "1 h"), (DAY, "1 day"), (7 * DAY, "1 week"), (MONTH, "1 month"), (YEAR, "1 year"), (5 * YEAR, "5 years")):
+    ax.plot([pos(h)] * 2, [base, base - .035], color=INK, lw=.8); text(pos(h), base - .12, s, fontsize=8)
+text((XA + XB) / 2, .13, "Time since the first recording (log scale)", fontsize=8.5)
+for e in ("pdf", "png"): fig.savefig(OUT / f"fig1_study_overview.{e}", dpi=300)

@@ -12,8 +12,8 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.gridspec import GridSpec
 
-RES = Path(r"C:\Users\opnin\eeg-identity-paper\brain_pilot\results")
-OUT = Path(r"C:\Users\opnin\eeg-identity-paper\paper\figures")
+RES = Path(__file__).resolve().parents[2] / "brain_pilot" / "results"
+OUT = Path(__file__).resolve().parents[1] / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 mpl.rcParams.update({
